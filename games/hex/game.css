@@ -1,0 +1,140 @@
+.hex-status-row {
+  width: min(100%, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  flex-wrap: wrap;
+}
+
+.hex-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hex-turn-chip {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hex-turn-chip.p1 {
+  background: #f97316;
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
+}
+
+.hex-turn-chip.p2 {
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.hex-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hex-undo-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.hex-undo-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.hex-swap-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #f97316;
+  background: rgba(249, 115, 22, 0.16);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+
+.hex-swap-btn:hover {
+  background: rgba(249, 115, 22, 0.28);
+}
+
+.hex-swap-btn:active {
+  transform: scale(0.96);
+}
+
+.hex-board-wrap {
+  position: relative;
+  width: min(100%, 560px);
+  padding: clamp(8px, 2vw, 14px);
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 36px var(--shadow-color);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.hex-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hex-cell {
+  fill: var(--surface);
+  stroke: var(--glass-border);
+  stroke-width: 1.8;
+  transition: fill 0.14s ease, stroke 0.14s ease, opacity 0.14s ease;
+}
+
+.hex-cell.playable {
+  cursor: pointer;
+}
+
+.hex-cell.playable:hover {
+  fill: color-mix(in srgb, var(--game-accent, #f97316) 24%, var(--surface-2));
+}
+
+.hex-cell.p1 {
+  fill: #f97316;
+  stroke: #c2410c;
+}
+
+.hex-cell.p2 {
+  fill: #3b82f6;
+  stroke: #1d4ed8;
+}
+
+.hex-cell.win {
+  stroke: #fef08a;
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.75));
+}
+
+.hex-legend {
+  width: min(100%, 560px);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.hex-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -1,6 +1,6 @@
 # The Games, Briefly — Instant Offline PWA Game Suite
 
-Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **11 playable subpath games** under `/<game>/` sharing `localStorage` themes, sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
+Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **22 playable subpath games** under `/<game>/` sharing `localStorage` themes, sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
 
 Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 
@@ -18,6 +18,17 @@ Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 | **Breakout** (`games/breakout/`) | Brick Breaker | `/breakout/` | `npm run dev:breakout` (`:5200`) |
 | **Connect 4** (`games/connect4/`) | Tabletop vs. AI / 2P | `/connect4/` | `npm run dev:connect4` (`:5198`) |
 | **Reversi** (`games/reversi/`) | Strategy vs. AI / 2P | `/reversi/` | `npm run dev:reversi` (`:5199`) |
+| **Checkers** (`games/checkers/`) | Classic Board vs. AI / 2P | `/checkers/` | `npm run dev:checkers` (`:5202`) |
+| **Mancala** (`games/mancala/`) | Pit & Stone vs. AI / 2P | `/mancala/` | `npm run dev:mancala` (`:5203`) |
+| **Dots & Boxes** (`games/dotsboxes/`) | Territory Grid vs. AI / 2P | `/dotsboxes/` | `npm run dev:dotsboxes` (`:5204`) |
+| **Gomoku** (`games/gomoku/`) | Five in a Row vs. AI / 2P | `/gomoku/` | `npm run dev:gomoku` (`:5205`) |
+| **Ultimate Tic-Tac-Toe** (`games/uttt/`) | Meta Strategy vs. AI / 2P | `/uttt/` | `npm run dev:uttt` (`:5206`) |
+| **Chess** (`games/chess/`) | Full Rules vs. AI / 2P | `/chess/` | `npm run dev:chess` (`:5207`) |
+| **Hex** (`games/hex/`) | Connection vs. AI / 2P | `/hex/` | `npm run dev:hex` (`:5208`) |
+| **Go** (`games/go/`) | 9×9, 13×13 & 19×19 vs. AI / 2P | `/go/` | `npm run dev:go` (`:5209`) |
+| **Nine Men’s Morris** (`games/morris/`) | Ancient Classic vs. AI / 2P | `/morris/` | `npm run dev:morris` (`:5210`) |
+| **Backgammon** (`games/backgammon/`) | Dice & Race vs. AI / 2P | `/backgammon/` | `npm run dev:backgammon` (`:5211`) |
+| **Hnefatafl** (`games/hnefatafl/`) | Viking Chess vs. AI / 2P | `/hnefatafl/` | `npm run dev:hnefatafl` (`:5212`) |
 | **Wordplay** (`games/wordplay/`) | Daily & Free Word | `/wordplay/` | `npm run dev:wordplay` (`:5196`) |
 | **Memory Match** (`games/memory/`) | Visual Recall | `/memory/` | `npm run dev:memory` (`:5197`) |
 
@@ -25,15 +36,16 @@ Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 
 ```bash
 npm install
-npm test                    # Run Vitest unit tests across all 11 game engines
-npm run build:hub:all       # Build unified Hub + all 11 games + offline sw.js into dist-hub/
+npm test                    # Run Vitest unit tests across all 22 game engines
+npm run build:hub:all       # Build unified Hub + all 22 games + offline sw.js into dist-hub/
 npm run preview:hub         # Preview the unified dist-hub/ bundle locally
 ```
 
 ## 3. Architecture Highlights
 
-- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 11 games so the entire suite works offline on flights or subways.
-- **Per-Game & Global Settings:** Every game includes a Settings dialog (theme, sound, mobile haptics, high-contrast palette, plus game-specific options like grid sizes, AI difficulty, speeds, ghost piece, hard mode, and mistake checks).
+- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 22 games so the entire suite works offline on flights or subways.
+- **Per-Game & Global Settings:** Every game includes a Settings dialog (theme, 9 languages with device auto-detection, sound, mobile haptics, high-contrast palette, plus game-specific options like grid sizes, AI difficulty, speeds, ghost piece, hard mode, and mistake checks).
+- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub and all 22 games.
 - **Zero Backend & Zero Ads:** Pure React 19 + TypeScript + Vite 6 + Web Audio API synthesized sound effects. Deploys automatically to GitHub Pages via `.github/workflows/deploy-pages.yml` (and also supports root-domain Cloudflare Pages builds via `VITE_HUB_BASE_PATH=/`).
 
 ## 4. License

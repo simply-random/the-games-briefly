@@ -1,34 +1,45 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Icon } from '../shared/Icon';
+import {
+  LANGUAGES,
+  isLanguageSetting,
+  t,
+  tOptional,
+  useLanguageSetting,
+  type MessageKey,
+} from '../shared/i18n';
 import { registerOfflineSW } from '../shared/pwa';
 import { formatTime, loadAllStats, type GameStat, type StatsStore } from '../shared/stats';
 import { useTheme, type ThemeSetting } from '../shared/theme';
 import { HUB_GAMES, type GameEntry } from './games';
 
-const GROUPS: Array<{ id: GameEntry['group']; title: string }> = [
-  { id: 'puzzle', title: 'Puzzles — Numbers & Grids' },
-  { id: 'arcade', title: 'Arcade — Reflex & Flow' },
-  { id: 'tabletop', title: 'Tabletop — Strategy vs. AI or 2P' },
-  { id: 'logic', title: 'Quick Logic — Words & Memory' },
+const GROUPS: Array<{ id: GameEntry['group']; titleKey: MessageKey }> = [
+  { id: 'puzzle', titleKey: 'hub.group.puzzle' },
+  { id: 'arcade', titleKey: 'hub.group.arcade' },
+  { id: 'tabletop', titleKey: 'hub.group.tabletop' },
+  { id: 'logic', titleKey: 'hub.group.logic' },
 ];
 
 function formatStatBadge(game: GameEntry, stat?: GameStat): string | null {
   if (!stat || (stat.played === 0 && stat.bestScore === undefined)) return null;
   if (game.id === 'minesweeper' || game.id === 'sudoku' || game.id === 'nonogram') {
-    if (stat.bestTimeSec !== undefined) return `Best ${formatTime(stat.bestTimeSec)} · ${stat.wins} wins`;
-    return `${stat.wins} wins`;
+    if (stat.bestTimeSec !== undefined) {
+      return t('hub.stat.bestTime', { time: formatTime(stat.bestTimeSec), wins: stat.wins });
+    }
+    return t('hub.stat.wins', { wins: stat.wins });
   }
-  if (game.id === 'wordplay' || game.id === 'connect4' || game.id === 'reversi') {
-    return `${stat.wins} wins · Streak ${stat.streak}`;
+  if (game.id === 'wordplay' || game.group === 'tabletop') {
+    return t('hub.stat.winsStreak', { wins: stat.wins, streak: stat.streak });
   }
   if (stat.bestScore !== undefined && stat.bestScore > 0) {
-    return `Best ${stat.bestScore.toLocaleString()}`;
+    return t('hub.stat.bestScore', { score: stat.bestScore.toLocaleString() });
   }
-  return `${stat.played} played`;
+  return t('hub.stat.played', { played: stat.played });
 }
 
 export function HubApp() {
   const [theme, setTheme] = useTheme();
+  const [langSetting, setLangSetting] = useLanguageSetting();
   const [stats, setStats] = useState<StatsStore>(() => loadAllStats());
 
   useEffect(() => {
@@ -41,6 +52,12 @@ export function HubApp() {
       window.removeEventListener('storage', refresh);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = t('app.title');
+    }
+  }, [langSetting]);
 
   const totalWins = Object.values(stats).reduce((sum, s) => sum + (s?.wins ?? 0), 0);
   const totalPlayed = Object.values(stats).reduce((sum, s) => sum + (s?.played ?? 0), 0);
@@ -58,21 +75,37 @@ export function HubApp() {
           <div className="hub-brand">
             <img src={`${baseUrl}icon.svg`} alt="" width={46} height={46} />
             <div>
-              <h1>The Games, Briefly</h1>
+              <h1>{t('app.title')}</h1>
               <p>
-                Just one quick round · 11 offline-ready games · Shared stats &amp; settings
-                {totalPlayed > 0 ? ` · ${totalWins} wins / ${totalPlayed} played` : ''}
+                {t('hub.subtitle', { count: HUB_GAMES.length })}
+                {totalPlayed > 0 ? t('hub.statsSummary', { wins: totalWins, played: totalPlayed }) : ''}
               </p>
             </div>
           </div>
 
           <div className="hub-controls">
-            <div className="seg-group" role="group" aria-label="Color theme">
+            <select
+              className="lang-select"
+              aria-label={t('language')}
+              value={langSetting}
+              onChange={(e) => {
+                if (isLanguageSetting(e.target.value)) setLangSetting(e.target.value);
+              }}
+            >
+              <option value="auto">{t('language.auto')}</option>
+              {LANGUAGES.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+
+            <div className="seg-group" role="group" aria-label={t('theme')}>
               {(
                 [
-                  { value: 'auto', label: 'Auto' },
-                  { value: 'light', label: 'Light' },
-                  { value: 'dark', label: 'Dark' },
+                  { value: 'auto', label: t('theme.auto') },
+                  { value: 'light', label: t('theme.light') },
+                  { value: 'dark', label: t('theme.dark') },
                 ] as Array<{ value: ThemeSetting; label: string }>
               ).map((opt) => (
                 <button
@@ -91,12 +124,16 @@ export function HubApp() {
 
         {GROUPS.map((group) => {
           const games = HUB_GAMES.filter((g) => g.group === group.id);
+          const groupTitle = t(group.titleKey);
           return (
-            <section key={group.id} aria-label={group.title}>
-              <h2 className="hub-section-title">{group.title}</h2>
+            <section key={group.id} aria-label={groupTitle}>
+              <h2 className="hub-section-title">{groupTitle}</h2>
               <div className="hub-grid">
                 {games.map((game) => {
                   const statText = formatStatBadge(game, stats[game.id]);
+                  const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
+                  const gameBadge = tOptional(`game.${game.id}.badge`) ?? game.badge;
+                  const gameTagline = tOptional(`game.${game.id}.tagline`) ?? game.tagline;
                   return (
                     <a
                       key={game.id}
@@ -109,13 +146,13 @@ export function HubApp() {
                           <img className="hub-card-icon" src={game.icon} alt="" width={42} height={42} />
                           <span className="hub-card-badge">
                             <span className="hub-card-dot" />
-                            {game.badge}
+                            {gameBadge}
                           </span>
                         </div>
                         <Icon name="chevron" size={16} />
                       </div>
-                      <h2>{game.name}</h2>
-                      <p>{game.tagline}</p>
+                      <h2>{gameName}</h2>
+                      <p>{gameTagline}</p>
                       <ul className="hub-highlights">
                         {game.highlights.map((h) => (
                           <li key={h}>{h}</li>
@@ -135,9 +172,7 @@ export function HubApp() {
           );
         })}
 
-        <footer className="hub-footer">
-          © 2026 simply-random · The Games, Briefly · 100% client-side PWA game suite
-        </footer>
+        <footer className="hub-footer">{t('hub.footer')}</footer>
       </div>
     </main>
   );

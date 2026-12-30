@@ -9,7 +9,18 @@ export type GameId =
   | 'connect4'
   | 'reversi'
   | 'breakout'
-  | 'nonogram';
+  | 'nonogram'
+  | 'checkers'
+  | 'mancala'
+  | 'dotsboxes'
+  | 'gomoku'
+  | 'uttt'
+  | 'chess'
+  | 'hex'
+  | 'go'
+  | 'morris'
+  | 'backgammon'
+  | 'hnefatafl';
 
 export interface GameStat {
   bestScore?: number;

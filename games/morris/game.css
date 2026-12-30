@@ -1,0 +1,181 @@
+.morris-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  min-height: 20px;
+  text-align: center;
+}
+
+.morris-status.capture {
+  color: var(--warn);
+}
+
+.morris-board-wrap {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  padding: 14px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #422006, #291404);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  box-shadow: 0 16px 36px var(--shadow-color);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.morris-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.morris-line {
+  stroke: rgba(234, 179, 8, 0.55);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.morris-line.mill-highlight {
+  stroke: #fde047;
+  stroke-width: 4.5;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.75));
+}
+
+.morris-dot {
+  fill: rgba(234, 179, 8, 0.45);
+}
+
+.morris-hit {
+  fill: transparent;
+  cursor: default;
+}
+
+.morris-hit.interactive {
+  cursor: pointer;
+}
+
+.morris-piece {
+  transition: transform 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.morris-piece.p1 {
+  fill: url(#morris-p1-grad);
+  stroke: #fef08a;
+  stroke-width: 1.5;
+}
+
+.morris-piece.p2 {
+  fill: url(#morris-p2-grad);
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+}
+
+.morris-piece.selected {
+  stroke: #38bdf8;
+  stroke-width: 3;
+  transform: scale(1.12);
+}
+
+.morris-piece.capturable {
+  stroke: #f87171;
+  stroke-width: 3;
+  animation: morris-pulse 0.9s ease-in-out infinite;
+}
+
+.morris-piece.last {
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.8));
+}
+
+.morris-target {
+  fill: rgba(250, 204, 21, 0.25);
+  stroke: #facc15;
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+.morris-trays {
+  width: min(100%, 440px);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.morris-tray {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.morris-tray.active {
+  border-color: var(--game-accent, var(--accent));
+}
+
+.morris-tray-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.morris-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.morris-swatch.p1 {
+  background: radial-gradient(circle at 32% 30%, #fef9c3, #ca8a04);
+  border: 1px solid #fef08a;
+}
+
+.morris-swatch.p2 {
+  background: radial-gradient(circle at 32% 30%, #475569, #0f172a);
+  border: 1px solid #94a3b8;
+}
+
+.morris-tray-pips {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.morris-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.morris-pip.p1 {
+  background: #eab308;
+}
+
+.morris-pip.p2 {
+  background: #64748b;
+}
+
+.morris-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes morris-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Icon } from './Icon';
+import { t, useLanguage } from './i18n';
 
 interface ModalProps {
   open: boolean;
@@ -9,6 +10,7 @@ interface ModalProps {
 }
 
 export function Modal({ open, title, onClose, children }: ModalProps) {
+  useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -68,7 +70,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         <div className="game-dialog-header">
           <h1 id={titleId}>{title}</h1>
           <form method="dialog">
-            <button type="submit" className="icon-btn" aria-label="Close">
+            <button type="submit" className="icon-btn" aria-label={t('modal.close')}>
               <Icon name="close" size={16} />
             </button>
           </form>
@@ -77,7 +79,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         <div className="game-dialog-footer">
           <form method="dialog">
             <button type="submit" className="btn-primary" autoFocus>
-              Got it
+              {t('modal.gotIt')}
             </button>
           </form>
         </div>

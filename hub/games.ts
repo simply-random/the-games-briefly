@@ -1,13 +1,24 @@
 import icon2048 from '../games/2048/public/icon.svg?url';
+import iconBackgammon from '../games/backgammon/public/icon.svg?url';
 import iconBlocks from '../games/blocks/public/icon.svg?url';
 import iconBreakout from '../games/breakout/public/icon.svg?url';
+import iconCheckers from '../games/checkers/public/icon.svg?url';
+import iconChess from '../games/chess/public/icon.svg?url';
 import iconConnect4 from '../games/connect4/public/icon.svg?url';
+import iconDotsBoxes from '../games/dotsboxes/public/icon.svg?url';
+import iconGo from '../games/go/public/icon.svg?url';
+import iconGomoku from '../games/gomoku/public/icon.svg?url';
+import iconHex from '../games/hex/public/icon.svg?url';
+import iconHnefatafl from '../games/hnefatafl/public/icon.svg?url';
+import iconMancala from '../games/mancala/public/icon.svg?url';
 import iconMemory from '../games/memory/public/icon.svg?url';
 import iconMinesweeper from '../games/minesweeper/public/icon.svg?url';
+import iconMorris from '../games/morris/public/icon.svg?url';
 import iconNonogram from '../games/nonogram/public/icon.svg?url';
 import iconReversi from '../games/reversi/public/icon.svg?url';
 import iconSnake from '../games/snake/public/icon.svg?url';
 import iconSudoku from '../games/sudoku/public/icon.svg?url';
+import iconUttt from '../games/uttt/public/icon.svg?url';
 import iconWordplay from '../games/wordplay/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
@@ -122,6 +133,127 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5199,
     accent: '#10b981',
     highlights: ['Positional AI (Easy / Medium / Hard)', '2-Player local mode + move hints', 'Automatic pass & corner strategy'],
+  },
+  {
+    id: 'checkers',
+    name: 'Checkers',
+    tagline: 'Jump, chain multi-captures, and crown kings across the classic 8×8 board.',
+    badge: 'Classic Board',
+    group: 'tabletop',
+    icon: iconCheckers,
+    devPort: 5202,
+    accent: '#dc2626',
+    highlights: ['Forced multi-jump chains & kinging', 'Easy, Medium & Hard alpha-beta AI', '2-Player local mode + undo move'],
+  },
+  {
+    id: 'mancala',
+    name: 'Mancala',
+    tagline: 'Sow stones around the Kalah pits to earn free turns and capture opposite stones.',
+    badge: 'Pit & Stone',
+    group: 'tabletop',
+    icon: iconMancala,
+    devPort: 5203,
+    accent: '#d97706',
+    highlights: ['3, 4, or 5 stones per pit', 'Free turns & opposite-pit captures', 'Minimax AI + 2-Player pass & play'],
+  },
+  {
+    id: 'dotsboxes',
+    name: 'Dots & Boxes',
+    tagline: 'Claim edges, close boxes for bonus turns, and outsmart your rival in chain endgames.',
+    badge: 'Territory Grid',
+    group: 'tabletop',
+    icon: iconDotsBoxes,
+    devPort: 5204,
+    accent: '#8b5cf6',
+    highlights: ['4×4, 5×5 & 6×6 box grids', 'Chain-aware AI + 2-Player mode', 'Crisp touch hitboxes & bonus turns'],
+  },
+  {
+    id: 'gomoku',
+    name: 'Gomoku',
+    tagline: 'Place stones on the wood grid and race to connect five in a row.',
+    badge: 'Five in a Row',
+    group: 'tabletop',
+    icon: iconGomoku,
+    devPort: 5205,
+    accent: '#0ea5e9',
+    highlights: ['13×13 & 15×15 boards with star points', 'Threat-scoring AI + 2-Player mode', 'Winning line highlight & undo'],
+  },
+  {
+    id: 'uttt',
+    name: 'Ultimate Tic-Tac-Toe',
+    tagline: 'Win local 3×3 boards to claim the meta-grid — every move steers your rival’s next board.',
+    badge: 'Meta Strategy',
+    group: 'tabletop',
+    icon: iconUttt,
+    devPort: 5206,
+    accent: '#f43f5e',
+    highlights: ['Active target board highlights', 'Alpha-beta AI + 2-Player mode', 'Fast 2-minute tactical duels'],
+  },
+  {
+    id: 'chess',
+    name: 'Chess',
+    tagline: 'The timeless 8×8 strategy battle with full rules, castling, en passant, and promotion.',
+    badge: 'Full Rules AI',
+    group: 'tabletop',
+    icon: iconChess,
+    devPort: 5207,
+    accent: '#4f46e5',
+    highlights: ['Play White or Black vs. AI or 2P', 'Castling, en passant & promotion picker', 'Check alerts, captured pieces & undo'],
+  },
+  {
+    id: 'hex',
+    name: 'Hex',
+    tagline: 'Connect your opposite colored borders across a hex grid — draws are impossible.',
+    badge: 'Connection',
+    group: 'tabletop',
+    icon: iconHex,
+    devPort: 5208,
+    accent: '#f97316',
+    highlights: ['7×7, 9×9 & 11×11 rhombic hex grids', 'Optional Pie Rule (turn-2 swap)', 'Shortest-path AI + winning path highlight'],
+  },
+  {
+    id: 'go',
+    name: 'Go',
+    tagline: 'Surround territory and capture stones on 9×9, 13×13, or a full 19×19 desktop board.',
+    badge: '9×9 – 19×19',
+    group: 'tabletop',
+    icon: iconGo,
+    devPort: 5209,
+    accent: '#84cc16',
+    highlights: ['9×9, 13×13 & full 19×19 on desktop', 'Captures, Ko rule & Chinese area scoring', 'Hover ghost stone, pass & undo'],
+  },
+  {
+    id: 'morris',
+    name: 'Nine Men’s Morris',
+    tagline: 'Form three-in-a-row mills to capture rival stones across placing, moving, and flying phases.',
+    badge: 'Ancient Classic',
+    group: 'tabletop',
+    icon: iconMorris,
+    devPort: 5210,
+    accent: '#ca8a04',
+    highlights: ['24-point concentric SVG board', 'Placing, sliding & optional flying phase', 'Mill capture rules + AI & 2-Player'],
+  },
+  {
+    id: 'backgammon',
+    name: 'Backgammon',
+    tagline: 'Roll dice, hit exposed blots, build primes, and bear off all 15 checkers first.',
+    badge: 'Dice & Race',
+    group: 'tabletop',
+    icon: iconBackgammon,
+    devPort: 5211,
+    accent: '#b45309',
+    highlights: ['Full 24-point board, bar & bear-off', 'Live pip counts & highlighted targets', 'Multi-move heuristic AI + 2-Player'],
+  },
+  {
+    id: 'hnefatafl',
+    name: 'Hnefatafl',
+    tagline: 'Asymmetric Viking Chess — escort the King to a corner refuge or surround and capture him.',
+    badge: 'Viking Chess',
+    group: 'tabletop',
+    icon: iconHnefatafl,
+    devPort: 5212,
+    accent: '#64748b',
+    highlights: ['7×7 Brandubh & 9×9 Tablut boards', 'Play Defenders or Attackers vs. AI', 'Custodial captures & corner escape'],
   },
   {
     id: 'wordplay',

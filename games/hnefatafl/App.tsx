@@ -1,0 +1,374 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { GameShell } from '../../shared/GameShell';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
+import { sfx } from '../../shared/sound';
+import { loadGameStat, recordGameResult } from '../../shared/stats';
+import {
+  applyHnefataflMove,
+  chooseHnefataflAI,
+  countTaflPieces,
+  createHnefataflState,
+  getValidMovesFrom,
+  isCorner,
+  isThrone,
+  pieceSide,
+  type TaflDifficulty,
+  type TaflMove,
+  type TaflSide,
+  type TaflSize,
+  type TaflState,
+} from './engine';
+
+interface TaflPrefs {
+  mode: 'ai' | 'pvp';
+  difficulty: TaflDifficulty;
+  size: TaflSize;
+  playerSide: TaflSide;
+}
+
+export function AppHnefatafl() {
+  const [prefs, setPrefs] = useState<TaflPrefs>(() =>
+    loadGamePrefs<TaflPrefs>('hnefatafl', {
+      mode: 'ai',
+      difficulty: 'medium',
+      size: 7,
+      playerSide: 'defenders',
+    }),
+  );
+  const [state, setState] = useState<TaflState>(() => createHnefataflState(prefs.size));
+  const [history, setHistory] = useState<TaflState[]>([]);
+  const [selected, setSelected] = useState<[number, number] | null>(null);
+
+  const updatePrefs = (patch: Partial<TaflPrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('hnefatafl', next);
+    if (
+      (patch.mode !== undefined && patch.mode !== prefs.mode) ||
+      (patch.size !== undefined && patch.size !== prefs.size) ||
+      (patch.playerSide !== undefined && patch.playerSide !== prefs.playerSide)
+    ) {
+      setState(createHnefataflState(next.size));
+      setHistory([]);
+      setSelected(null);
+    }
+  };
+
+  const restart = useCallback(() => {
+    setState(createHnefataflState(prefs.size));
+    setHistory([]);
+    setSelected(null);
+    sfx.tap();
+  }, [prefs.size]);
+
+  const finishCheck = useCallback(
+    (next: TaflState) => {
+      if (!next.over || !next.winner) return;
+      const won = prefs.mode === 'ai' ? next.winner === prefs.playerSide : true;
+      if (won) {
+        sfx.win();
+        vibrate([30, 40, 60]);
+      } else {
+        sfx.lose();
+      }
+      const counts = countTaflPieces(next.board);
+      const myCount = prefs.playerSide === 'defenders' ? counts.defenders : counts.attackers;
+      recordGameResult('hnefatafl', { won, score: myCount });
+    },
+    [prefs.mode, prefs.playerSide],
+  );
+
+  const aiSide: TaflSide = prefs.playerSide === 'defenders' ? 'attackers' : 'defenders';
+  const isAITurn = prefs.mode === 'ai' && state.turn === aiSide && !state.over;
+
+  const commitMove = useCallback(
+    (move: TaflMove, recordUndo: boolean) => {
+      setState((curr) => {
+        const next = applyHnefataflMove(curr, move);
+        if (next === curr) return curr;
+        if (recordUndo) {
+          setHistory((h) => [...h.slice(-30), curr]);
+        }
+        const captured =
+          next.capturedCount.attackers > curr.capturedCount.attackers ||
+          next.capturedCount.defenders > curr.capturedCount.defenders;
+        if (captured) {
+          sfx.clear();
+          vibrate(18);
+        } else {
+          sfx.flip();
+          vibrate(10);
+        }
+        finishCheck(next);
+        return next;
+      });
+      setSelected(null);
+    },
+    [finishCheck],
+  );
+
+  useEffect(() => {
+    if (!isAITurn) return;
+    const id = window.setTimeout(() => {
+      const move = chooseHnefataflAI(state, prefs.difficulty);
+      if (!move) return;
+      commitMove(move, false);
+    }, 380);
+    return () => window.clearTimeout(id);
+  }, [isAITurn, state, prefs.difficulty, commitMove]);
+
+  const validDestSet = useMemo(() => {
+    if (state.over || isAITurn || !selected) return new Set<string>();
+    return new Set(
+      getValidMovesFrom(state.board, state.size, selected[0], selected[1]).map(([r, c]) => `${r},${c}`),
+    );
+  }, [state, isAITurn, selected]);
+
+  const handleCellClick = (r: number, c: number) => {
+    if (state.over || isAITurn) return;
+
+    if (selected && validDestSet.has(`${r},${c}`)) {
+      commitMove({ from: selected, to: [r, c] }, true);
+      return;
+    }
+
+    const piece = state.board[r][c];
+    if (pieceSide(piece) === state.turn) {
+      if (selected && selected[0] === r && selected[1] === c) {
+        setSelected(null);
+      } else {
+        setSelected([r, c]);
+        sfx.tap();
+      }
+      return;
+    }
+
+    setSelected(null);
+  };
+
+  const handleUndo = () => {
+    if (history.length === 0 || isAITurn) return;
+    const prev = history[history.length - 1];
+    setHistory((h) => h.slice(0, -1));
+    setState(prev);
+    setSelected(null);
+    sfx.tap();
+  };
+
+  const counts = useMemo(() => countTaflPieces(state.board), [state.board]);
+  const bestWins = loadGameStat('hnefatafl').wins;
+
+  const sideLabel = (side: TaflSide) => {
+    const base = side === 'defenders' ? 'Defenders' : 'Attackers';
+    if (prefs.mode === 'pvp') return base;
+    return side === prefs.playerSide ? `${base} (You)` : `${base} (AI)`;
+  };
+
+  const winnerText =
+    state.winner === null
+      ? ''
+      : prefs.mode === 'ai'
+        ? state.winner === prefs.playerSide
+          ? 'You Win!'
+          : 'AI Wins!'
+        : state.winner === 'defenders'
+          ? 'Defenders Win!'
+          : 'Attackers Win!';
+
+  const statusText = state.over
+    ? state.winner === 'defenders'
+      ? `${winnerText} — The King escaped!`
+      : `${winnerText} — The King was captured!`
+    : isAITurn
+      ? `${sideLabel(aiSide)} thinking…`
+      : `${sideLabel(state.turn)} turn`;
+
+  return (
+    <GameShell
+      title="Hnefatafl"
+      accent="#64748b"
+      iconUrl="./icon.svg"
+      pills={[
+        { label: 'Defenders', value: counts.defenders },
+        { label: 'Attackers', value: counts.attackers },
+        { label: 'Wins', value: bestWins },
+      ]}
+      controls={
+        <div className="tafl-controls-bar">
+          <div className="seg-group" role="group" aria-label="Game mode">
+            <button
+              type="button"
+              className="seg-btn"
+              aria-pressed={prefs.mode === 'ai'}
+              onClick={() => updatePrefs({ mode: 'ai' })}
+            >
+              vs. AI
+            </button>
+            <button
+              type="button"
+              className="seg-btn"
+              aria-pressed={prefs.mode === 'pvp'}
+              onClick={() => updatePrefs({ mode: 'pvp' })}
+            >
+              2P
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleUndo}
+            disabled={history.length === 0 || isAITurn}
+          >
+            Undo
+          </button>
+        </div>
+      }
+      onRestart={restart}
+      settingsContent={
+        <>
+          <div className="setting-row">
+            <span>Board size</span>
+            <div className="seg-group">
+              <button
+                type="button"
+                className="seg-btn"
+                aria-pressed={prefs.size === 7}
+                onClick={() => updatePrefs({ size: 7 })}
+              >
+                7×7 Brandubh
+              </button>
+              <button
+                type="button"
+                className="seg-btn"
+                aria-pressed={prefs.size === 9}
+                onClick={() => updatePrefs({ size: 9 })}
+              >
+                9×9 Tablut
+              </button>
+            </div>
+          </div>
+          {prefs.mode === 'ai' && (
+            <div className="setting-row">
+              <span>Play as</span>
+              <div className="seg-group">
+                <button
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.playerSide === 'defenders'}
+                  onClick={() => updatePrefs({ playerSide: 'defenders' })}
+                >
+                  Defenders
+                </button>
+                <button
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.playerSide === 'attackers'}
+                  onClick={() => updatePrefs({ playerSide: 'attackers' })}
+                >
+                  Attackers
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="setting-row">
+            <span>AI difficulty</span>
+            <div className="seg-group">
+              {(['easy', 'medium', 'hard'] as TaflDifficulty[]).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.difficulty === d}
+                  onClick={() => updatePrefs({ difficulty: d })}
+                >
+                  {d[0].toUpperCase() + d.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      }
+      helpContent={
+        <>
+          <p>
+            <strong>Hnefatafl (Viking Chess)</strong> is an asymmetric strategy game: the{' '}
+            <strong>Defenders</strong> escort their <strong>King</strong> from the center throne to
+            any of the 4 corner refuges, while the <strong>Attackers</strong> try to surround and
+            capture him.
+          </p>
+          <ul>
+            <li>
+              <strong>Movement:</strong> Attackers move first. Every piece moves orthogonally any
+              number of empty squares (like a chess rook).
+            </li>
+            <li>
+              <strong>Restricted Squares:</strong> Only the King may land on the 4 corner squares or
+              the center throne, though any piece may pass through the empty throne.
+            </li>
+            <li>
+              <strong>Custodial Capture:</strong> Sandwich an enemy piece orthogonally between your
+              moved piece and another friendly piece (or a corner / empty throne) to capture it.
+            </li>
+            <li>
+              <strong>Capturing the King:</strong> Attackers win by surrounding the King on all 4
+              orthogonal sides (or 3 sides against the center throne or a corner).
+            </li>
+          </ul>
+        </>
+      }
+    >
+      <div className="tafl-status">{statusText}</div>
+
+      <div className="tafl-board-wrap">
+        <div
+          className="tafl-grid"
+          style={{ gridTemplateColumns: `repeat(${state.size}, 1fr)` }}
+        >
+          {state.board.flatMap((row, r) =>
+            row.map((cell, c) => {
+              const corner = isCorner(state.size, r, c);
+              const throne = isThrone(state.size, r, c);
+              const isSel = selected?.[0] === r && selected?.[1] === c;
+              const isDest = validDestSet.has(`${r},${c}`);
+              const isOwn = !state.over && !isAITurn && pieceSide(cell) === state.turn;
+              const isLast =
+                (state.lastMove?.to[0] === r && state.lastMove?.to[1] === c) ||
+                (state.lastMove?.from[0] === r && state.lastMove?.from[1] === c);
+
+              return (
+                <button
+                  key={`${r}-${c}`}
+                  type="button"
+                  className={`tafl-cell${(r + c) % 2 === 1 ? ' alt' : ''}${corner ? ' corner' : ''}${throne ? ' throne' : ''}${isSel ? ' selected' : ''}${isDest ? ' valid-dest' : ''}${isOwn ? ' interactive' : ''}${isLast ? ' last-move' : ''}`}
+                  onClick={() => handleCellClick(r, c)}
+                  aria-label={`Row ${r + 1} Column ${c + 1}${corner ? ' Corner refuge' : throne ? ' Throne' : ''}`}
+                >
+                  {corner && cell === 0 && <span className="tafl-marker">✦</span>}
+                  {throne && cell === 0 && <span className="tafl-marker">❖</span>}
+                  {isDest && <span className="tafl-dest-dot" />}
+                  {cell === 1 && <span className="tafl-piece attacker" />}
+                  {cell === 2 && <span className="tafl-piece defender" />}
+                  {cell === 3 && <span className="tafl-piece king">♛</span>}
+                </button>
+              );
+            }),
+          )}
+        </div>
+
+        {state.over && (
+          <div className="board-banner">
+            <h2>{winnerText}</h2>
+            <p>
+              Defenders {counts.defenders} — Attackers {counts.attackers}
+            </p>
+            <div className="board-banner-actions">
+              <button type="button" className="btn-primary" onClick={restart}>
+                Play Again
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </GameShell>
+  );
+}

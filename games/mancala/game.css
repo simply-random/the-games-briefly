@@ -1,0 +1,221 @@
+.man-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.man-undo-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.man-undo-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.man-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  min-height: 24px;
+}
+
+.man-notice {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #d97706 20%, transparent);
+  color: light-dark(#92400e, #fcd34d);
+  border: 1px solid color-mix(in srgb, #d97706 45%, transparent);
+  font-size: 12px;
+}
+
+.man-board-wrap {
+  position: relative;
+  width: min(100%, 660px);
+  padding: 14px;
+  border-radius: 26px;
+  background: light-dark(
+    linear-gradient(160deg, #b45309, #78350f),
+    linear-gradient(160deg, #6b3410, #3f1d08)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.16),
+    0 16px 38px var(--shadow-color);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.man-board {
+  display: grid;
+  grid-template-columns: minmax(52px, 1fr) 6fr minmax(52px, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.man-store {
+  border-radius: 20px;
+  padding: 10px 6px;
+  background: rgba(24, 10, 2, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.man-store.active-side {
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.man-store.landed {
+  border-color: #fde68a;
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 0 2px rgba(253, 230, 138, 0.5);
+}
+
+.man-store-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(254, 243, 199, 0.8);
+}
+
+.man-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.man-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.man-divider {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(254, 243, 199, 0.65);
+}
+
+.man-pit {
+  aspect-ratio: 1 / 1.12;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background: rgba(24, 10, 2, 0.46);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.48);
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: default;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.man-pit.clickable {
+  cursor: pointer;
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(40, 18, 4, 0.52);
+}
+
+.man-pit.clickable:hover {
+  border-color: #fde68a;
+  background: rgba(65, 30, 8, 0.62);
+  transform: translateY(-2px);
+}
+
+.man-pit.clickable:active {
+  transform: scale(0.96);
+}
+
+.man-pit.last-src {
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.48),
+    0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.man-pit.landed {
+  border-color: #34d399;
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.48),
+    0 0 0 2px rgba(52, 211, 153, 0.45);
+}
+
+.man-stones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 3px;
+  flex: 1;
+  width: 100%;
+  padding: 2px;
+}
+
+.man-stone {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.man-count {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #fef3c7;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 520px) {
+  .man-board-wrap {
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .man-board {
+    grid-template-columns: minmax(42px, 1fr) 6fr minmax(42px, 1fr);
+    gap: 5px;
+  }
+  .man-row {
+    gap: 4px;
+  }
+  .man-pit {
+    border-radius: 12px;
+    padding: 4px 2px;
+  }
+  .man-store {
+    border-radius: 14px;
+    padding: 6px 3px;
+  }
+  .man-stone {
+    width: 6px;
+    height: 6px;
+  }
+  .man-count {
+    font-size: 11px;
+    padding: 1px 4px;
+  }
+}
