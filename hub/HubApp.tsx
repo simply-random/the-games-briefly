@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent } from 'react';
 import { Icon } from '../shared/Icon';
 import {
   LANGUAGES,
@@ -9,17 +9,55 @@ import {
   type MessageKey,
 } from '../shared/i18n';
 import { registerOfflineSW } from '../shared/pwa';
-import { formatTime, loadAllStats, type GameStat, type StatsStore } from '../shared/stats';
+import { formatTime, loadAllStats, type GameId, type GameStat, type StatsStore } from '../shared/stats';
 import { useTheme, type ThemeSetting } from '../shared/theme';
 import { HUB_GAMES, type GameEntry } from './games';
 
-const GROUPS: Array<{ id: GameEntry['group']; titleKey: MessageKey }> = [
-  { id: 'puzzle', titleKey: 'hub.group.puzzle' },
-  { id: 'card', titleKey: 'hub.group.card' },
-  { id: 'arcade', titleKey: 'hub.group.arcade' },
-  { id: 'tabletop', titleKey: 'hub.group.tabletop' },
-  { id: 'logic', titleKey: 'hub.group.logic' },
+const FAVORITES_KEY = 'the-games-briefly-favorites';
+const VIEW_KEY = 'the-games-briefly-hub-view';
+
+type FilterId = 'all' | 'favorites' | GameEntry['group'];
+type ViewMode = 'compact' | 'detailed';
+
+const GROUPS: Array<{ id: GameEntry['group']; titleKey: MessageKey; filterKey: MessageKey }> = [
+  { id: 'puzzle', titleKey: 'hub.group.puzzle', filterKey: 'hub.filter.puzzle' },
+  { id: 'card', titleKey: 'hub.group.card', filterKey: 'hub.filter.card' },
+  { id: 'arcade', titleKey: 'hub.group.arcade', filterKey: 'hub.filter.arcade' },
+  { id: 'tabletop', titleKey: 'hub.group.tabletop', filterKey: 'hub.filter.tabletop' },
+  { id: 'logic', titleKey: 'hub.group.logic', filterKey: 'hub.filter.logic' },
 ];
+
+function loadFavorites(): GameId[] {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as GameId[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveFavorites(ids: GameId[]): void {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function loadInitialView(): ViewMode {
+  try {
+    const saved = localStorage.getItem(VIEW_KEY);
+    if (saved === 'compact' || saved === 'detailed') return saved;
+  } catch {
+    // ignore
+  }
+  if (typeof window !== 'undefined' && window.innerWidth <= 640) {
+    return 'compact';
+  }
+  return 'detailed';
+}
 
 function formatStatBadge(game: GameEntry, stat?: GameStat): string | null {
   if (!stat || (stat.played === 0 && stat.bestScore === undefined)) return null;
@@ -52,10 +90,17 @@ export function HubApp() {
   const [theme, setTheme] = useTheme();
   const [langSetting, setLangSetting] = useLanguageSetting();
   const [stats, setStats] = useState<StatsStore>(() => loadAllStats());
+  const [favorites, setFavorites] = useState<GameId[]>(() => loadFavorites());
+  const [viewMode, setViewMode] = useState<ViewMode>(() => loadInitialView());
+  const [activeFilter, setActiveFilter] = useState<FilterId>('all');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     registerOfflineSW();
-    const refresh = () => setStats(loadAllStats());
+    const refresh = () => {
+      setStats(loadAllStats());
+      setFavorites(loadFavorites());
+    };
     window.addEventListener('focus', refresh);
     window.addEventListener('storage', refresh);
     return () => {
@@ -70,6 +115,30 @@ export function HubApp() {
     }
   }, [langSetting]);
 
+  const favSet = useMemo(() => new Set<GameId>(favorites), [favorites]);
+
+  const toggleFavorite = (e: MouseEvent, id: GameId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setFavorites((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [id, ...prev];
+      saveFavorites(next);
+      return next;
+    });
+  };
+
+  const toggleViewMode = () => {
+    setViewMode((prev) => {
+      const next: ViewMode = prev === 'compact' ? 'detailed' : 'compact';
+      try {
+        localStorage.setItem(VIEW_KEY, next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
   const totalWins = Object.values(stats).reduce((sum, s) => sum + (s?.wins ?? 0), 0);
   const totalPlayed = Object.values(stats).reduce((sum, s) => sum + (s?.played ?? 0), 0);
 
@@ -78,6 +147,139 @@ export function HubApp() {
     : `${import.meta.env.BASE_URL}/`;
   const getHref = (game: GameEntry) =>
     import.meta.env.DEV ? `http://localhost:${game.devPort}/` : `${baseUrl}${game.id}/`;
+
+  const recentGames = useMemo(() => {
+    return HUB_GAMES.filter((g) => (stats[g.id]?.lastPlayed ?? 0) > 0)
+      .sort((a, b) => (stats[b.id]?.lastPlayed ?? 0) - (stats[a.id]?.lastPlayed ?? 0))
+      .slice(0, 8);
+  }, [stats]);
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const matchesQuery = (game: GameEntry): boolean => {
+    if (!normalizedQuery) return true;
+    const locName = (tOptional(`game.${game.id}.name`) ?? game.name).toLowerCase();
+    const locBadge = (tOptional(`game.${game.id}.badge`) ?? game.badge).toLowerCase();
+    const locTagline = (tOptional(`game.${game.id}.tagline`) ?? game.tagline).toLowerCase();
+    return (
+      locName.includes(normalizedQuery) ||
+      locBadge.includes(normalizedQuery) ||
+      locTagline.includes(normalizedQuery) ||
+      game.name.toLowerCase().includes(normalizedQuery) ||
+      game.badge.toLowerCase().includes(normalizedQuery) ||
+      game.id.toLowerCase().includes(normalizedQuery)
+    );
+  };
+
+  const filteredGames = useMemo(() => {
+    return HUB_GAMES.filter((g) => {
+      if (activeFilter === 'favorites' && !favSet.has(g.id)) return false;
+      if (activeFilter !== 'all' && activeFilter !== 'favorites' && g.group !== activeFilter) {
+        return false;
+      }
+      return matchesQuery(g);
+    });
+  }, [activeFilter, favSet, normalizedQuery, langSetting]);
+
+  const favoriteGames = useMemo(
+    () => HUB_GAMES.filter((g) => favSet.has(g.id)),
+    [favSet],
+  );
+
+  const launchRandom = () => {
+    const pool = filteredGames.length > 0 ? filteredGames : HUB_GAMES;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) {
+      window.location.href = getHref(pick);
+    }
+  };
+
+  const renderCard = (game: GameEntry) => {
+    const statText = formatStatBadge(game, stats[game.id]);
+    const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
+    const gameBadge = tOptional(`game.${game.id}.badge`) ?? game.badge;
+    const gameTagline = tOptional(`game.${game.id}.tagline`) ?? game.tagline;
+    const isFav = favSet.has(game.id);
+    const isCompact = viewMode === 'compact';
+
+    return (
+      <a
+        key={game.id}
+        href={getHref(game)}
+        className={`hub-card${isCompact ? ' hub-card--compact' : ''}`}
+        style={{ '--card-accent': game.accent } as CSSProperties}
+      >
+        <div className="hub-card-top">
+          <div className="hub-card-id">
+            <img
+              className="hub-card-icon"
+              src={game.icon}
+              alt=""
+              width={isCompact ? 38 : 42}
+              height={isCompact ? 38 : 42}
+            />
+            {!isCompact && (
+              <span className="hub-card-badge">
+                <span className="hub-card-dot" />
+                {gameBadge}
+              </span>
+            )}
+          </div>
+          <div className="hub-card-actions">
+            <button
+              type="button"
+              className={`hub-fav-btn${isFav ? ' is-fav' : ''}`}
+              aria-pressed={isFav}
+              aria-label={isFav ? t('hub.favoriteRemove') : t('hub.favoriteAdd')}
+              title={isFav ? t('hub.favoriteRemove') : t('hub.favoriteAdd')}
+              onClick={(e) => toggleFavorite(e, game.id)}
+            >
+              <Icon name={isFav ? 'starFilled' : 'star'} size={15} />
+            </button>
+            {!isCompact && <Icon name="chevron" size={16} />}
+          </div>
+        </div>
+
+        <h2>{gameName}</h2>
+
+        {isCompact ? (
+          <span className="hub-card-badge hub-card-badge--compact">
+            <span className="hub-card-dot" />
+            {gameBadge}
+          </span>
+        ) : (
+          <>
+            <p>{gameTagline}</p>
+            <ul className="hub-highlights">
+              {game.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {statText && (
+          <div className="hub-stat-chip">
+            <Icon name="trophy" size={12} />
+            <span>{statText}</span>
+          </div>
+        )}
+      </a>
+    );
+  };
+
+  const filterChips: Array<{ id: FilterId; label: string; count: number; star?: boolean }> = [
+    { id: 'all', label: t('hub.filter.all'), count: HUB_GAMES.length },
+    { id: 'favorites', label: t('hub.filter.favorites'), count: favoriteGames.length, star: true },
+    ...GROUPS.map((g) => ({
+      id: g.id as FilterId,
+      label: t(g.filterKey),
+      count: HUB_GAMES.filter((game) => game.group === g.id).length,
+    })),
+  ];
+
+  const showShelves = activeFilter === 'all' && !normalizedQuery;
+  const isFlatList = activeFilter === 'favorites' || normalizedQuery.length > 0;
 
   return (
     <main className="hub-page">
@@ -133,55 +335,142 @@ export function HubApp() {
           </div>
         </header>
 
-        {GROUPS.map((group) => {
-          const games = HUB_GAMES.filter((g) => g.group === group.id);
-          const groupTitle = t(group.titleKey);
-          return (
-            <section key={group.id} aria-label={groupTitle}>
-              <h2 className="hub-section-title">{groupTitle}</h2>
-              <div className="hub-grid">
-                {games.map((game) => {
-                  const statText = formatStatBadge(game, stats[game.id]);
-                  const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
-                  const gameBadge = tOptional(`game.${game.id}.badge`) ?? game.badge;
-                  const gameTagline = tOptional(`game.${game.id}.tagline`) ?? game.tagline;
-                  return (
-                    <a
-                      key={game.id}
-                      href={getHref(game)}
-                      className="hub-card"
-                      style={{ '--card-accent': game.accent } as CSSProperties}
-                    >
-                      <div className="hub-card-top">
-                        <div className="hub-card-id">
-                          <img className="hub-card-icon" src={game.icon} alt="" width={42} height={42} />
-                          <span className="hub-card-badge">
-                            <span className="hub-card-dot" />
-                            {gameBadge}
-                          </span>
-                        </div>
-                        <Icon name="chevron" size={16} />
-                      </div>
-                      <h2>{gameName}</h2>
-                      <p>{gameTagline}</p>
-                      <ul className="hub-highlights">
-                        {game.highlights.map((h) => (
-                          <li key={h}>{h}</li>
-                        ))}
-                      </ul>
-                      {statText && (
-                        <div className="hub-stat-chip">
-                          <Icon name="trophy" size={13} />
-                          <span>{statText}</span>
-                        </div>
-                      )}
-                    </a>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
+        <nav className="hub-toolbar" aria-label={t('hub.searchPlaceholder')}>
+          <div className="hub-toolbar-row">
+            <div className="hub-search-wrap">
+              <Icon name="search" size={16} className="hub-search-icon" />
+              <input
+                type="search"
+                className="hub-search-input"
+                placeholder={t('hub.searchPlaceholder')}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label={t('hub.searchPlaceholder')}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="hub-search-clear"
+                  onClick={() => setQuery('')}
+                  aria-label={t('hub.searchClear')}
+                >
+                  <Icon name="close" size={14} />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className="hub-tool-btn"
+              onClick={toggleViewMode}
+              title={viewMode === 'compact' ? t('hub.view.detailed') : t('hub.view.compact')}
+              aria-label={viewMode === 'compact' ? t('hub.view.detailed') : t('hub.view.compact')}
+            >
+              <Icon name={viewMode === 'compact' ? 'list' : 'grid'} size={17} />
+            </button>
+
+            <button
+              type="button"
+              className="hub-tool-btn hub-random-btn"
+              onClick={launchRandom}
+              title={t('hub.randomTitle')}
+            >
+              <Icon name="shuffle" size={16} />
+              <span>{t('hub.random')}</span>
+            </button>
+          </div>
+
+          <div className="hub-filter-bar" role="tablist" aria-label={t('hub.filter.all')}>
+            {filterChips.map((chip) => {
+              const active = activeFilter === chip.id;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`hub-filter-pill${active ? ' is-active' : ''}`}
+                  onClick={() => setActiveFilter(chip.id)}
+                >
+                  {chip.star && <Icon name="starFilled" size={12} />}
+                  <span>{chip.label}</span>
+                  <span className="hub-filter-count">{chip.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {showShelves && recentGames.length > 0 && (
+          <section className="hub-shelf-section" aria-label={t('hub.recent')}>
+            <h2 className="hub-section-title">{t('hub.recent')}</h2>
+            <div className="hub-recent-strip">
+              {recentGames.map((game) => {
+                const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
+                const statText = formatStatBadge(game, stats[game.id]);
+                return (
+                  <a
+                    key={game.id}
+                    href={getHref(game)}
+                    className="hub-recent-chip"
+                    style={{ '--card-accent': game.accent } as CSSProperties}
+                  >
+                    <img src={game.icon} alt="" width={32} height={32} className="hub-recent-icon" />
+                    <div className="hub-recent-meta">
+                      <span className="hub-recent-name">{gameName}</span>
+                      {statText && <span className="hub-recent-stat">{statText}</span>}
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {showShelves && favoriteGames.length > 0 && (
+          <section aria-label={t('hub.filter.favorites')}>
+            <h2 className="hub-section-title">{t('hub.filter.favorites')}</h2>
+            <div className={`hub-grid${viewMode === 'compact' ? ' hub-grid--compact' : ''}`}>
+              {favoriteGames.map(renderCard)}
+            </div>
+          </section>
+        )}
+
+        {filteredGames.length === 0 ? (
+          <div className="hub-empty">
+            <p>{activeFilter === 'favorites' && !normalizedQuery ? t('hub.emptyFavorites') : t('hub.empty')}</p>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => {
+                setActiveFilter('all');
+                setQuery('');
+              }}
+            >
+              {t('hub.resetFilters')}
+            </button>
+          </div>
+        ) : isFlatList ? (
+          <section aria-label={activeFilter === 'favorites' ? t('hub.filter.favorites') : t('hub.filter.all')}>
+            <div className={`hub-grid${viewMode === 'compact' ? ' hub-grid--compact' : ''}`}>
+              {filteredGames.map(renderCard)}
+            </div>
+          </section>
+        ) : (
+          GROUPS.filter((group) => activeFilter === 'all' || activeFilter === group.id).map((group) => {
+            const games = filteredGames.filter((g) => g.group === group.id);
+            if (games.length === 0) return null;
+            const groupTitle = t(group.titleKey);
+            return (
+              <section key={group.id} aria-label={groupTitle}>
+                <h2 className="hub-section-title">{groupTitle}</h2>
+                <div className={`hub-grid${viewMode === 'compact' ? ' hub-grid--compact' : ''}`}>
+                  {games.map(renderCard)}
+                </div>
+              </section>
+            );
+          })
+        )}
 
         <footer className="hub-footer">{t('hub.footer')}</footer>
       </div>
