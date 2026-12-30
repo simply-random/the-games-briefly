@@ -1,0 +1,42 @@
+{
+  "name": "the-games-briefly",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.hub.config.ts --host",
+    "dev:hub": "vite --config vite.hub.config.ts --host",
+    "dev:2048": "vite --config vite.2048.config.ts --host",
+    "dev:minesweeper": "vite --config vite.minesweeper.config.ts --host",
+    "dev:sudoku": "vite --config vite.sudoku.config.ts --host",
+    "dev:snake": "vite --config vite.snake.config.ts --host",
+    "dev:blocks": "vite --config vite.blocks.config.ts --host",
+    "dev:wordplay": "vite --config vite.wordplay.config.ts --host",
+    "dev:memory": "vite --config vite.memory.config.ts --host",
+    "test": "vitest run",
+    "build": "tsc --noEmit && node scripts/build_hub_all.mjs",
+    "build:hub": "tsc --noEmit && vite build --config vite.hub.config.ts",
+    "build:hub:all": "tsc --noEmit && node scripts/build_hub_all.mjs",
+    "build:2048": "tsc --noEmit && vite build --config vite.2048.config.ts",
+    "build:minesweeper": "tsc --noEmit && vite build --config vite.minesweeper.config.ts",
+    "build:sudoku": "tsc --noEmit && vite build --config vite.sudoku.config.ts",
+    "build:snake": "tsc --noEmit && vite build --config vite.snake.config.ts",
+    "build:blocks": "tsc --noEmit && vite build --config vite.blocks.config.ts",
+    "build:wordplay": "tsc --noEmit && vite build --config vite.wordplay.config.ts",
+    "build:memory": "tsc --noEmit && vite build --config vite.memory.config.ts",
+    "preview:hub": "vite preview --config vite.hub.config.ts --host"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

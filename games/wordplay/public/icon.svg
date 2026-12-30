@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#0f172a"/>
+  <rect x="18" y="38" width="28" height="52" rx="8" fill="#14b8a6"/>
+  <rect x="50" y="38" width="28" height="52" rx="8" fill="#eab308"/>
+  <rect x="82" y="38" width="28" height="52" rx="8" fill="#334155"/>
+  <text x="32" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="26" fill="#0f172a">W</text>
+  <text x="64" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="26" fill="#0f172a">O</text>
+  <text x="96" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="26" fill="#f8fafc">R</text>
+</svg>

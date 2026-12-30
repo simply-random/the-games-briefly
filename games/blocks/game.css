@@ -1,0 +1,91 @@
+.blocks-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.blocks-board-wrap {
+  position: relative;
+  width: min(72vw, 280px);
+  aspect-ratio: 1 / 2;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px var(--shadow-color);
+}
+
+.blocks-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blocks-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 92px;
+}
+
+.blocks-next-card {
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.blocks-next-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.blocks-next-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.blocks-next-cell {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.blocks-touch-bar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 420px;
+}
+
+.blocks-touch-btn {
+  appearance: none;
+  min-width: 56px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.blocks-touch-btn:active {
+  background: var(--game-accent, var(--accent));
+  color: var(--on-accent);
+}
