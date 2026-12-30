@@ -209,7 +209,10 @@ export function AppFifteen() {
       <div className="f15-board-wrap">
         <div
           className={`f15-grid size-${state.size}`}
-          style={{ gridTemplateColumns: `repeat(${state.size}, 1fr)` }}
+          style={{
+            gridTemplateColumns: `repeat(${state.size}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${state.size}, minmax(0, 1fr))`,
+          }}
           role="grid"
           aria-label={`${state.size} by ${state.size} sliding puzzle`}
         >

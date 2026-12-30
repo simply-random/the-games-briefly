@@ -7,15 +7,26 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 16px 36px var(--shadow-color);
   user-select: none;
+  touch-action: manipulation;
 }
 
 .rev-grid {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   gap: 4px;
+  width: 100%;
+  aspect-ratio: 1;
 }
 
 .rev-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   aspect-ratio: 1;
   border-radius: 8px;
   border: 1px solid rgba(16, 185, 129, 0.25);
@@ -25,6 +36,7 @@
   justify-content: center;
   padding: 4px;
   cursor: default;
+  touch-action: manipulation;
 }
 
 .rev-cell.valid {
@@ -36,6 +48,7 @@
 }
 
 .rev-disc {
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 999px;
@@ -57,6 +70,7 @@
 }
 
 .rev-hint {
+  display: block;
   width: 28%;
   height: 28%;
   border-radius: 999px;

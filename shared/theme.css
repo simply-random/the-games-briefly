@@ -53,6 +53,7 @@ body,
 button {
   font: inherit;
   color: inherit;
+  margin: 0;
 }
 
 /* Segmented control */
@@ -97,7 +98,7 @@ button {
     radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--game-accent, var(--accent)) 18%, transparent), transparent 45%),
     radial-gradient(circle at 85% 92%, color-mix(in srgb, var(--game-accent, var(--accent)) 10%, transparent), transparent 45%),
     var(--bg);
-  padding: max(12px, var(--safe-top)) 12px max(18px, var(--safe-bottom));
+  padding: max(12px, var(--safe-top)) max(12px, env(safe-area-inset-right, 0px)) max(18px, var(--safe-bottom)) max(12px, env(safe-area-inset-left, 0px));
 }
 
 .game-topbar {

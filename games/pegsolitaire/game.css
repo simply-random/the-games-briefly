@@ -41,7 +41,8 @@
 
 .peg-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
   gap: clamp(5px, 1.8vw, 10px);
   width: 86%;
   height: 86%;
@@ -52,6 +53,13 @@
 }
 
 .peg-hole {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   aspect-ratio: 1;
   border-radius: 999px;
   border: 0;
@@ -86,6 +94,7 @@
 }
 
 .peg-piece {
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 999px;
@@ -113,6 +122,7 @@
 }
 
 .peg-target-dot {
+  display: block;
   width: 42%;
   height: 42%;
   border-radius: 999px;

@@ -236,7 +236,10 @@ export function AppGomoku() {
       <div className="gomoku-board-wrap">
         <div
           className="gomoku-grid"
-          style={{ gridTemplateColumns: `repeat(${state.size}, 1fr)` }}
+          style={{
+            gridTemplateColumns: `repeat(${state.size}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${state.size}, minmax(0, 1fr))`,
+          }}
         >
           {state.board.flatMap((row, r) =>
             row.map((cell, c) => {

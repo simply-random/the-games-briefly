@@ -55,12 +55,13 @@
 
 .man-board {
   display: grid;
-  grid-template-columns: minmax(52px, 1fr) 6fr minmax(52px, 1fr);
+  grid-template-columns: minmax(48px, 1fr) minmax(0, 6fr) minmax(48px, 1fr);
   gap: 10px;
   align-items: stretch;
 }
 
 .man-store {
+  min-width: 0;
   border-radius: 20px;
   padding: 10px 6px;
   background: rgba(24, 10, 2, 0.42);
@@ -97,11 +98,12 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .man-row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -115,6 +117,12 @@
 }
 
 .man-pit {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   aspect-ratio: 1 / 1.12;
   border-radius: 18px;
   border: 2px solid transparent;
@@ -196,7 +204,7 @@
     border-radius: 20px;
   }
   .man-board {
-    grid-template-columns: minmax(42px, 1fr) 6fr minmax(42px, 1fr);
+    grid-template-columns: minmax(38px, 1fr) minmax(0, 6fr) minmax(38px, 1fr);
     gap: 5px;
   }
   .man-row {
@@ -205,10 +213,19 @@
   .man-pit {
     border-radius: 12px;
     padding: 4px 2px;
+    aspect-ratio: auto;
+    min-height: 58px;
+  }
+  .man-stones {
+    gap: 2px;
+    padding: 1px;
   }
   .man-store {
     border-radius: 14px;
     padding: 6px 3px;
+  }
+  .man-store-label {
+    font-size: 10px;
   }
   .man-stone {
     width: 6px;

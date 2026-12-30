@@ -178,7 +178,10 @@ export function AppLightsOut() {
       <div className="lo-board-wrap">
         <div
           className={`lo-grid size-${state.size}`}
-          style={{ gridTemplateColumns: `repeat(${state.size}, 1fr)` }}
+          style={{
+            gridTemplateColumns: `repeat(${state.size}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${state.size}, minmax(0, 1fr))`,
+          }}
           role="grid"
           aria-label={`${state.size} by ${state.size} Lights Out grid`}
         >

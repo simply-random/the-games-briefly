@@ -24,6 +24,10 @@
 }
 
 .mine-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 100%;
   aspect-ratio: 1;
   min-width: 24px;
   border-radius: 7px;

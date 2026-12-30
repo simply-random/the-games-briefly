@@ -13,11 +13,13 @@
 
 .word-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 7px;
 }
 
 .word-tile {
+  min-width: 0;
+  min-height: 0;
   aspect-ratio: 1;
   border-radius: 11px;
   border: 2px solid var(--glass-border);

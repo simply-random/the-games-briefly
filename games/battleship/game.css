@@ -114,6 +114,9 @@
 .bs-grid {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 1;
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
@@ -122,6 +125,13 @@
 }
 
 .bs-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   aspect-ratio: 1;
   border: 0;
   border-radius: 4px;

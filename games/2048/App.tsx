@@ -169,8 +169,8 @@ export function App2048() {
       <div
         className="board-2048"
         style={{
-          gridTemplateColumns: `repeat(${state.size}, 1fr)`,
-          gridTemplateRows: `repeat(${state.size}, 1fr)`,
+          gridTemplateColumns: `repeat(${state.size}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${state.size}, minmax(0, 1fr))`,
         }}
         onPointerDown={(e) => {
           touchStart.current = { x: e.clientX, y: e.clientY };
