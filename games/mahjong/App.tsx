@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -85,6 +86,7 @@ function renderTileFace(tile: MahjongTile) {
 }
 
 export function AppMahjong() {
+  const t = useT();
   const [prefs, setPrefs] = useState<MahjongPrefs>(() =>
     loadGamePrefs<MahjongPrefs>('mahjong', {
       layout: 'turtle',
@@ -245,7 +247,7 @@ export function AppMahjong() {
             onClick={handleUndo}
             disabled={state.history.length === 0 || state.won}
           >
-            Undo
+            {t('ui.undo')}
           </button>
           <button
             type="button"
@@ -253,7 +255,7 @@ export function AppMahjong() {
             onClick={handleHint}
             disabled={availableMoves.length === 0 || state.won}
           >
-            Hint
+            {t('ui.hint')}
           </button>
           <button
             type="button"
@@ -261,7 +263,7 @@ export function AppMahjong() {
             onClick={handleShuffle}
             disabled={state.won || activeTiles.length < 2}
           >
-            Shuffle
+            {t('ui.shuffle')}
           </button>
         </div>
       }
@@ -269,7 +271,7 @@ export function AppMahjong() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Layout</span>
+            <span>{t('ui.layout')}</span>
             <div className="seg-group">
               {(['turtle', 'pyramid', 'arena'] as MahjongLayout[]).map((layout) => (
                 <button
@@ -354,18 +356,18 @@ export function AppMahjong() {
 
         {state.deadlocked && !state.won && (
           <div className="board-banner">
-            <h2>No Moves Left</h2>
+            <h2>{t('ui.noMovesLeft')}</h2>
             <p>
               {remainingPairs} {remainingPairs === 1 ? 'pair' : 'pairs'} remaining. Shuffle the
               board or undo your last move.
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={handleShuffle}>
-                Shuffle Remaining
+                {t('ui.shuffle')}
               </button>
               {state.history.length > 0 && (
                 <button type="button" className="btn-secondary" onClick={handleUndo}>
-                  Undo
+                  {t('ui.undo')}
                 </button>
               )}
             </div>
@@ -374,10 +376,9 @@ export function AppMahjong() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>Board Cleared!</h2>
+            <h2>{t('ui.youWin')}</h2>
             <p>
-              {LAYOUT_LABELS[state.layout]} completed in {formatTime(elapsedSec)}
-              {state.shuffles > 0 ? ` (${state.shuffles} shuffle${state.shuffles > 1 ? 's' : ''})` : ''}
+              {LAYOUT_LABELS[state.layout]} · {t('ui.solvedIn', { time: formatTime(elapsedSec) })}
             </p>
             <div className="board-banner-actions">
               <button
@@ -385,7 +386,7 @@ export function AppMahjong() {
                 className="btn-primary"
                 onClick={() => startNewGame(prefs.layout)}
               >
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

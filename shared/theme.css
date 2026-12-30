@@ -474,6 +474,29 @@ dialog.game-dialog::backdrop {
   --muted: light-dark(#1e293b, #cbd5e1);
 }
 
+.daily-banner {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--game-accent, var(--accent));
+  background: color-mix(in srgb, var(--game-accent, var(--accent)) 12%, var(--glass-bg));
+  border: 1px solid color-mix(in srgb, var(--game-accent, var(--accent)) 32%, var(--glass-border));
+}
+
+.daily-banner.is-done {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--success) 34%, var(--glass-border));
+}
+
 @media (max-width: 480px) {
   .game-title {
     font-size: 15px;

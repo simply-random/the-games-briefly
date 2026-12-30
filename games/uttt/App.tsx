@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -59,6 +60,7 @@ function MarkO({ strokeWidth = 12 }: { strokeWidth?: number }) {
 }
 
 export function AppUttt() {
+  const t = useT();
   const [prefs, setPrefs] = useState<UtttPrefs>(() =>
     loadGamePrefs<UtttPrefs>('uttt', { mode: 'ai', difficulty: 'medium' }),
   );
@@ -148,13 +150,13 @@ export function AppUttt() {
   const winnerText =
     state.winner === 1
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'X Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: 'X' })
       : state.winner === 2
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'O Wins!'
-        : 'Draw Game!';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: 'O' })
+        : t('ui.draw');
 
   const canUndo =
     state.history.length > 0 && !(prefs.mode === 'ai' && state.turn === 2 && !state.over);
@@ -179,7 +181,7 @@ export function AppUttt() {
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -187,7 +189,7 @@ export function AppUttt() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -196,14 +198,14 @@ export function AppUttt() {
             onClick={handleUndo}
             disabled={!canUndo}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
       onRestart={restart}
       settingsContent={
         <div className="setting-row">
-          <span>AI difficulty</span>
+          <span>{t('ui.difficulty')}</span>
           <div className="seg-group">
             {(['easy', 'medium', 'hard'] as UtttDifficulty[]).map((d) => (
               <button
@@ -213,7 +215,7 @@ export function AppUttt() {
                 aria-pressed={prefs.difficulty === d}
                 onClick={() => updatePrefs({ difficulty: d })}
               >
-                {d[0].toUpperCase() + d.slice(1)}
+                {t(`ui.${d}`)}
               </button>
             ))}
           </div>
@@ -249,13 +251,9 @@ export function AppUttt() {
               ? winnerText
               : prefs.mode === 'ai'
                 ? state.turn === 1
-                  ? state.activeBoard === null
-                    ? 'Your Turn — Play any open board'
-                    : 'Your Turn — Play highlighted board'
-                  : 'AI Thinking…'
-                : state.activeBoard === null
-                  ? `${state.turn === 1 ? 'X' : 'O'} Turn — Any open board`
-                  : `${state.turn === 1 ? 'X' : 'O'} Turn — Highlighted board`}
+                  ? t('ui.yourTurn')
+                  : t('ui.aiThinking')
+                : t('ui.turnOf', { player: state.turn === 1 ? 'X' : 'O' })}
           </span>
         </div>
       </div>
@@ -317,7 +315,7 @@ export function AppUttt() {
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

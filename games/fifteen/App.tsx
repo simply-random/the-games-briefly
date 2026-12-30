@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -26,6 +27,7 @@ const SIZE_LABELS: Record<FifteenSize, string> = {
 };
 
 export function AppFifteen() {
+  const t = useT();
   const [prefs, setPrefs] = useState<FifteenPrefs>(() =>
     loadGamePrefs<FifteenPrefs>('fifteen', {
       size: 4,
@@ -142,7 +144,7 @@ export function AppFifteen() {
         },
       ]}
       controls={
-        <div className="seg-group" role="group" aria-label="Grid size">
+        <div className="seg-group" role="group" aria-label={t('ui.gridSize')}>
           {([3, 4, 5] as FifteenSize[]).map((sz) => (
             <button
               key={sz}
@@ -160,7 +162,7 @@ export function AppFifteen() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Grid size</span>
+            <span>{t('ui.gridSize')}</span>
             <div className="seg-group">
               {([3, 4, 5] as FifteenSize[]).map((sz) => (
                 <button
@@ -234,9 +236,9 @@ export function AppFifteen() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>Puzzle Solved!</h2>
+            <h2>{t('ui.puzzleSolved')}</h2>
             <p>
-              {SIZE_LABELS[state.size]} cleared in {state.moves} moves ({formatTime(elapsedSec)})
+              {t('ui.movesCount', { moves: state.moves })} · {t('ui.solvedIn', { time: formatTime(elapsedSec) })}
             </p>
             <div className="board-banner-actions">
               <button
@@ -244,7 +246,7 @@ export function AppFifteen() {
                 className="btn-primary"
                 onClick={() => startNewGame(prefs.size)}
               >
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -105,6 +106,7 @@ function sortCaptured(pieces: PieceType[]): PieceType[] {
 }
 
 export function AppChess() {
+  const t = useT();
   const [prefs, setPrefs] = useState<ChessPrefs>(() =>
     loadGamePrefs<ChessPrefs>('chess', {
       mode: 'ai',
@@ -261,40 +263,46 @@ export function AppChess() {
   const materialAdv = useMemo(() => getMaterialAdvantage(state.board), [state.board]);
   const bestWins = loadGameStat('chess').wins;
 
-  const statusText = useMemo(() => {
+  const diffLabel = (d: ChessDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
+  const statusText = (() => {
     if (state.status === 'checkmate') {
       if (prefs.mode === 'ai') {
-        return state.winner === prefs.playerColor ? 'Checkmate — You Win!' : 'Checkmate — AI Wins!';
+        return state.winner === prefs.playerColor
+          ? `${t('ui.checkmate')} — ${t('ui.youWin')}`
+          : `${t('ui.checkmate')} — ${t('ui.aiWins')}`;
       }
-      return `Checkmate — ${state.winner === 'w' ? 'White' : 'Black'} Wins!`;
+      return `${t('ui.checkmate')} — ${t('ui.winnerWins', { winner: state.winner === 'w' ? t('ui.white') : t('ui.black') })}`;
     }
-    if (state.status === 'stalemate') return 'Draw — Stalemate';
-    if (state.status === 'draw-50') return 'Draw — 50-Move Rule';
-    if (state.status === 'draw-material') return 'Draw — Insufficient Material';
-    const side = state.turn === 'w' ? 'White' : 'Black';
-    const checkSuffix = state.inCheck ? ' (Check!)' : '';
+    if (state.status === 'stalemate') return `${t('ui.draw')} — ${t('ui.stalemate')}`;
+    if (state.status === 'draw-50' || state.status === 'draw-material') return t('ui.draw');
+    const side = state.turn === 'w' ? t('ui.white') : t('ui.black');
+    const checkSuffix = state.inCheck ? ` (${t('ui.inCheck')})` : '';
     if (prefs.mode === 'ai') {
       return state.turn === prefs.playerColor
-        ? `Your Turn (${side})${checkSuffix}`
-        : `AI Thinking…${checkSuffix}`;
+        ? `${t('ui.yourTurn')} (${side})${checkSuffix}`
+        : `${t('ui.aiThinking')}${checkSuffix}`;
     }
-    return `${side} to Move${checkSuffix}`;
-  }, [state, prefs.mode, prefs.playerColor]);
+    return `${t('ui.turnOf', { player: side })}${checkSuffix}`;
+  })();
 
   const bannerTitle =
     state.status === 'checkmate'
       ? prefs.mode === 'ai'
         ? state.winner === prefs.playerColor
-          ? 'Checkmate! You Win!'
-          : 'Checkmate — AI Wins'
-        : `${state.winner === 'w' ? 'White' : 'Black'} Wins!`
-      : 'Draw Game';
+          ? t('ui.youWin')
+          : t('ui.aiWins')
+        : t('ui.winnerWins', { winner: state.winner === 'w' ? t('ui.white') : t('ui.black') })
+      : state.status === 'stalemate'
+        ? t('ui.stalemate')
+        : t('ui.draw');
 
   const bannerSub =
     state.status === 'checkmate'
-      ? `Game finished in ${state.fullMoveNumber} moves.`
+      ? t('ui.movesCount', { moves: state.fullMoveNumber })
       : state.status === 'stalemate'
-        ? 'No legal moves remaining (Stalemate).'
+        ? t('ui.noMovesLeft')
         : state.status === 'draw-50'
           ? '50 moves without capture or pawn advance.'
           : 'Insufficient material to force checkmate.';
@@ -318,20 +326,20 @@ export function AppChess() {
       accent="#4f46e5"
       iconUrl="./icon.svg"
       pills={[
-        { label: 'Turn', value: state.turn === 'w' ? 'White' : 'Black' },
+        { label: 'Turn', value: state.turn === 'w' ? t('ui.white') : t('ui.black') },
         { label: 'Move', value: state.fullMoveNumber },
         { label: 'Wins', value: bestWins },
       ]}
       controls={
         <div className="chess-controls">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -339,7 +347,7 @@ export function AppChess() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -348,7 +356,7 @@ export function AppChess() {
             onClick={handleUndo}
             disabled={history.length <= 1 || isAiTurn}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -356,7 +364,7 @@ export function AppChess() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as ChessDifficulty[]).map((d) => (
                 <button
@@ -366,13 +374,13 @@ export function AppChess() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
           </div>
           <div className="setting-row">
-            <span>Play as (vs. AI)</span>
+            <span>{t('ui.playAs')}</span>
             <div className="seg-group">
               <button
                 type="button"
@@ -380,7 +388,7 @@ export function AppChess() {
                 aria-pressed={prefs.playerColor === 'w'}
                 onClick={() => updatePrefs({ playerColor: 'w' })}
               >
-                White
+                {t('ui.white')}
               </button>
               <button
                 type="button"
@@ -388,12 +396,12 @@ export function AppChess() {
                 aria-pressed={prefs.playerColor === 'b'}
                 onClick={() => updatePrefs({ playerColor: 'b' })}
               >
-                Black
+                {t('ui.black')}
               </button>
             </div>
           </div>
           <label className="setting-row setting-toggle">
-            <span>Show legal move hints</span>
+            <span>{t('ui.showLegalMoves')}</span>
             <input
               type="checkbox"
               checked={prefs.showHints}
@@ -426,11 +434,11 @@ export function AppChess() {
           <span>
             {prefs.mode === 'ai'
               ? topColor === aiColor
-                ? `AI (${prefs.difficulty})`
-                : 'You'
+                ? `${t('ui.ai')} (${diffLabel(prefs.difficulty)})`
+                : t('ui.you')
               : topColor === 'w'
-                ? 'White'
-                : 'Black'}
+                ? t('ui.white')
+                : t('ui.black')}
           </span>
           {topAdv > 0 && <span className="chess-adv">+{topAdv}</span>}
         </div>
@@ -497,9 +505,9 @@ export function AppChess() {
         </div>
 
         {pendingPromo && (
-          <div className="chess-promo-overlay" role="dialog" aria-label="Choose promotion piece">
+          <div className="chess-promo-overlay" role="dialog" aria-label={t('ui.choosePromotion')}>
             <div className="chess-promo-card">
-              <div className="chess-promo-title">Promote Pawn</div>
+              <div className="chess-promo-title">{t('ui.choosePromotion')}</div>
               <div className="chess-promo-options">
                 {PROMO_CHOICES.map((promoType) => {
                   const move = pendingPromo.find((m) => m.promotion === promoType);
@@ -522,7 +530,7 @@ export function AppChess() {
                 className="btn-secondary"
                 onClick={() => setPendingPromo(null)}
               >
-                Cancel
+                {t('ui.cancel')}
               </button>
             </div>
           </div>
@@ -534,7 +542,7 @@ export function AppChess() {
             <p>{bannerSub}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>
@@ -547,11 +555,11 @@ export function AppChess() {
           <span>
             {prefs.mode === 'ai'
               ? bottomColor === aiColor
-                ? `AI (${prefs.difficulty})`
-                : 'You'
+                ? `${t('ui.ai')} (${diffLabel(prefs.difficulty)})`
+                : t('ui.you')
               : bottomColor === 'w'
-                ? 'White'
-                : 'Black'}
+                ? t('ui.white')
+                : t('ui.black')}
           </span>
           {bottomAdv > 0 && <span className="chess-adv">+{bottomAdv}</span>}
         </div>

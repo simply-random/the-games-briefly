@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -34,6 +35,7 @@ function sameSource(a: FreeCellSource | null, b: FreeCellSource): boolean {
 }
 
 export function AppFreeCell() {
+  const t = useT();
   const [prefs, setPrefs] = useState<FreeCellPrefs>(() =>
     loadGamePrefs<FreeCellPrefs>('freecell', { autoFoundation: true }),
   );
@@ -206,7 +208,7 @@ export function AppFreeCell() {
             onClick={handleUndo}
             disabled={history.length === 0}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -367,13 +369,13 @@ export function AppFreeCell() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>Cleared!</h2>
+            <h2>{t('ui.youWin')}</h2>
             <p>
-              {state.moves} moves · {formatTime(elapsed)}
+              {t('ui.movesCount', { moves: state.moves })} · {formatTime(elapsed)}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                New Deal
+                {t('ui.newDeal')}
               </button>
             </div>
           </div>

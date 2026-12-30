@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -20,6 +21,7 @@ interface ReversiPrefs {
 }
 
 export function AppReversi() {
+  const t = useT();
   const [prefs, setPrefs] = useState<ReversiPrefs>(() =>
     loadGamePrefs<ReversiPrefs>('reversi', { mode: 'ai', difficulty: 'medium', showHints: true }),
   );
@@ -94,13 +96,13 @@ export function AppReversi() {
   const winnerText =
     counts.dark > counts.light
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Dark Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.dark') })
       : counts.light > counts.dark
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'Light Wins!'
-        : 'Draw Game!';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: t('ui.light') })
+        : t('ui.draw');
 
   return (
     <GameShell
@@ -120,7 +122,7 @@ export function AppReversi() {
             aria-pressed={prefs.mode === 'ai'}
             onClick={() => updatePrefs({ mode: 'ai' })}
           >
-            vs. AI
+            {t('ui.vsAi')}
           </button>
           <button
             type="button"
@@ -128,7 +130,7 @@ export function AppReversi() {
             aria-pressed={prefs.mode === 'pvp'}
             onClick={() => updatePrefs({ mode: 'pvp' })}
           >
-            2P
+            {t('ui.twoPlayers')}
           </button>
         </div>
       }
@@ -136,7 +138,7 @@ export function AppReversi() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as ReversiDifficulty[]).map((d) => (
                 <button
@@ -146,13 +148,13 @@ export function AppReversi() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
           </div>
           <label className="setting-row setting-toggle">
-            <span>Show legal move dots</span>
+            <span>{t('ui.showLegalMoves')}</span>
             <input
               type="checkbox"
               checked={prefs.showHints}
@@ -177,11 +179,11 @@ export function AppReversi() {
             ? `${winnerText} (${counts.dark}–${counts.light})`
             : prefs.mode === 'ai'
               ? state.turn === 1
-                ? 'Your Turn (Dark)'
-                : 'AI Thinking…'
+                ? `${t('ui.yourTurn')} (${t('ui.dark')})`
+                : t('ui.aiThinking')
               : state.turn === 1
-                ? 'Dark Turn'
-                : 'Light Turn')}
+                ? t('ui.turnOf', { player: t('ui.dark') })
+                : t('ui.turnOf', { player: t('ui.light') }))}
       </div>
 
       <div className="rev-board-wrap">
@@ -213,11 +215,11 @@ export function AppReversi() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              Dark {counts.dark} — Light {counts.light}
+              {t('ui.dark')} {counts.dark} — {t('ui.light')} {counts.light}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

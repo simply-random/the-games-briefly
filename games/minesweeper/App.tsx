@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -7,7 +9,6 @@ import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
 import {
   countFlags,
   createBoard,
-  DIFFICULTIES,
   revealCell,
   toggleFlag,
   type Difficulty,
@@ -20,11 +21,17 @@ interface MinePrefs {
 }
 
 export function AppMinesweeper() {
+  const t = useT();
   const [prefs, setPrefs] = useState<MinePrefs>(() =>
     loadGamePrefs<MinePrefs>('minesweeper', { difficulty: 'easy', chordClick: true }),
   );
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const [isDaily, setIsDaily] = useState(() => isDailyUrl());
+  const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('minesweeper', todayKey));
   const difficulty = prefs.difficulty;
-  const [state, setState] = useState<MineState>(() => createBoard(prefs.difficulty));
+  const [state, setState] = useState<MineState>(() =>
+    createBoard(isDailyUrl() ? 'medium' : prefs.difficulty),
+  );
   const [flagMode, setFlagMode] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [bestTime, setBestTime] = useState(() => loadGameStat('minesweeper').bestTimeSec);
@@ -34,6 +41,7 @@ export function AppMinesweeper() {
     setPrefs(next);
     saveGamePrefs('minesweeper', next);
     if (patch.difficulty && patch.difficulty !== prefs.difficulty) {
+      setIsDaily(false);
       setState(createBoard(patch.difficulty));
       setElapsed(0);
     }
@@ -48,15 +56,18 @@ export function AppMinesweeper() {
   const restart = useCallback(
     (diff: Difficulty = difficulty) => {
       if (diff !== difficulty) {
+        setIsDaily(false);
         const next = { ...prefs, difficulty: diff };
         setPrefs(next);
         saveGamePrefs('minesweeper', next);
+        setState(createBoard(diff));
+      } else {
+        setState(createBoard(isDaily ? 'medium' : diff));
       }
-      setState(createBoard(diff));
       setElapsed(0);
       sfx.tap();
     },
-    [difficulty, prefs],
+    [difficulty, prefs, isDaily],
   );
 
   const handleCellClick = (r: number, c: number) => {
@@ -73,11 +84,16 @@ export function AppMinesweeper() {
     }
     if (!prefs.chordClick && state.board[r]?.[c]?.revealed) return;
     setState((curr) => {
-      const next = revealCell(curr, r, c);
+      const rng = isDaily ? getDailyRng('minesweeper', todayKey) : Math.random;
+      const next = revealCell(curr, r, c, rng);
       if (next === curr) return curr;
       if (next.status === 'won' && curr.status !== 'won') {
         sfx.win();
         vibrate([30, 40, 60]);
+        if (isDaily) {
+          recordDailyCompletion('minesweeper', todayKey);
+          setDailyDone(true);
+        }
         const updated = recordGameResult('minesweeper', { won: true, timeSec: elapsed });
         setBestTime(updated.bestTimeSec);
       } else if (next.status === 'lost' && curr.status !== 'lost') {
@@ -107,6 +123,7 @@ export function AppMinesweeper() {
       title="Minesweeper"
       accent="#ef4444"
       iconUrl="./icon.svg"
+      dailyBadge={isDaily ? { date: todayKey, completed: dailyDone } : undefined}
       pills={[
         { label: 'Mines', value: minesLeft },
         { label: 'Time', value: formatTime(elapsed) },
@@ -114,7 +131,7 @@ export function AppMinesweeper() {
       ]}
       controls={
         <div className="mine-toolbar">
-          <div className="seg-group" role="group" aria-label="Difficulty">
+          <div className="seg-group" role="group" aria-label={t('ui.difficulty')}>
             {(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => (
               <button
                 key={d}
@@ -123,7 +140,7 @@ export function AppMinesweeper() {
                 aria-pressed={difficulty === d}
                 onClick={() => restart(d)}
               >
-                {DIFFICULTIES[d].label}
+                {t(`ui.${d}`)}
               </button>
             ))}
           </div>
@@ -139,7 +156,7 @@ export function AppMinesweeper() {
             }
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Icon name="flag" size={14} /> {flagMode ? 'Flagging' : 'Digging'}
+              <Icon name="flag" size={14} /> {flagMode ? t('ui.flag') : t('ui.reveal')}
             </span>
           </button>
         </div>
@@ -148,7 +165,7 @@ export function AppMinesweeper() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board size</span>
+            <span>{t('ui.boardSize')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => (
                 <button
@@ -158,13 +175,13 @@ export function AppMinesweeper() {
                   aria-pressed={difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {DIFFICULTIES[d].label}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
           </div>
           <label className="setting-row setting-toggle">
-            <span>Tap revealed number to chord</span>
+            <span>{t('ui.chordClick')}</span>
             <input
               type="checkbox"
               checked={prefs.chordClick}
@@ -218,15 +235,15 @@ export function AppMinesweeper() {
 
         {(state.status === 'won' || state.status === 'lost') && (
           <div className="board-banner">
-            <h2>{state.status === 'won' ? 'Field Cleared!' : 'Boom!'}</h2>
+            <h2>{state.status === 'won' ? t('ui.youWin') : t('ui.gameOver')}</h2>
             <p>
               {state.status === 'won'
-                ? `Solved in ${formatTime(elapsed)}`
-                : 'You uncovered a hidden mine.'}
+                ? t('ui.solvedIn', { time: formatTime(elapsed) })
+                : t('ui.youLost')}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart(difficulty)}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

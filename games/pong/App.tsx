@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -23,6 +24,7 @@ import {
 } from './engine';
 
 export function AppPong() {
+  const t = useT();
   const [config, setConfig] = useState<PongConfig>(() =>
     loadGamePrefs<PongConfig>('pong', DEFAULT_PONG_CONFIG),
   );
@@ -267,11 +269,11 @@ export function AppPong() {
   const winnerLabel =
     hud.winner === 'left'
       ? config.mode === 'ai'
-        ? 'You Win!'
-        : 'Player 1 Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.player1') })
       : config.mode === 'ai'
-        ? 'AI Wins'
-        : 'Player 2 Wins!';
+        ? t('ui.aiWins')
+        : t('ui.winnerWins', { winner: t('ui.player2') });
 
   return (
     <GameShell
@@ -288,7 +290,11 @@ export function AppPong() {
         <button type="button" className="btn-secondary" onClick={togglePlayPause}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <Icon name={hud.status === 'playing' ? 'pause' : 'play'} size={14} />
-            {hud.status === 'playing' ? 'Pause' : 'Play'}
+            {hud.status === 'playing'
+              ? t('ui.pause')
+              : hud.status === 'paused'
+                ? t('ui.resume')
+                : t('ui.start')}
           </span>
         </button>
       }
@@ -296,12 +302,12 @@ export function AppPong() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Mode</span>
+            <span>{t('ui.mode')}</span>
             <div className="seg-group">
               {(
                 [
-                  { id: 'ai', label: 'vs. AI' },
-                  { id: '2p', label: '2P Local' },
+                  { id: 'ai', label: t('ui.vsAi') },
+                  { id: '2p', label: t('ui.twoPlayers') },
                 ] as Array<{ id: PongMode; label: string }>
               ).map((m) => (
                 <button
@@ -319,7 +325,7 @@ export function AppPong() {
 
           {config.mode === 'ai' && (
             <div className="setting-row">
-              <span>AI Difficulty</span>
+              <span>{t('ui.difficulty')}</span>
               <div className="seg-group">
                 {(['easy', 'medium', 'hard'] as PongDifficulty[]).map((d) => (
                   <button
@@ -329,7 +335,7 @@ export function AppPong() {
                     aria-pressed={config.difficulty === d}
                     onClick={() => updateConfig({ difficulty: d })}
                   >
-                    {d[0].toUpperCase() + d.slice(1)}
+                    {t(`ui.${d}`)}
                   </button>
                 ))}
               </div>
@@ -354,7 +360,7 @@ export function AppPong() {
           </div>
 
           <div className="setting-row">
-            <span>Ball Speed</span>
+            <span>{t('ui.speed')}</span>
             <div className="seg-group">
               {(['slow', 'normal', 'fast'] as PongSpeed[]).map((sp) => (
                 <button
@@ -364,7 +370,7 @@ export function AppPong() {
                   aria-pressed={config.ballSpeed === sp}
                   onClick={() => updateConfig({ ballSpeed: sp })}
                 >
-                  {sp[0].toUpperCase() + sp.slice(1)}
+                  {t(`ui.${sp}`)}
                 </button>
               ))}
             </div>
@@ -409,12 +415,12 @@ export function AppPong() {
             <h2>Pong</h2>
             <p>
               {config.mode === 'ai'
-                ? `First to ${config.winningScore} · ${config.difficulty[0].toUpperCase() + config.difficulty.slice(1)} AI`
-                : `2P Local · First to ${config.winningScore}`}
+                ? `${config.winningScore} · ${t(`ui.${config.difficulty}`)} ${t('ui.ai')}`
+                : `${t('ui.twoPlayers')} · ${config.winningScore}`}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={togglePlayPause}>
-                Start Match
+                {t('ui.startGame')}
               </button>
             </div>
           </div>
@@ -422,10 +428,10 @@ export function AppPong() {
 
         {hud.status === 'paused' && (
           <div className="board-banner">
-            <h2>Paused</h2>
+            <h2>{t('ui.paused')}</h2>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={togglePlayPause}>
-                Resume
+                {t('ui.resume')}
               </button>
             </div>
           </div>
@@ -435,11 +441,11 @@ export function AppPong() {
           <div className="board-banner">
             <h2>{winnerLabel}</h2>
             <p>
-              Final Score: {hud.leftScore} – {hud.rightScore}
+              {t('ui.finalScore', { score: `${hud.leftScore} – ${hud.rightScore}` })}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart()}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

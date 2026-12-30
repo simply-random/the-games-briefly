@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -41,6 +42,7 @@ const BOARD_LINES: ReadonlyArray<[number, number]> = [
 ];
 
 export function AppMorris() {
+  const t = useT();
   const [prefs, setPrefs] = useState<MorrisPrefs>(() =>
     loadGamePrefs<MorrisPrefs>('morris', { mode: 'ai', difficulty: 'medium', allowFlying: true }),
   );
@@ -186,33 +188,34 @@ export function AppMorris() {
 
   const bestWins = loadGameStat('morris').wins;
 
-  const p1Label = prefs.mode === 'ai' ? 'Gold (You)' : 'Gold';
-  const p2Label = prefs.mode === 'ai' ? 'Dark (AI)' : 'Dark';
+  const diffLabel = (d: MorrisDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
+  const p1Label = prefs.mode === 'ai' ? `${t('ui.light')} (${t('ui.you')})` : t('ui.light');
+  const p2Label = prefs.mode === 'ai' ? `${t('ui.dark')} (${t('ui.ai')})` : t('ui.dark');
   const currentLabel = state.turn === 1 ? p1Label : p2Label;
   const isFlyingNow = !state.over && state.phase === 'moving' && canFly(state, state.turn);
 
   const winnerText =
     state.winner === 1
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Gold Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.light') })
       : prefs.mode === 'ai'
-        ? 'AI Wins!'
-        : 'Dark Wins!';
+        ? t('ui.aiWins')
+        : t('ui.winnerWins', { winner: t('ui.dark') });
 
   const statusText = state.over
     ? winnerText
     : isAITurn
-      ? state.phase === 'capture'
-        ? 'AI formed a Mill — removing a piece…'
-        : 'AI Thinking…'
+      ? t('ui.aiThinking')
       : state.phase === 'capture'
         ? `${currentLabel}: Mill formed! Tap an opponent piece to remove`
         : state.phase === 'placing'
-          ? `${currentLabel}: Place a piece (${state.unplaced[state.turn]} left)`
+          ? `${t('ui.turnOf', { player: currentLabel })} (${state.unplaced[state.turn]})`
           : isFlyingNow
-            ? `${currentLabel}: Flying! Tap a piece, then any empty point`
-            : `${currentLabel}: Slide a piece to an adjacent point`;
+            ? `${t('ui.turnOf', { player: currentLabel })}`
+            : t('ui.turnOf', { player: currentLabel });
 
   return (
     <GameShell
@@ -226,14 +229,14 @@ export function AppMorris() {
       ]}
       controls={
         <div className="morris-actions-bar">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -241,7 +244,7 @@ export function AppMorris() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -250,7 +253,7 @@ export function AppMorris() {
             onClick={handleUndo}
             disabled={history.length === 0 || isAITurn}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -258,7 +261,7 @@ export function AppMorris() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as MorrisDifficulty[]).map((d) => (
                 <button
@@ -268,7 +271,7 @@ export function AppMorris() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
@@ -413,11 +416,11 @@ export function AppMorris() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              Gold {counts.p1} — Dark {counts.p2}
+              {t('ui.light')} {counts.p1} — {t('ui.dark')} {counts.p2}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

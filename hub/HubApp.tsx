@@ -1,4 +1,14 @@
-import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type MouseEvent } from 'react';
+import { downloadSaveBackup, importSaveData, resetAllStats } from '../shared/backup';
+import {
+  DAILY_GAME_IDS,
+  getDailyStreak,
+  getTodayKey,
+  isDailyCompleted,
+  loadDailyStore,
+  type DailyGameId,
+  type DailyStore,
+} from '../shared/daily';
 import { Icon } from '../shared/Icon';
 import {
   LANGUAGES,
@@ -8,6 +18,7 @@ import {
   useLanguageSetting,
   type MessageKey,
 } from '../shared/i18n';
+import { Modal } from '../shared/Modal';
 import { registerOfflineSW } from '../shared/pwa';
 import { formatTime, loadAllStats, type GameId, type GameStat, type StatsStore } from '../shared/stats';
 import { useTheme, type ThemeSetting } from '../shared/theme';
@@ -90,15 +101,24 @@ export function HubApp() {
   const [theme, setTheme] = useTheme();
   const [langSetting, setLangSetting] = useLanguageSetting();
   const [stats, setStats] = useState<StatsStore>(() => loadAllStats());
+  const [dailyStore, setDailyStore] = useState<DailyStore>(() => loadDailyStore());
   const [favorites, setFavorites] = useState<GameId[]>(() => loadFavorites());
   const [viewMode, setViewMode] = useState<ViewMode>(() => loadInitialView());
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
   const [query, setQuery] = useState('');
+  const [statsOpen, setStatsOpen] = useState(false);
+  const [backupMsg, setBackupMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const dailyStreak = useMemo(() => getDailyStreak(todayKey, dailyStore), [todayKey, dailyStore]);
 
   useEffect(() => {
     registerOfflineSW();
     const refresh = () => {
       setStats(loadAllStats());
+      setDailyStore(loadDailyStore());
       setFavorites(loadFavorites());
     };
     window.addEventListener('focus', refresh);
@@ -141,6 +161,62 @@ export function HubApp() {
 
   const totalWins = Object.values(stats).reduce((sum, s) => sum + (s?.wins ?? 0), 0);
   const totalPlayed = Object.values(stats).reduce((sum, s) => sum + (s?.played ?? 0), 0);
+  const winRate = totalPlayed > 0 ? Math.round((totalWins / totalPlayed) * 100) : 0;
+  const bestStreak = Object.values(stats).reduce((best, s) => Math.max(best, s?.maxStreak ?? 0), 0);
+  const gamesTried = HUB_GAMES.filter((g) => (stats[g.id]?.played ?? 0) > 0).length;
+
+  const dailyGames = useMemo(
+    () =>
+      DAILY_GAME_IDS.map((id) => {
+        const game = HUB_GAMES.find((g) => g.id === id);
+        return game ? { id, game } : null;
+      }).filter((entry): entry is { id: DailyGameId; game: GameEntry } => Boolean(entry)),
+    [],
+  );
+
+  const statsRows = useMemo(
+    () =>
+      HUB_GAMES.map((game) => ({ game, stat: stats[game.id] }))
+        .filter((row): row is { game: GameEntry; stat: GameStat } => Boolean(row.stat && row.stat.played > 0))
+        .sort((a, b) => b.stat.played - a.stat.played || b.stat.wins - a.stat.wins),
+    [stats],
+  );
+
+  const handleExport = () => {
+    downloadSaveBackup();
+    setBackupMsg({ kind: 'ok', text: t('stats.exportDone') });
+  };
+
+  const handleImportFile = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = typeof reader.result === 'string' ? reader.result : '';
+      const res = importSaveData(text);
+      if (res.ok) {
+        setStats(loadAllStats());
+        setDailyStore(loadDailyStore());
+        setFavorites(loadFavorites());
+        setBackupMsg({
+          kind: 'ok',
+          text: t('stats.importDone', { games: res.gamesImported, days: res.dailyDays }),
+        });
+      } else {
+        setBackupMsg({ kind: 'err', text: t('stats.importError') });
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleResetStats = () => {
+    resetAllStats();
+    setStats(loadAllStats());
+    setDailyStore(loadDailyStore());
+    setConfirmReset(false);
+    setBackupMsg({ kind: 'ok', text: t('stats.resetDone') });
+  };
 
   const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL
@@ -298,6 +374,20 @@ export function HubApp() {
           </div>
 
           <div className="hub-controls">
+            <button
+              type="button"
+              className="hub-tool-btn"
+              onClick={() => {
+                setBackupMsg(null);
+                setConfirmReset(false);
+                setStatsOpen(true);
+              }}
+              title={t('stats.openTitle')}
+            >
+              <Icon name="chart" size={16} />
+              <span>{t('stats.button')}</span>
+            </button>
+
             <select
               className="lang-select"
               aria-label={t('language')}
@@ -402,6 +492,55 @@ export function HubApp() {
           </div>
         </nav>
 
+        {showShelves && (
+          <section className="hub-daily-section" aria-label={t('daily.hubTitle')}>
+            <div className="hub-daily-head">
+              <div className="hub-daily-title-wrap">
+                <Icon name="calendar" size={14} />
+                <h2 className="hub-section-title" style={{ margin: 0 }}>{t('daily.hubTitle')}</h2>
+                <span className="hub-daily-progress">
+                  {dailyStreak.todayCount}/{dailyGames.length}
+                </span>
+              </div>
+              {dailyStreak.current > 0 && (
+                <span className="hub-daily-streak">
+                  <Icon name="flame" size={13} />
+                  {t('daily.streakBadge', { count: dailyStreak.current })}
+                </span>
+              )}
+            </div>
+            <div className="hub-daily-strip">
+              {dailyGames.map(({ id, game }) => {
+                const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
+                const done = isDailyCompleted(id, todayKey, dailyStore);
+                return (
+                  <a
+                    key={game.id}
+                    href={`${getHref(game)}?daily=1`}
+                    className={`hub-daily-chip${done ? ' is-done' : ''}`}
+                    style={{ '--card-accent': game.accent } as CSSProperties}
+                  >
+                    <img src={game.icon} alt="" width={30} height={30} className="hub-recent-icon" />
+                    <div className="hub-recent-meta">
+                      <span className="hub-recent-name">{gameName}</span>
+                      <span className="hub-daily-status">
+                        {done ? (
+                          <>
+                            <Icon name="check" size={11} />
+                            {t('daily.done')}
+                          </>
+                        ) : (
+                          t('daily.play')
+                        )}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {showShelves && recentGames.length > 0 && (
           <section className="hub-shelf-section" aria-label={t('hub.recent')}>
             <h2 className="hub-section-title">{t('hub.recent')}</h2>
@@ -475,6 +614,116 @@ export function HubApp() {
 
         <footer className="hub-footer">{t('hub.footer')}</footer>
       </div>
+
+      <Modal open={statsOpen} title={t('stats.modalTitle')} onClose={() => setStatsOpen(false)}>
+        <div className="stats-modal-body">
+          <div className="stats-kpi-grid">
+            <div className="stats-kpi">
+              <span className="stats-kpi-val">{totalPlayed.toLocaleString()}</span>
+              <span className="stats-kpi-lbl">{t('stats.played')}</span>
+            </div>
+            <div className="stats-kpi">
+              <span className="stats-kpi-val">{totalWins.toLocaleString()}</span>
+              <span className="stats-kpi-lbl">{t('stats.wins')}</span>
+            </div>
+            <div className="stats-kpi">
+              <span className="stats-kpi-val">{winRate}%</span>
+              <span className="stats-kpi-lbl">{t('stats.winRate')}</span>
+            </div>
+            <div className="stats-kpi">
+              <span className="stats-kpi-val">{bestStreak}</span>
+              <span className="stats-kpi-lbl">{t('stats.bestStreak')}</span>
+            </div>
+            <div className="stats-kpi">
+              <span className="stats-kpi-val">{dailyStreak.current}</span>
+              <span className="stats-kpi-lbl">{t('stats.dailyStreak')}</span>
+            </div>
+            <div className="stats-kpi">
+              <span className="stats-kpi-val">{gamesTried}/{HUB_GAMES.length}</span>
+              <span className="stats-kpi-lbl">{t('stats.gamesTried')}</span>
+            </div>
+          </div>
+
+          <div className="stats-section">
+            <div className="settings-section-title">{t('stats.perGame')}</div>
+            {statsRows.length === 0 ? (
+              <p className="stats-empty">{t('stats.empty')}</p>
+            ) : (
+              <div className="stats-list">
+                {statsRows.map(({ game, stat }) => {
+                  const name = tOptional(`game.${game.id}.name`) ?? game.name;
+                  const rate = stat.played > 0 ? Math.round((stat.wins / stat.played) * 100) : 0;
+                  const bestText =
+                    stat.bestTimeSec !== undefined
+                      ? formatTime(stat.bestTimeSec)
+                      : stat.bestScore !== undefined && stat.bestScore > 0
+                        ? stat.bestScore.toLocaleString()
+                        : '—';
+                  return (
+                    <div key={game.id} className="stats-row">
+                      <div className="stats-row-game">
+                        <img src={game.icon} alt="" width={22} height={22} className="stats-row-icon" />
+                        <span>{name}</span>
+                      </div>
+                      <div className="stats-row-nums">
+                        <span>{stat.wins}/{stat.played} ({rate}%)</span>
+                        <span className="stats-row-best">{bestText}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div className="stats-section">
+            <div className="settings-section-title">{t('stats.backupTitle')}</div>
+            <p className="stats-backup-desc">{t('stats.backupDesc')}</p>
+            <div className="stats-backup-actions">
+              <button type="button" className="btn-secondary" onClick={handleExport}>
+                <Icon name="download" size={14} /> {t('stats.export')}
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Icon name="upload" size={14} /> {t('stats.import')}
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                style={{ display: 'none' }}
+                onChange={handleImportFile}
+              />
+              {!confirmReset ? (
+                <button
+                  type="button"
+                  className="btn-secondary stats-reset-btn"
+                  onClick={() => setConfirmReset(true)}
+                >
+                  <Icon name="trash" size={14} /> {t('stats.reset')}
+                </button>
+              ) : (
+                <div className="stats-reset-confirm">
+                  <button type="button" className="btn-secondary stats-reset-btn" onClick={handleResetStats}>
+                    {t('stats.confirmReset')}
+                  </button>
+                  <button type="button" className="btn-secondary" onClick={() => setConfirmReset(false)}>
+                    {t('ui.cancel')}
+                  </button>
+                </div>
+              )}
+            </div>
+            {backupMsg && (
+              <p className={`stats-feedback ${backupMsg.kind === 'err' ? 'is-err' : 'is-ok'}`}>
+                {backupMsg.text}
+              </p>
+            )}
+          </div>
+        </div>
+      </Modal>
     </main>
   );
 }

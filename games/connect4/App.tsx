@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -21,6 +22,7 @@ interface Connect4Prefs {
 }
 
 export function AppConnect4() {
+  const t = useT();
   const [prefs, setPrefs] = useState<Connect4Prefs>(() =>
     loadGamePrefs<Connect4Prefs>('connect4', { mode: 'ai', difficulty: 'medium', firstTurn: 1 }),
   );
@@ -114,11 +116,11 @@ export function AppConnect4() {
   const turnLabel =
     prefs.mode === 'ai'
       ? state.turn === 1
-        ? 'Your Turn (Red)'
-        : 'AI Thinking…'
+        ? `${t('ui.yourTurn')} (${t('ui.red')})`
+        : t('ui.aiThinking')
       : state.turn === 1
-        ? 'Red Turn'
-        : 'Yellow Turn';
+        ? t('ui.turnOf', { player: t('ui.red') })
+        : t('ui.turnOf', { player: t('ui.yellow') });
 
   return (
     <GameShell
@@ -138,7 +140,7 @@ export function AppConnect4() {
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -146,12 +148,12 @@ export function AppConnect4() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button type="button" className="btn-secondary" onClick={undo} disabled={history.length === 0}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Icon name="undo" size={14} /> Undo
+              <Icon name="undo" size={14} /> {t('ui.undo')}
             </span>
           </button>
         </div>
@@ -160,7 +162,7 @@ export function AppConnect4() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as AIDifficulty[]).map((d) => (
                 <button
@@ -170,13 +172,13 @@ export function AppConnect4() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
           </div>
           <div className="setting-row">
-            <span>First move</span>
+            <span>{t('ui.firstPlayer')}</span>
             <div className="seg-group">
               <button
                 type="button"
@@ -184,7 +186,7 @@ export function AppConnect4() {
                 aria-pressed={prefs.firstTurn === 1}
                 onClick={() => updatePrefs({ firstTurn: 1 })}
               >
-                Red
+                {t('ui.red')}
               </button>
               <button
                 type="button"
@@ -192,7 +194,7 @@ export function AppConnect4() {
                 aria-pressed={prefs.firstTurn === 2}
                 onClick={() => updatePrefs({ firstTurn: 2 })}
               >
-                {prefs.mode === 'ai' ? 'AI' : 'Yellow'}
+                {prefs.mode === 'ai' ? t('ui.ai') : t('ui.yellow')}
               </button>
             </div>
           </div>
@@ -249,18 +251,18 @@ export function AppConnect4() {
           <div className="board-banner">
             <h2>
               {state.winner === 'draw'
-                ? 'Draw Game!'
+                ? t('ui.draw')
                 : state.winner === 1
                   ? prefs.mode === 'ai'
-                    ? 'You Win!'
-                    : 'Red Wins!'
+                    ? t('ui.youWin')
+                    : t('ui.winnerWins', { winner: t('ui.red') })
                   : prefs.mode === 'ai'
-                    ? 'AI Wins!'
-                    : 'Yellow Wins!'}
+                    ? t('ui.aiWins')
+                    : t('ui.winnerWins', { winner: t('ui.yellow') })}
             </h2>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

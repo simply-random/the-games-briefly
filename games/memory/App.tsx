@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
@@ -17,6 +18,7 @@ interface MemoryPrefs {
 }
 
 export function AppMemory() {
+  const t = useT();
   const [prefs, setPrefs] = useState<MemoryPrefs>(() =>
     loadGamePrefs<MemoryPrefs>('memory', { mode: '4x4', flipDelayMs: 700 }),
   );
@@ -102,7 +104,7 @@ export function AppMemory() {
         { label: 'Time', value: formatTime(elapsed) },
       ]}
       controls={
-        <div className="seg-group" role="group" aria-label="Board size">
+        <div className="seg-group" role="group" aria-label={t('ui.boardSize')}>
           <button
             type="button"
             className="seg-btn"
@@ -124,13 +126,13 @@ export function AppMemory() {
       onRestart={() => restart(mode)}
       settingsContent={
         <div className="setting-row">
-          <span>Mismatch peek time</span>
+          <span>{t('ui.speed')}</span>
           <div className="seg-group">
             {(
               [
-                { v: 450, label: 'Fast' },
-                { v: 700, label: 'Normal' },
-                { v: 1050, label: 'Long' },
+                { v: 450, label: t('ui.fast') },
+                { v: 700, label: t('ui.normal') },
+                { v: 1050, label: t('ui.slow') },
               ] as const
             ).map((opt) => (
               <button
@@ -174,13 +176,13 @@ export function AppMemory() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>All Pairs Found!</h2>
+            <h2>{t('ui.youWin')}</h2>
             <p>
-              Score: {state.score.toLocaleString()} · {state.moves} moves · {formatTime(elapsed)}
+              {t('ui.finalScore', { score: state.score.toLocaleString() })} · {t('ui.movesCount', { moves: state.moves })} · {formatTime(elapsed)}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart(mode)}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

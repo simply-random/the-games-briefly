@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -29,43 +31,51 @@ function createEmptyNotes(size: number): number[][][] {
 }
 
 export function AppKenKen() {
+  const t = useT();
   const [prefs, setPrefs] = useState<KenKenPrefs>(() =>
     loadGamePrefs<KenKenPrefs>('kenken', {
       size: 5,
       showConflicts: true,
     }),
   );
-  const [puzzle, setPuzzle] = useState<KenKenPuzzle>(() => generateKenKen(prefs.size));
-  const [grid, setGrid] = useState<number[][]>(() => createEmptyGrid(prefs.size));
-  const [notes, setNotes] = useState<number[][][]>(() => createEmptyNotes(prefs.size));
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const [isDaily, setIsDaily] = useState(() => isDailyUrl());
+  const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('kenken', todayKey));
+  const [puzzle, setPuzzle] = useState<KenKenPuzzle>(() =>
+    isDailyUrl() ? generateKenKen(5, getDailyRng('kenken', getTodayKey())) : generateKenKen(prefs.size),
+  );
+  const [grid, setGrid] = useState<number[][]>(() => createEmptyGrid(isDailyUrl() ? 5 : prefs.size));
+  const [notes, setNotes] = useState<number[][][]>(() => createEmptyNotes(isDailyUrl() ? 5 : prefs.size));
   const [selected, setSelected] = useState<[number, number] | null>([0, 0]);
   const [notesMode, setNotesMode] = useState(false);
   const [hintsUsed, setHintsUsed] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [solved, setSolved] = useState(false);
 
-  const startNew = useCallback((size: KenKenSize) => {
-    setPuzzle(generateKenKen(size));
-    setGrid(createEmptyGrid(size));
-    setNotes(createEmptyNotes(size));
+  const startNew = useCallback((size: KenKenSize, daily = false) => {
+    setPuzzle(daily ? generateKenKen(5, getDailyRng('kenken', todayKey)) : generateKenKen(size));
+    const actualSize = daily ? 5 : size;
+    setGrid(createEmptyGrid(actualSize));
+    setNotes(createEmptyNotes(actualSize));
     setSelected([0, 0]);
     setNotesMode(false);
     setHintsUsed(0);
     setElapsed(0);
     setSolved(false);
-  }, []);
+  }, [todayKey]);
 
   const restart = useCallback(() => {
-    startNew(prefs.size);
+    startNew(prefs.size, isDaily);
     sfx.tap();
-  }, [prefs.size, startNew]);
+  }, [prefs.size, isDaily, startNew]);
 
   const updatePrefs = (patch: Partial<KenKenPrefs>) => {
     const next = { ...prefs, ...patch };
     setPrefs(next);
     saveGamePrefs('kenken', next);
     if (patch.size && patch.size !== prefs.size) {
-      startNew(patch.size);
+      setIsDaily(false);
+      startNew(patch.size, false);
       sfx.tap();
     }
   };
@@ -98,10 +108,14 @@ export function AppKenKen() {
         setSolved(true);
         sfx.win();
         vibrate([30, 40, 60]);
+        if (isDaily) {
+          recordDailyCompletion('kenken', todayKey);
+          setDailyDone(true);
+        }
         recordGameResult('kenken', { won: true, timeSec: elapsed, score: puzzle.size });
       }
     },
-    [puzzle, elapsed],
+    [puzzle, elapsed, isDaily, todayKey],
   );
 
   const applyDigit = useCallback(
@@ -227,6 +241,7 @@ export function AppKenKen() {
       title="KenKen"
       accent="#06b6d4"
       iconUrl="./icon.svg"
+      dailyBadge={isDaily ? { date: todayKey, completed: dailyDone } : undefined}
       pills={[
         { label: 'Grid', value: `${puzzle.size}×${puzzle.size}` },
         { label: 'Time', value: formatTime(elapsed) },
@@ -244,7 +259,7 @@ export function AppKenKen() {
               sfx.tap();
             }}
           >
-            Notes {notesMode ? 'On' : 'Off'}
+            {notesMode ? t('ui.notesOn') : t('ui.notesOff')}
           </button>
           <button
             type="button"
@@ -252,7 +267,7 @@ export function AppKenKen() {
             onClick={handleHint}
             disabled={solved}
           >
-            Hint
+            {t('ui.hint')}
           </button>
         </div>
       }
@@ -260,7 +275,7 @@ export function AppKenKen() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Grid size</span>
+            <span>{t('ui.gridSize')}</span>
             <div className="seg-group">
               {([4, 5, 6] as KenKenSize[]).map((sz) => (
                 <button
@@ -276,7 +291,7 @@ export function AppKenKen() {
             </div>
           </div>
           <label className="setting-row setting-toggle">
-            <span>Highlight conflicts &amp; cage errors</span>
+            <span>{t('ui.showConflicts')}</span>
             <input
               type="checkbox"
               checked={prefs.showConflicts}
@@ -374,14 +389,13 @@ export function AppKenKen() {
 
         {solved && (
           <div className="board-banner">
-            <h2>Puzzle Solved!</h2>
+            <h2>{t('ui.puzzleSolved')}</h2>
             <p>
-              {puzzle.size}×{puzzle.size} completed in {formatTime(elapsed)}
-              {hintsUsed > 0 ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}
+              {puzzle.size}×{puzzle.size} · {t('ui.solvedIn', { time: formatTime(elapsed) })}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                New Puzzle
+                {t('ui.newGame')}
               </button>
             </div>
           </div>
@@ -405,7 +419,7 @@ export function AppKenKen() {
           className="kk-num-btn kk-erase-btn"
           onClick={() => applyDigit(0)}
           disabled={solved}
-          aria-label="Erase cell"
+          aria-label={t('ui.erase')}
         >
           ⌫
         </button>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -37,6 +38,7 @@ function hexPolygonPoints(cx: number, cy: number, radius: number): string {
 }
 
 export function AppHex() {
+  const t = useT();
   const [prefs, setPrefs] = useState<HexPrefs>(() =>
     loadGamePrefs<HexPrefs>('hex', { mode: 'ai', difficulty: 'medium', size: 9, pieRule: true }),
   );
@@ -160,17 +162,20 @@ export function AppHex() {
     };
   }, [state.size]);
 
+  const diffLabel = (d: HexDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
   const bestWins = loadGameStat('hex').wins;
   const winnerText =
     state.winner === 1
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Orange Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.orange') })
       : state.winner === 2
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'Blue Wins!'
-        : 'Game Over';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: t('ui.blue') })
+        : t('ui.gameOver');
 
   const canUndo =
     state.history.length > 0 && !(prefs.mode === 'ai' && state.turn === 2 && !state.over);
@@ -189,14 +194,14 @@ export function AppHex() {
       ]}
       controls={
         <div className="hex-controls">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -204,7 +209,7 @@ export function AppHex() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -213,7 +218,7 @@ export function AppHex() {
             onClick={handleUndo}
             disabled={!canUndo}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -221,7 +226,7 @@ export function AppHex() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board size</span>
+            <span>{t('ui.boardSize')}</span>
             <div className="seg-group">
               {([7, 9, 11] as HexSize[]).map((sz) => (
                 <button
@@ -237,7 +242,7 @@ export function AppHex() {
             </div>
           </div>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as HexDifficulty[]).map((d) => (
                 <button
@@ -247,7 +252,7 @@ export function AppHex() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
@@ -294,14 +299,14 @@ export function AppHex() {
             {state.over
               ? winnerText
               : state.swapped && state.moveCount === 1
-                ? 'Pie Rule swapped! Orange Turn'
+                ? t('ui.turnOf', { player: t('ui.orange') })
                 : prefs.mode === 'ai'
                   ? state.turn === 1
-                    ? 'Your Turn (Orange: Top–Bottom)'
-                    : 'AI Thinking…'
+                    ? `${t('ui.yourTurn')} (${t('ui.orange')})`
+                    : t('ui.aiThinking')
                   : state.turn === 1
-                    ? 'Orange Turn (Top–Bottom)'
-                    : 'Blue Turn (Left–Right)'}
+                    ? t('ui.turnOf', { player: t('ui.orange') })
+                    : t('ui.turnOf', { player: t('ui.blue') })}
           </span>
         </div>
 
@@ -408,13 +413,10 @@ export function AppHex() {
         {state.over && (
           <div className="board-banner">
             <h2>{winnerText}</h2>
-            <p>
-              Connected {state.winner === 1 ? 'Top to Bottom' : 'Left to Right'} in {state.moveCount}{' '}
-              moves
-            </p>
+            <p>{t('ui.movesCount', { moves: state.moveCount })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>
@@ -423,10 +425,10 @@ export function AppHex() {
 
       <div className="hex-legend">
         <span className="hex-legend-item">
-          <span className="hex-turn-chip p1" /> Orange: Top ↔ Bottom
+          <span className="hex-turn-chip p1" /> {t('ui.orange')}: ↕
         </span>
         <span className="hex-legend-item">
-          <span className="hex-turn-chip p2" /> Blue: Left ↔ Right
+          <span className="hex-turn-chip p2" /> {t('ui.blue')}: ↔
         </span>
       </div>
     </GameShell>

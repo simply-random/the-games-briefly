@@ -502,6 +502,245 @@
   margin: 0;
 }
 
+/* Today's Daily Challenges Strip */
+.hub-daily-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-daily-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.hub-daily-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.hub-daily-progress {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--tile-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-daily-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f59e0b;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+
+.hub-daily-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 6px;
+}
+
+.hub-daily-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-daily-chip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 10px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 6px 16px var(--shadow-color);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.hub-daily-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--card-accent, var(--accent));
+}
+
+.hub-daily-chip.is-done {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--glass-border));
+  background: color-mix(in srgb, var(--success) 8%, var(--glass-bg));
+}
+
+.hub-daily-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--card-accent, var(--accent));
+}
+
+.hub-daily-chip.is-done .hub-daily-status {
+  color: var(--success);
+}
+
+/* Stats & Backup Modal */
+.stats-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stats-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stats-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--tile-bg);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.stats-kpi-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-kpi-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stats-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--tile-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 13px;
+}
+
+.stats-row-game {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.stats-row-icon {
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.stats-row-nums {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.stats-row-best {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stats-backup-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.stats-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stats-backup-actions .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.stats-reset-btn {
+  color: var(--danger);
+}
+
+.stats-reset-confirm {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.stats-feedback {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.stats-feedback.is-ok {
+  color: var(--success);
+}
+
+.stats-feedback.is-err {
+  color: var(--danger);
+}
+
 .hub-footer {
   text-align: center;
   font-size: 12px;

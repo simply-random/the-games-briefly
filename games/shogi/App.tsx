@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -105,6 +106,7 @@ function KomaPiece({
 }
 
 export function AppShogi() {
+  const t = useT();
   const [prefs, setPrefs] = useState<ShogiPrefs>(() =>
     loadGamePrefs<ShogiPrefs>('shogi', {
       mode: 'ai',
@@ -281,39 +283,44 @@ export function AppShogi() {
   );
   const bestWins = loadGameStat('shogi').wins;
 
-  const sideName = (c: ShogiColor) => (c === 'b' ? 'Sente (☗)' : 'Gote (☖)');
+  const diffLabel = (d: ShogiDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
 
-  const statusText = useMemo(() => {
+  const sideName = (c: ShogiColor) => (c === 'b' ? `${t('ui.sente')} (☗)` : `${t('ui.gote')} (☖)`);
+
+  const statusText = (() => {
     if (state.status === 'checkmate') {
       if (prefs.mode === 'ai') {
-        return state.winner === prefs.playerColor ? 'Checkmate — You Win!' : 'Checkmate — AI Wins!';
+        return state.winner === prefs.playerColor
+          ? `${t('ui.checkmate')} — ${t('ui.youWin')}`
+          : `${t('ui.checkmate')} — ${t('ui.aiWins')}`;
       }
-      return `Checkmate — ${state.winner === 'b' ? 'Sente' : 'Gote'} Wins!`;
+      return `${t('ui.checkmate')} — ${t('ui.winnerWins', { winner: state.winner === 'b' ? t('ui.sente') : t('ui.gote') })}`;
     }
-    if (state.status === 'stalemate') return 'Stalemate — No Legal Moves';
+    if (state.status === 'stalemate') return t('ui.stalemate');
     const side = sideName(state.turn);
-    const checkSuffix = state.inCheck ? ' (Check!)' : '';
+    const checkSuffix = state.inCheck ? ` (${t('ui.inCheck')})` : '';
     if (prefs.mode === 'ai') {
       return state.turn === prefs.playerColor
-        ? `Your Turn — ${side}${checkSuffix}`
-        : `AI Thinking…${checkSuffix}`;
+        ? `${t('ui.yourTurn')} — ${side}${checkSuffix}`
+        : `${t('ui.aiThinking')}${checkSuffix}`;
     }
-    return `${side} to Move${checkSuffix}`;
-  }, [state, prefs.mode, prefs.playerColor]);
+    return `${t('ui.turnOf', { player: side })}${checkSuffix}`;
+  })();
 
   const bannerTitle =
     state.status === 'checkmate'
       ? prefs.mode === 'ai'
         ? state.winner === prefs.playerColor
-          ? 'Checkmate! You Win!'
-          : 'Checkmate — AI Wins'
-        : `${state.winner === 'b' ? 'Sente' : 'Gote'} Wins!`
-      : 'Stalemate';
+          ? t('ui.youWin')
+          : t('ui.aiWins')
+        : t('ui.winnerWins', { winner: state.winner === 'b' ? t('ui.sente') : t('ui.gote') })
+      : t('ui.stalemate');
 
   const bannerSub =
     state.status === 'checkmate'
-      ? `Game finished in ${state.moveCount} moves.`
-      : 'No legal moves remaining.';
+      ? t('ui.movesCount', { moves: state.moveCount })
+      : t('ui.noMovesLeft');
 
   const topColor: ShogiColor = flipped ? 'b' : 'w';
   const bottomColor: ShogiColor = flipped ? 'w' : 'b';
@@ -336,8 +343,8 @@ export function AppShogi() {
           <span>
             {prefs.mode === 'ai'
               ? color === aiColor
-                ? `AI (${prefs.difficulty})`
-                : `You (${color === 'b' ? '☗' : '☖'})`
+                ? `${t('ui.ai')} (${diffLabel(prefs.difficulty)})`
+                : `${t('ui.you')} (${color === 'b' ? '☗' : '☖'})`
               : sideName(color)}
           </span>
           {adv > 0 && <span className="shogi-adv">+{adv}</span>}
@@ -388,20 +395,20 @@ export function AppShogi() {
       accent="#a16207"
       iconUrl="./icon.svg"
       pills={[
-        { label: 'Turn', value: state.turn === 'b' ? 'Sente ☗' : 'Gote ☖' },
+        { label: 'Turn', value: state.turn === 'b' ? `${t('ui.sente')} ☗` : `${t('ui.gote')} ☖` },
         { label: 'Move', value: state.moveCount },
         { label: 'Wins', value: bestWins },
       ]}
       controls={
         <div className="shogi-controls">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -409,7 +416,7 @@ export function AppShogi() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -418,7 +425,7 @@ export function AppShogi() {
             onClick={handleUndo}
             disabled={history.length <= 1 || isAiTurn}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -426,7 +433,7 @@ export function AppShogi() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as ShogiDifficulty[]).map((d) => (
                 <button
@@ -436,13 +443,13 @@ export function AppShogi() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
           </div>
           <div className="setting-row">
-            <span>Play as (vs. AI)</span>
+            <span>{t('ui.playAs')}</span>
             <div className="seg-group">
               <button
                 type="button"
@@ -450,7 +457,7 @@ export function AppShogi() {
                 aria-pressed={prefs.playerColor === 'b'}
                 onClick={() => updatePrefs({ playerColor: 'b' })}
               >
-                Sente (☗)
+                {t('ui.sente')} (☗)
               </button>
               <button
                 type="button"
@@ -458,7 +465,7 @@ export function AppShogi() {
                 aria-pressed={prefs.playerColor === 'w'}
                 onClick={() => updatePrefs({ playerColor: 'w' })}
               >
-                Gote (☖)
+                {t('ui.gote')} (☖)
               </button>
             </div>
           </div>
@@ -471,7 +478,7 @@ export function AppShogi() {
             />
           </label>
           <label className="setting-row setting-toggle">
-            <span>Show legal move hints</span>
+            <span>{t('ui.showLegalMoves')}</span>
             <input
               type="checkbox"
               checked={prefs.showHints}
@@ -587,9 +594,9 @@ export function AppShogi() {
         </div>
 
         {pendingPromo && pendingPiece && (
-          <div className="shogi-promo-overlay" role="dialog" aria-label="Promote piece?">
+          <div className="shogi-promo-overlay" role="dialog" aria-label={t('ui.promoteQuestion')}>
             <div className="shogi-promo-card">
-              <div className="shogi-promo-title">Promote Piece?</div>
+              <div className="shogi-promo-title">{t('ui.promoteQuestion')}</div>
               <div className="shogi-promo-options">
                 {pendingPromo
                   .slice()
@@ -611,7 +618,7 @@ export function AppShogi() {
                           englishLabels={prefs.englishLabels}
                           className="shogi-promo-koma"
                         />
-                        <span>{m.promote ? 'Promote' : 'Decline'}</span>
+                        <span>{m.promote ? t('ui.promote') : t('ui.no')}</span>
                       </button>
                     );
                   })}
@@ -621,7 +628,7 @@ export function AppShogi() {
                 className="btn-secondary"
                 onClick={() => setPendingPromo(null)}
               >
-                Cancel
+                {t('ui.cancel')}
               </button>
             </div>
           </div>
@@ -633,7 +640,7 @@ export function AppShogi() {
             <p>{bannerSub}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

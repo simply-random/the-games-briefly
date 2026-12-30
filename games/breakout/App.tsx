@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -24,6 +25,7 @@ interface BreakoutPrefs {
 }
 
 export function AppBreakout() {
+  const t = useT();
   const [prefs, setPrefs] = useState<BreakoutPrefs>(() =>
     loadGamePrefs<BreakoutPrefs>('breakout', { speed: 'normal', paddleSize: 'normal', lives: 3 }),
   );
@@ -221,7 +223,11 @@ export function AppBreakout() {
         <button type="button" className="btn-secondary" onClick={launchOrPause}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <Icon name={hud.status === 'playing' ? 'pause' : 'play'} size={14} />
-            {hud.status === 'playing' ? 'Pause' : 'Play'}
+            {hud.status === 'playing'
+              ? t('ui.pause')
+              : hud.status === 'ready'
+                ? t('ui.start')
+                : t('ui.resume')}
           </span>
         </button>
       }
@@ -229,7 +235,7 @@ export function AppBreakout() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Ball speed</span>
+            <span>{t('ui.speed')}</span>
             <div className="seg-group">
               {(['chill', 'normal', 'fast'] as BreakoutSpeed[]).map((sp) => (
                 <button
@@ -239,7 +245,7 @@ export function AppBreakout() {
                   aria-pressed={prefs.speed === sp}
                   onClick={() => updatePrefs({ speed: sp })}
                 >
-                  {sp[0].toUpperCase() + sp.slice(1)}
+                  {sp === 'chill' ? t('ui.slow') : sp === 'normal' ? t('ui.normal') : t('ui.fast')}
                 </button>
               ))}
             </div>
@@ -301,11 +307,11 @@ export function AppBreakout() {
 
         {hud.status === 'ready' && (
           <div className="board-banner">
-            <h2>{hud.level === 1 && hud.score === 0 ? 'Breakout' : 'Ball Ready'}</h2>
-            <p>Tap or press Space to launch</p>
+            <h2>{t('ui.readyToPlay')}</h2>
+            <p>{t('ui.tapToStart')}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={launchOrPause}>
-                Launch Ball
+                {t('ui.startGame')}
               </button>
             </div>
           </div>
@@ -313,10 +319,10 @@ export function AppBreakout() {
 
         {hud.status === 'paused' && (
           <div className="board-banner">
-            <h2>Paused</h2>
+            <h2>{t('ui.paused')}</h2>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={launchOrPause}>
-                Resume
+                {t('ui.resume')}
               </button>
             </div>
           </div>
@@ -324,13 +330,11 @@ export function AppBreakout() {
 
         {hud.status === 'over' && (
           <div className="board-banner">
-            <h2>Game Over</h2>
-            <p>
-              Score: {hud.score.toLocaleString()} · Level {hud.level}
-            </p>
+            <h2>{t('ui.gameOver')}</h2>
+            <p>{t('ui.finalScore', { score: hud.score.toLocaleString() })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart(prefs)}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

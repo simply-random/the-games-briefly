@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -24,6 +25,7 @@ const SIZE_LABELS: Record<LightsOutSize, string> = {
 };
 
 export function AppLightsOut() {
+  const t = useT();
   const [prefs, setPrefs] = useState<LightsOutPrefs>(() =>
     loadGamePrefs<LightsOutPrefs>('lightsout', { size: 5 }),
   );
@@ -96,13 +98,6 @@ export function AppLightsOut() {
 
   const litCount = countLitCells(state.grid);
   const wins = loadGameStat('lightsout').wins;
-  const parDiff = state.moves - state.par;
-  const parSummary =
-    parDiff <= 0
-      ? parDiff === 0
-        ? 'Right on Par!'
-        : `${Math.abs(parDiff)} under Par!`
-      : `${parDiff} over Par`;
 
   return (
     <GameShell
@@ -123,7 +118,7 @@ export function AppLightsOut() {
             onClick={handleHint}
             disabled={state.won}
           >
-            Hint
+            {t('ui.hint')}
           </button>
           <button
             type="button"
@@ -131,21 +126,21 @@ export function AppLightsOut() {
             onClick={handleResetBoard}
             disabled={state.moves === 0 && !state.won}
           >
-            Reset Board
+            {t('ui.reset')}
           </button>
           <button
             type="button"
             className="btn-secondary lo-ctrl-btn"
             onClick={() => startNewPuzzle(prefs.size)}
           >
-            New Puzzle
+            {t('ui.newGame')}
           </button>
         </div>
       }
       onRestart={() => startNewPuzzle(prefs.size)}
       settingsContent={
         <div className="setting-row">
-          <span>Grid size</span>
+          <span>{t('ui.gridSize')}</span>
           <div className="seg-group">
             {([4, 5, 6] as LightsOutSize[]).map((sz) => (
               <button
@@ -208,9 +203,9 @@ export function AppLightsOut() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>Lights Out!</h2>
+            <h2>{t('ui.puzzleSolved')}</h2>
             <p>
-              Cleared in {state.moves} moves ({parSummary}) • {formatTime(elapsedSec)}
+              {t('ui.movesCount', { moves: state.moves })} · {t('ui.solvedIn', { time: formatTime(elapsedSec) })}
             </p>
             <div className="board-banner-actions">
               <button
@@ -218,10 +213,10 @@ export function AppLightsOut() {
                 className="btn-primary"
                 onClick={() => startNewPuzzle(prefs.size)}
               >
-                New Puzzle
+                {t('ui.newGame')}
               </button>
               <button type="button" className="btn-secondary" onClick={handleResetBoard}>
-                Replay Board
+                {t('ui.restart')}
               </button>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -27,6 +28,7 @@ const DISC_COLORS = [
 ];
 
 export function AppHanoi() {
+  const t = useT();
   const [prefs, setPrefs] = useState<HanoiPrefs>(() =>
     loadGamePrefs<HanoiPrefs>('hanoi', { numDiscs: 4 }),
   );
@@ -149,8 +151,8 @@ export function AppHanoi() {
 
   const statusText = state.solved
     ? isPerfect
-      ? `Perfect! Solved in the minimum ${state.optimalMoves} moves!`
-      : `Solved in ${state.moves} moves (optimal: ${state.optimalMoves})`
+      ? t('ui.victory')
+      : t('ui.movesCount', { moves: state.moves })
     : selectedPeg !== null
       ? `Holding top disc from Peg ${selectedPeg + 1} — choose a destination peg`
       : 'Move the entire stack to Peg 3 (click pegs or press 1, 2, 3)';
@@ -173,13 +175,13 @@ export function AppHanoi() {
           onClick={handleUndo}
           disabled={history.length === 0 || state.solved}
         >
-          Undo
+          {t('ui.undo')}
         </button>
       }
       onRestart={restart}
       settingsContent={
         <div className="setting-row">
-          <span>Number of discs</span>
+          <span>{t('ui.discs')}</span>
           <div className="seg-group">
             {[3, 4, 5, 6, 7, 8].map((n) => (
               <button
@@ -268,10 +270,9 @@ export function AppHanoi() {
 
         {state.solved && (
           <div className="board-banner">
-            <h2>{isPerfect ? 'Optimal Victory!' : 'Tower Complete!'}</h2>
+            <h2>{isPerfect ? t('ui.victory') : t('ui.puzzleSolved')}</h2>
             <p>
-              {state.numDiscs} discs moved in {state.moves} moves (optimal: {state.optimalMoves}) ·{' '}
-              {formatTime(elapsed)}
+              {t('ui.movesCount', { moves: state.moves })} · {t('ui.solvedIn', { time: formatTime(elapsed) })}
             </p>
             <div className="board-banner-actions">
               {state.numDiscs < 8 && (
@@ -280,11 +281,11 @@ export function AppHanoi() {
                   className="btn-secondary"
                   onClick={() => updatePrefs({ numDiscs: state.numDiscs + 1 })}
                 >
-                  Try {state.numDiscs + 1} Discs
+                  {state.numDiscs + 1} {t('ui.discs')}
                 </button>
               )}
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

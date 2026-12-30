@@ -115,6 +115,12 @@ export function useLanguage(): Language {
   return useSyncExternalStore(subscribe, currentLanguage, currentLanguage);
 }
 
+/** Convenience hook for components that need `t()` and should re-render on language change. */
+export function useT(): typeof t {
+  useLanguage();
+  return t;
+}
+
 /** Hook for reading and updating the persisted language setting across tabs/games. */
 export function useLanguageSetting(): [LanguageSetting, (next: LanguageSetting) => void] {
   useLanguage();

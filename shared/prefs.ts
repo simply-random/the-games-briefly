@@ -40,9 +40,14 @@ export function saveGlobalPrefs(prefs: GlobalPrefs): void {
   }
 }
 
+let lastVibrateAt = 0;
+
 export function vibrate(pattern: number | number[] = 12): void {
   if (typeof navigator === 'undefined' || !('vibrate' in navigator)) return;
   if (!loadGlobalPrefs().haptics) return;
+  const now = Date.now();
+  if (now - lastVibrateAt < 35) return;
+  lastVibrateAt = now;
   try {
     navigator.vibrate(pattern);
   } catch {

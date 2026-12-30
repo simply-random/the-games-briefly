@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { createSeededRng, getDailyRng, getDailyStreak } from '../shared/daily';
+import { importSaveData } from '../shared/backup';
 import { createInitialState, hasMoves, move } from '../games/2048/engine';
 import { createBoard, revealCell, toggleFlag } from '../games/minesweeper/engine';
 import { generateSudoku, getConflicts, isSolved } from '../games/sudoku/engine';
@@ -707,5 +709,40 @@ describe('i18n', () => {
     for (const game of HUB_GAMES) {
       expect(translateHelp(game.name), `Missing English help for ${game.name}`).toBeTruthy();
     }
+  });
+});
+
+describe('Daily Challenges & Backup', () => {
+  it('produces deterministic daily PRNG sequences and computes streaks', () => {
+    const r1 = getDailyRng('sudoku', '2026-12-30');
+    const r2 = getDailyRng('sudoku', '2026-12-30');
+    const rOther = getDailyRng('sudoku', '2026-12-31');
+    const seq1 = [r1(), r1(), r1(), r1()];
+    const seq2 = [r2(), r2(), r2(), r2()];
+    const seqOther = [rOther(), rOther(), rOther(), rOther()];
+    expect(seq1).toEqual(seq2);
+    expect(seq1).not.toEqual(seqOther);
+    expect(createSeededRng('abc')()).toBeGreaterThanOrEqual(0);
+
+    const streak = getDailyStreak('2026-12-30', {
+      completed: {
+        '2026-12-25': ['wordplay'],
+        '2026-12-28': ['sudoku'],
+        '2026-12-29': ['nonogram', 'kenken'],
+        '2026-12-30': ['wordplay'],
+      },
+    });
+    expect(streak.current).toBe(3);
+    expect(streak.best).toBe(3);
+    expect(streak.todayCount).toBe(1);
+    expect(streak.totalDays).toBe(4);
+  });
+
+  it('validates backup JSON format on import', () => {
+    expect(importSaveData('not json')).toEqual({ ok: false, error: 'invalid_json' });
+    expect(importSaveData(JSON.stringify({ app: 'other', version: 1 }))).toEqual({
+      ok: false,
+      error: 'invalid_format',
+    });
   });
 });

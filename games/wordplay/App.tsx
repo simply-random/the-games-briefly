@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getTodayKey, isDailyCompleted, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -26,6 +28,7 @@ interface WordPrefs {
 }
 
 export function AppWord() {
+  const t = useT();
   const [prefs, setPrefs] = useState<WordPrefs>(() =>
     loadGamePrefs<WordPrefs>('wordplay', { hardMode: false }),
   );
@@ -35,6 +38,8 @@ export function AppWord() {
   const [current, setCurrent] = useState('');
   const [status, setStatus] = useState<'playing' | 'won' | 'lost'>('playing');
   const [toast, setToast] = useState('');
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('wordplay', todayKey));
   const [stat, setStat] = useState(() => loadGameStat('wordplay'));
 
   const updatePrefs = (patch: Partial<WordPrefs>) => {
@@ -56,7 +61,7 @@ export function AppWord() {
   const submit = useCallback(() => {
     if (status !== 'playing') return;
     if (current.length < WORD_LENGTH) {
-      setToast('Enter 5 letters');
+      setToast(t('ui.enterLetters'));
       return;
     }
     const guess = current.toUpperCase();
@@ -77,6 +82,10 @@ export function AppWord() {
       setStatus('won');
       sfx.win();
       vibrate([30, 40, 60]);
+      if (mode === 'daily') {
+        recordDailyCompletion('wordplay', todayKey);
+        setDailyDone(true);
+      }
       setStat(recordGameResult('wordplay', { won: true, score: (MAX_GUESSES - nextGuesses.length + 1) * 100 }));
     } else if (nextGuesses.length >= MAX_GUESSES) {
       setStatus('lost');
@@ -85,7 +94,7 @@ export function AppWord() {
     } else {
       sfx.merge();
     }
-  }, [status, current, guesses, target, prefs.hardMode]);
+  }, [status, current, guesses, target, prefs.hardMode, mode, todayKey, t]);
 
   const handleKey = useCallback(
     (key: string) => {
@@ -122,19 +131,20 @@ export function AppWord() {
       title="Wordplay"
       accent="#14b8a6"
       iconUrl="./icon.svg"
+      dailyBadge={mode === 'daily' ? { date: todayKey, completed: dailyDone } : undefined}
       pills={[
         { label: 'Solved', value: stat.wins },
         { label: 'Streak', value: stat.streak },
       ]}
       controls={
-        <div className="seg-group" role="group" aria-label="Game mode">
+        <div className="seg-group" role="group" aria-label={t('ui.mode')}>
           <button
             type="button"
             className="seg-btn"
             aria-pressed={mode === 'daily'}
             onClick={() => startMode('daily')}
           >
-            Daily
+            {t('ui.daily')}
           </button>
           <button
             type="button"
@@ -142,14 +152,14 @@ export function AppWord() {
             aria-pressed={mode === 'free'}
             onClick={() => startMode('free')}
           >
-            Free Play
+            {t('ui.freePlay')}
           </button>
         </div>
       }
       onRestart={() => startMode(mode === 'daily' ? 'free' : 'free')}
       settingsContent={
         <label className="setting-row setting-toggle">
-          <span>Hard mode (must reuse revealed hints)</span>
+          <span>{t('ui.hardMode')}</span>
           <input
             type="checkbox"
             checked={prefs.hardMode}
@@ -194,15 +204,15 @@ export function AppWord() {
 
         {status !== 'playing' && (
           <div className="board-banner">
-            <h2>{status === 'won' ? 'Brilliant!' : `Word: ${target}`}</h2>
+            <h2>{status === 'won' ? t('ui.youWin') : t('ui.wordWas', { word: target })}</h2>
             <p>
               {status === 'won'
-                ? `Solved in ${guesses.length} / ${MAX_GUESSES} tries`
-                : 'Better luck on the next word!'}
+                ? `${guesses.length} / ${MAX_GUESSES}`
+                : t('ui.gameOver')}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => startMode('free')}>
-                Next Random Word
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

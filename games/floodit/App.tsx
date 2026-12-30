@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -19,6 +20,7 @@ interface FloodPrefs {
 }
 
 export function AppFloodIt() {
+  const t = useT();
   const [prefs, setPrefs] = useState<FloodPrefs>(() =>
     loadGamePrefs<FloodPrefs>('floodit', {
       size: 14,
@@ -124,14 +126,14 @@ export function AppFloodIt() {
           onClick={handleUndo}
           disabled={history.length === 0}
         >
-          Undo
+          {t('ui.undo')}
         </button>
       }
       onRestart={restart}
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board size</span>
+            <span>{t('ui.boardSize')}</span>
             <div className="seg-group">
               {([10, 14, 18] as FloodSize[]).map((sz) => (
                 <button
@@ -221,20 +223,20 @@ export function AppFloodIt() {
 
         {state.status !== 'playing' && (
           <div className="board-banner">
-            <h2>{state.status === 'won' ? 'Board Flooded!' : 'Out of Moves'}</h2>
+            <h2>{state.status === 'won' ? t('ui.youWin') : t('ui.noMovesLeft')}</h2>
             <p>
               {state.status === 'won'
-                ? `Cleared in ${state.moves} of ${state.maxMoves} moves`
-                : `Reached ${floodedPct}% flooded`}
+                ? t('ui.movesCount', { moves: `${state.moves}/${state.maxMoves}` })
+                : `${floodedPct}%`}
             </p>
             <div className="board-banner-actions">
               {state.status === 'lost' && history.length > 0 && (
                 <button type="button" className="btn-secondary" onClick={handleUndo}>
-                  Undo Last
+                  {t('ui.undo')}
                 </button>
               )}
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

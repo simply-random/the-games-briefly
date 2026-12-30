@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -12,6 +13,7 @@ interface Prefs2048 {
 }
 
 export function App2048() {
+  const t = useT();
   const [prefs, setPrefs] = useState<Prefs2048>(() =>
     loadGamePrefs<Prefs2048>('2048', { size: 4, target: 2048 }),
   );
@@ -112,7 +114,7 @@ export function App2048() {
       controls={
         <button type="button" className="btn-secondary" onClick={undo} disabled={!prevState}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Icon name="undo" size={14} /> Undo
+            <Icon name="undo" size={14} /> {t('ui.undo')}
           </span>
         </button>
       }
@@ -120,7 +122,7 @@ export function App2048() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Grid size</span>
+            <span>{t('ui.gridSize')}</span>
             <div className="seg-group">
               {([4, 5] as const).map((sz) => (
                 <button
@@ -136,17 +138,17 @@ export function App2048() {
             </div>
           </div>
           <div className="setting-row">
-            <span>Target tile</span>
+            <span>{t('ui.targetTile')}</span>
             <div className="seg-group">
-              {([1024, 2048, 4096] as const).map((t) => (
+              {([1024, 2048, 4096] as const).map((target) => (
                 <button
-                  key={t}
+                  key={target}
                   type="button"
                   className="seg-btn"
-                  aria-pressed={prefs.target === t}
-                  onClick={() => updatePrefs({ target: t })}
+                  aria-pressed={prefs.target === target}
+                  onClick={() => updatePrefs({ target })}
                 >
-                  {t}
+                  {target}
                 </button>
               ))}
             </div>
@@ -197,18 +199,18 @@ export function App2048() {
 
         {state.won && !state.keepPlaying && (
           <div className="board-banner">
-            <h2>You reached {state.target}!</h2>
-            <p>Score: {state.score.toLocaleString()}</p>
+            <h2>{t('ui.youWin')}</h2>
+            <p>{t('ui.finalScore', { score: state.score.toLocaleString() })}</p>
             <div className="board-banner-actions">
               <button
                 type="button"
                 className="btn-primary"
                 onClick={() => setState((s) => ({ ...s, keepPlaying: true }))}
               >
-                Keep Playing
+                {t('ui.keepPlaying')}
               </button>
               <button type="button" className="btn-secondary" onClick={restart}>
-                New Game
+                {t('ui.newGame')}
               </button>
             </div>
           </div>
@@ -216,11 +218,11 @@ export function App2048() {
 
         {state.over && (
           <div className="board-banner">
-            <h2>No Moves Left</h2>
-            <p>Final score: {state.score.toLocaleString()}</p>
+            <h2>{t('ui.noMovesLeft')}</h2>
+            <p>{t('ui.finalScore', { score: state.score.toLocaleString() })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Try Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

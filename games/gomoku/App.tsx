@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -21,6 +22,7 @@ interface GomokuPrefs {
 }
 
 export function AppGomoku() {
+  const t = useT();
   const [prefs, setPrefs] = useState<GomokuPrefs>(() =>
     loadGamePrefs<GomokuPrefs>('gomoku', { mode: 'ai', difficulty: 'medium', size: 13 }),
   );
@@ -105,13 +107,13 @@ export function AppGomoku() {
   const winnerText =
     state.winner === 1
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Black Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.black') })
       : state.winner === 2
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'White Wins!'
-        : 'Draw Game!';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: t('ui.white') })
+        : t('ui.draw');
 
   const canUndo =
     state.history.length > 0 && !(prefs.mode === 'ai' && state.turn === 2 && !state.over);
@@ -136,7 +138,7 @@ export function AppGomoku() {
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -144,7 +146,7 @@ export function AppGomoku() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -153,7 +155,7 @@ export function AppGomoku() {
             onClick={handleUndo}
             disabled={!canUndo}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -161,7 +163,7 @@ export function AppGomoku() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board size</span>
+            <span>{t('ui.boardSize')}</span>
             <div className="seg-group">
               {([13, 15] as GomokuSize[]).map((sz) => (
                 <button
@@ -177,7 +179,7 @@ export function AppGomoku() {
             </div>
           </div>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as GomokuDifficulty[]).map((d) => (
                 <button
@@ -187,7 +189,7 @@ export function AppGomoku() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
@@ -222,11 +224,11 @@ export function AppGomoku() {
               ? winnerText
               : prefs.mode === 'ai'
                 ? state.turn === 1
-                  ? 'Your Turn (Black)'
-                  : 'AI Thinking…'
+                  ? `${t('ui.yourTurn')} (${t('ui.black')})`
+                  : t('ui.aiThinking')
                 : state.turn === 1
-                  ? 'Black Turn'
-                  : 'White Turn'}
+                  ? t('ui.turnOf', { player: t('ui.black') })
+                  : t('ui.turnOf', { player: t('ui.white') })}
           </span>
         </div>
       </div>
@@ -281,12 +283,12 @@ export function AppGomoku() {
             <h2>{winnerText}</h2>
             <p>
               {state.winner !== 0
-                ? `Five in a row in ${state.moveCount} moves`
-                : 'Board full — no winner'}
+                ? t('ui.movesCount', { moves: state.moveCount })
+                : t('ui.noMovesLeft')}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

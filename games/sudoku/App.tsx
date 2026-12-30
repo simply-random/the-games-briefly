@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -20,6 +22,7 @@ interface SudokuPrefs {
 }
 
 export function AppSudoku() {
+  const t = useT();
   const [prefs, setPrefs] = useState<SudokuPrefs>(() =>
     loadGamePrefs<SudokuPrefs>('sudoku', {
       difficulty: 'easy',
@@ -28,8 +31,13 @@ export function AppSudoku() {
       autoClearNotes: true,
     }),
   );
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const [isDaily, setIsDaily] = useState(() => isDailyUrl());
+  const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('sudoku', todayKey));
   const difficulty = prefs.difficulty;
-  const [puzzle, setPuzzle] = useState<SudokuPuzzle>(() => generateSudoku(prefs.difficulty));
+  const [puzzle, setPuzzle] = useState<SudokuPuzzle>(() =>
+    isDailyUrl() ? generateSudoku('medium', getDailyRng('sudoku', getTodayKey())) : generateSudoku(prefs.difficulty),
+  );
   const [selected, setSelected] = useState<[number, number] | null>([0, 0]);
   const [noteMode, setNoteMode] = useState(false);
   const [won, setWon] = useState(false);
@@ -41,6 +49,7 @@ export function AppSudoku() {
     setPrefs(next);
     saveGamePrefs('sudoku', next);
     if (patch.difficulty && patch.difficulty !== prefs.difficulty) {
+      setIsDaily(false);
       setPuzzle(generateSudoku(patch.difficulty));
       setSelected([0, 0]);
       setWon(false);
@@ -66,17 +75,22 @@ export function AppSudoku() {
   const restart = useCallback(
     (diff: SudokuDifficulty = difficulty) => {
       if (diff !== difficulty) {
+        setIsDaily(false);
         const next = { ...prefs, difficulty: diff };
         setPrefs(next);
         saveGamePrefs('sudoku', next);
+        setPuzzle(generateSudoku(diff));
+      } else if (isDaily) {
+        setPuzzle(generateSudoku('medium', getDailyRng('sudoku', todayKey)));
+      } else {
+        setPuzzle(generateSudoku(diff));
       }
-      setPuzzle(generateSudoku(diff));
       setSelected([0, 0]);
       setWon(false);
       setElapsed(0);
       sfx.tap();
     },
-    [difficulty, prefs],
+    [difficulty, prefs, isDaily, todayKey],
   );
 
   const placeNumber = useCallback(
@@ -120,6 +134,10 @@ export function AppSudoku() {
           setWon(true);
           sfx.win();
           vibrate([30, 40, 60]);
+          if (isDaily) {
+            recordDailyCompletion('sudoku', todayKey);
+            setDailyDone(true);
+          }
           const updated = recordGameResult('sudoku', { won: true, timeSec: elapsed });
           setBestTime(updated.bestTimeSec);
         } else {
@@ -128,7 +146,7 @@ export function AppSudoku() {
         return { ...prev, board, notes };
       });
     },
-    [won, selected, puzzle.given, noteMode, elapsed, prefs.autoClearNotes],
+    [won, selected, puzzle.given, noteMode, elapsed, prefs.autoClearNotes, isDaily, todayKey],
   );
 
   const giveHint = () => {
@@ -145,6 +163,10 @@ export function AppSudoku() {
       if (isSolved(board)) {
         setWon(true);
         sfx.win();
+        if (isDaily) {
+          recordDailyCompletion('sudoku', todayKey);
+          setDailyDone(true);
+        }
         const updated = recordGameResult('sudoku', { won: true, timeSec: elapsed });
         setBestTime(updated.bestTimeSec);
       } else {
@@ -182,12 +204,13 @@ export function AppSudoku() {
       title="Sudoku"
       accent="#38bdf8"
       iconUrl="./icon.svg"
+      dailyBadge={isDaily ? { date: todayKey, completed: dailyDone } : undefined}
       pills={[
         { label: 'Time', value: formatTime(elapsed) },
         ...(bestTime !== undefined ? [{ label: 'Best', value: formatTime(bestTime) }] : []),
       ]}
       controls={
-        <div className="seg-group" role="group" aria-label="Difficulty">
+        <div className="seg-group" role="group" aria-label={t('ui.difficulty')}>
           {(['easy', 'medium', 'hard'] as SudokuDifficulty[]).map((d) => (
             <button
               key={d}
@@ -196,7 +219,7 @@ export function AppSudoku() {
               aria-pressed={difficulty === d}
               onClick={() => restart(d)}
             >
-              {d[0].toUpperCase() + d.slice(1)}
+              {t(`ui.${d}`)}
             </button>
           ))}
         </div>
@@ -205,7 +228,7 @@ export function AppSudoku() {
       settingsContent={
         <>
           <label className="setting-row setting-toggle">
-            <span>Highlight conflicts</span>
+            <span>{t('ui.showConflicts')}</span>
             <input
               type="checkbox"
               checked={prefs.showConflicts}
@@ -213,7 +236,7 @@ export function AppSudoku() {
             />
           </label>
           <label className="setting-row setting-toggle">
-            <span>Highlight matching digits</span>
+            <span>{t('ui.highlightMatching')}</span>
             <input
               type="checkbox"
               checked={prefs.highlightMatching}
@@ -221,7 +244,7 @@ export function AppSudoku() {
             />
           </label>
           <label className="setting-row setting-toggle">
-            <span>Auto-clear pencil notes</span>
+            <span>{t('ui.autoClearNotes')}</span>
             <input
               type="checkbox"
               checked={prefs.autoClearNotes}
@@ -291,11 +314,11 @@ export function AppSudoku() {
 
         {won && (
           <div className="board-banner">
-            <h2>Sudoku Solved!</h2>
-            <p>Completed in {formatTime(elapsed)}</p>
+            <h2>{t('ui.puzzleSolved')}</h2>
+            <p>{t('ui.solvedIn', { time: formatTime(elapsed) })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart(difficulty)}>
-                New Puzzle
+                {t('ui.newGame')}
               </button>
             </div>
           </div>
@@ -324,16 +347,16 @@ export function AppSudoku() {
           style={noteMode ? { borderColor: '#38bdf8', color: '#38bdf8' } : undefined}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Icon name="pencil" size={14} /> Notes {noteMode ? 'On' : 'Off'}
+            <Icon name="pencil" size={14} /> {noteMode ? t('ui.notesOn') : t('ui.notesOff')}
           </span>
         </button>
         <button type="button" className="btn-secondary" onClick={() => placeNumber(0)}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Icon name="eraser" size={14} /> Erase
+            <Icon name="eraser" size={14} /> {t('ui.erase')}
           </span>
         </button>
         <button type="button" className="btn-secondary" onClick={giveHint}>
-          Hint
+          {t('ui.hint')}
         </button>
       </div>
     </GameShell>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -27,6 +28,7 @@ interface QuoridorPrefs {
 type ToolMode = 'move' | 'wallH' | 'wallV';
 
 export function AppQuoridor() {
+  const t = useT();
   const [prefs, setPrefs] = useState<QuoridorPrefs>(() =>
     loadGamePrefs<QuoridorPrefs>('quoridor', { mode: 'ai', difficulty: 'medium' }),
   );
@@ -180,26 +182,25 @@ export function AppQuoridor() {
   );
   const wins = loadGameStat('quoridor').wins;
 
+  const diffLabel = (d: QuoridorDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
   const winnerText =
     state.winner === 0
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Amber Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.player1') })
       : prefs.mode === 'ai'
-        ? 'AI Wins!'
-        : 'Sky Wins!';
+        ? t('ui.aiWins')
+        : t('ui.winnerWins', { winner: t('ui.player2') });
 
   const statusText = state.over
     ? winnerText
     : prefs.mode === 'ai'
       ? state.turn === 0
-        ? effectiveTool === 'move'
-          ? 'Your Turn (Amber) — Tap a highlighted square to move'
-          : `Your Turn (Amber) — Tap a groove to place a ${effectiveTool === 'wallH' ? 'horizontal' : 'vertical'} wall`
-        : 'AI Thinking…'
-      : state.turn === 0
-        ? `Amber Turn — ${effectiveTool === 'move' ? 'Move Pawn' : 'Place Wall'}`
-        : `Sky Turn — ${effectiveTool === 'move' ? 'Move Pawn' : 'Place Wall'}`;
+        ? `${t('ui.yourTurn')} — ${effectiveTool === 'move' ? t('ui.move') : t('ui.placeWall')}`
+        : t('ui.aiThinking')
+      : `${t('ui.turnOf', { player: state.turn === 0 ? t('ui.player1') : t('ui.player2') })} — ${effectiveTool === 'move' ? t('ui.move') : t('ui.placeWall')}`;
 
   const wallGridStyle = (w: Wall): CSSProperties =>
     w.orientation === 'H'
@@ -231,16 +232,16 @@ export function AppQuoridor() {
             onClick={handleUndo}
             disabled={history.length === 0 || (prefs.mode === 'ai' && state.turn === 1 && !state.over)}
           >
-            Undo
+            {t('ui.undo')}
           </button>
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -248,7 +249,7 @@ export function AppQuoridor() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
         </div>
@@ -257,15 +258,15 @@ export function AppQuoridor() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Game mode</span>
-            <div className="seg-group" role="group" aria-label="Game mode">
+            <span>{t('ui.mode')}</span>
+            <div className="seg-group" role="group" aria-label={t('ui.mode')}>
               <button
                 type="button"
                 className="seg-btn"
                 aria-pressed={prefs.mode === 'ai'}
                 onClick={() => updatePrefs({ mode: 'ai' })}
               >
-                vs. AI
+                {t('ui.vsAi')}
               </button>
               <button
                 type="button"
@@ -273,13 +274,13 @@ export function AppQuoridor() {
                 aria-pressed={prefs.mode === 'pvp'}
                 onClick={() => updatePrefs({ mode: 'pvp' })}
               >
-                2-Player Local
+                {t('ui.twoPlayers')}
               </button>
             </div>
           </div>
           <div className="setting-row">
-            <span>AI difficulty</span>
-            <div className="seg-group" role="group" aria-label="AI difficulty">
+            <span>{t('ui.difficulty')}</span>
+            <div className="seg-group" role="group" aria-label={t('ui.difficulty')}>
               {(['easy', 'medium', 'hard'] as QuoridorDifficulty[]).map((d) => (
                 <button
                   key={d}
@@ -288,7 +289,7 @@ export function AppQuoridor() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
@@ -330,7 +331,7 @@ export function AppQuoridor() {
             sfx.tap();
           }}
         >
-          Move Pawn
+          {t('ui.move')}
         </button>
         <button
           type="button"
@@ -341,7 +342,7 @@ export function AppQuoridor() {
             sfx.tap();
           }}
         >
-          Wall — Horiz
+          {t('ui.wall')} —
         </button>
         <button
           type="button"
@@ -352,7 +353,7 @@ export function AppQuoridor() {
             sfx.tap();
           }}
         >
-          Wall | Vert
+          {t('ui.wall')} |
         </button>
       </div>
 
@@ -433,13 +434,10 @@ export function AppQuoridor() {
         {state.over && (
           <div className="board-banner">
             <h2>{winnerText}</h2>
-            <p>
-              Finished in {state.moveCount} turns · Walls left: Amber {state.wallsLeft[0]} — Sky{' '}
-              {state.wallsLeft[1]}
-            </p>
+            <p>{t('ui.movesCount', { moves: state.moveCount })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

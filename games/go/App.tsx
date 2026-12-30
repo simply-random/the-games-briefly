@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -36,6 +37,7 @@ function getDefaultBoardSize(): GoBoardSize {
 }
 
 export function AppGo() {
+  const t = useT();
   const [prefs, setPrefs] = useState<GoPrefs>(() =>
     loadGamePrefs<GoPrefs>('go', {
       mode: 'ai',
@@ -232,27 +234,34 @@ export function AppGo() {
       : (state.score?.winner ?? null)
     : null;
 
+  const diffLabel = (d: GoDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
+  const winnerName = winnerColor === 1 ? t('ui.black') : t('ui.white');
+
   const bannerTitle = !state.over
     ? ''
     : state.resignedBy
-      ? `${winnerColor === 1 ? 'Black' : 'White'} Wins by Resignation!`
-      : `${winnerColor === 1 ? 'Black' : 'White'} Wins by ${state.score?.margin ?? 0}!`;
+      ? t('ui.winnerWins', { winner: winnerName })
+      : `${t('ui.winnerWins', { winner: winnerName })} (+${state.score?.margin ?? 0})`;
 
-  const statusText = useMemo(() => {
+  const statusText = (() => {
     if (notice) return notice;
     if (state.over) {
       if (state.resignedBy) {
-        return `${state.resignedBy === 1 ? 'Black' : 'White'} resigned — ${winnerColor === 1 ? 'Black' : 'White'} wins!`;
+        return t('ui.winnerWins', { winner: winnerName });
       }
       if (state.score) {
-        return `Final Score: Black ${state.score.blackTotal} — White ${state.score.whiteTotal} (Komi ${state.komi})`;
+        return `${t('ui.black')} ${state.score.blackTotal} — ${t('ui.white')} ${state.score.whiteTotal} (${t('ui.komi')} ${state.komi})`;
       }
     }
     if (prefs.mode === 'ai') {
-      return state.turn === 1 ? 'Your Turn (Black)' : 'AI Thinking (White)…';
+      return state.turn === 1
+        ? `${t('ui.yourTurn')} (${t('ui.black')})`
+        : `${t('ui.aiThinking')} (${t('ui.white')})`;
     }
-    return state.turn === 1 ? 'Black to Play' : 'White to Play';
-  }, [notice, state, winnerColor, prefs.mode]);
+    return t('ui.turnOf', { player: state.turn === 1 ? t('ui.black') : t('ui.white') });
+  })();
 
   return (
     <GameShell
@@ -267,7 +276,7 @@ export function AppGo() {
       ]}
       controls={
         <div className="go-hud-controls">
-          <div className="seg-group" role="group" aria-label="Board size">
+          <div className="seg-group" role="group" aria-label={t('ui.boardSize')}>
             {BOARD_SIZES.map((sz) => (
               <button
                 key={sz}
@@ -280,14 +289,14 @@ export function AppGo() {
               </button>
             ))}
           </div>
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -295,7 +304,7 @@ export function AppGo() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
         </div>
@@ -304,7 +313,7 @@ export function AppGo() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board size</span>
+            <span>{t('ui.boardSize')}</span>
             <div className="seg-group">
               {BOARD_SIZES.map((sz) => (
                 <button
@@ -320,7 +329,7 @@ export function AppGo() {
             </div>
           </div>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as GoDifficulty[]).map((d) => (
                 <button
@@ -330,7 +339,7 @@ export function AppGo() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
@@ -556,26 +565,26 @@ export function AppGo() {
               {state.score && (
                 <div className="go-score-breakdown">
                   <div>
-                    <strong>Black:</strong> {state.score.blackStones} stones +{' '}
-                    {state.score.blackTerritory} territory = <strong>{state.score.blackTotal}</strong>
+                    <strong>{t('ui.black')}:</strong> {state.score.blackStones} +{' '}
+                    {state.score.blackTerritory} = <strong>{state.score.blackTotal}</strong>
                   </div>
                   <div>
-                    <strong>White:</strong> {state.score.whiteStones} stones +{' '}
-                    {state.score.whiteTerritory} territory + {state.komi} komi ={' '}
+                    <strong>{t('ui.white')}:</strong> {state.score.whiteStones} +{' '}
+                    {state.score.whiteTerritory} + {state.komi} ({t('ui.komi')}) ={' '}
                     <strong>{state.score.whiteTotal}</strong>
                   </div>
                 </div>
               )}
               <div className="board-banner-actions">
                 <button type="button" className="btn-primary" onClick={() => restart()}>
-                  Play Again
+                  {t('ui.playAgain')}
                 </button>
                 <button
                   type="button"
                   className="btn-secondary"
                   onClick={() => setBannerDismissed(true)}
                 >
-                  Inspect Board
+                  {t('ui.continue')}
                 </button>
               </div>
             </div>
@@ -590,7 +599,7 @@ export function AppGo() {
           onClick={handlePass}
           disabled={state.over || isAiTurn}
         >
-          Pass
+          {t('ui.pass')}
         </button>
         <button
           type="button"
@@ -598,7 +607,7 @@ export function AppGo() {
           onClick={handleUndo}
           disabled={history.length <= 1 || isAiTurn}
         >
-          Undo
+          {t('ui.undo')}
         </button>
         <button
           type="button"
@@ -606,11 +615,11 @@ export function AppGo() {
           onClick={handleResign}
           disabled={state.over || isAiTurn}
         >
-          Resign
+          {t('ui.resign')}
         </button>
         {state.over && bannerDismissed && (
           <button type="button" className="btn-primary" onClick={() => restart()}>
-            New Game
+            {t('ui.newGame')}
           </button>
         )}
       </div>

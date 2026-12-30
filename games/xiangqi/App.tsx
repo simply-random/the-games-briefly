@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -183,6 +184,7 @@ function sortCaptured(pieces: XiangqiPieceType[]): XiangqiPieceType[] {
 }
 
 export function AppXiangqi() {
+  const t = useT();
   const [prefs, setPrefs] = useState<XiangqiPrefs>(() =>
     loadGamePrefs<XiangqiPrefs>('xiangqi', {
       mode: 'ai',
@@ -326,42 +328,47 @@ export function AppXiangqi() {
   const materialAdv = useMemo(() => getMaterialAdvantage(state.board), [state.board]);
   const bestWins = loadGameStat('xiangqi').wins;
 
-  const statusText = useMemo(() => {
+  const diffLabel = (d: XiangqiDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
+  const statusText = (() => {
     if (state.status === 'checkmate') {
       if (prefs.mode === 'ai') {
-        return state.winner === prefs.playerColor ? 'Checkmate — You Win!' : 'Checkmate — AI Wins!';
+        return state.winner === prefs.playerColor
+          ? `${t('ui.checkmate')} — ${t('ui.youWin')}`
+          : `${t('ui.checkmate')} — ${t('ui.aiWins')}`;
       }
-      return `Checkmate — ${state.winner === 'r' ? 'Red' : 'Black'} Wins!`;
+      return `${t('ui.checkmate')} — ${t('ui.winnerWins', { winner: state.winner === 'r' ? t('ui.red') : t('ui.black') })}`;
     }
-    if (state.status === 'stalemate') return 'Stalemate — No Legal Moves';
-    if (state.status === 'draw-moves') return 'Draw — 60-Move Rule';
-    const side = state.turn === 'r' ? 'Red' : 'Black';
-    const checkSuffix = state.inCheck ? ' (Check!)' : '';
+    if (state.status === 'stalemate') return t('ui.stalemate');
+    if (state.status === 'draw-moves') return t('ui.draw');
+    const side = state.turn === 'r' ? t('ui.red') : t('ui.black');
+    const checkSuffix = state.inCheck ? ` (${t('ui.inCheck')})` : '';
     if (prefs.mode === 'ai') {
       return state.turn === prefs.playerColor
-        ? `Your Turn (${side})${checkSuffix}`
-        : `AI Thinking…${checkSuffix}`;
+        ? `${t('ui.yourTurn')} (${side})${checkSuffix}`
+        : `${t('ui.aiThinking')}${checkSuffix}`;
     }
-    return `${side} to Move${checkSuffix}`;
-  }, [state, prefs.mode, prefs.playerColor]);
+    return `${t('ui.turnOf', { player: side })}${checkSuffix}`;
+  })();
 
   const bannerTitle =
     state.status === 'checkmate'
       ? prefs.mode === 'ai'
         ? state.winner === prefs.playerColor
-          ? 'Checkmate! You Win!'
-          : 'Checkmate — AI Wins'
-        : `${state.winner === 'r' ? 'Red' : 'Black'} Wins!`
+          ? t('ui.youWin')
+          : t('ui.aiWins')
+        : t('ui.winnerWins', { winner: state.winner === 'r' ? t('ui.red') : t('ui.black') })
       : state.status === 'stalemate'
-        ? 'Stalemate'
-        : 'Draw Game';
+        ? t('ui.stalemate')
+        : t('ui.draw');
 
   const bannerSub =
     state.status === 'checkmate'
-      ? `Game finished in ${state.moveCount} moves.`
+      ? t('ui.movesCount', { moves: state.moveCount })
       : state.status === 'stalemate'
-        ? 'No legal moves remaining.'
-        : '60 moves without capture.';
+        ? t('ui.noMovesLeft')
+        : t('ui.draw');
 
   const topColor: XiangqiColor = flipped ? 'r' : 'b';
   const bottomColor: XiangqiColor = flipped ? 'b' : 'r';
@@ -385,20 +392,20 @@ export function AppXiangqi() {
       accent="#b91c1c"
       iconUrl="./icon.svg"
       pills={[
-        { label: 'Turn', value: state.turn === 'r' ? 'Red' : 'Black' },
+        { label: 'Turn', value: state.turn === 'r' ? t('ui.red') : t('ui.black') },
         { label: 'Move', value: state.moveCount },
         { label: 'Wins', value: bestWins },
       ]}
       controls={
         <div className="xq-controls">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -406,7 +413,7 @@ export function AppXiangqi() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -415,7 +422,7 @@ export function AppXiangqi() {
             onClick={handleUndo}
             disabled={history.length <= 1 || isAiTurn}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -423,7 +430,7 @@ export function AppXiangqi() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as XiangqiDifficulty[]).map((d) => (
                 <button
@@ -433,13 +440,13 @@ export function AppXiangqi() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
           </div>
           <div className="setting-row">
-            <span>Play as (vs. AI)</span>
+            <span>{t('ui.playAs')}</span>
             <div className="seg-group">
               <button
                 type="button"
@@ -447,7 +454,7 @@ export function AppXiangqi() {
                 aria-pressed={prefs.playerColor === 'r'}
                 onClick={() => updatePrefs({ playerColor: 'r' })}
               >
-                Red
+                {t('ui.red')}
               </button>
               <button
                 type="button"
@@ -455,7 +462,7 @@ export function AppXiangqi() {
                 aria-pressed={prefs.playerColor === 'b'}
                 onClick={() => updatePrefs({ playerColor: 'b' })}
               >
-                Black
+                {t('ui.black')}
               </button>
             </div>
           </div>
@@ -468,7 +475,7 @@ export function AppXiangqi() {
             />
           </label>
           <label className="setting-row setting-toggle">
-            <span>Show legal move hints</span>
+            <span>{t('ui.showLegalMoves')}</span>
             <input
               type="checkbox"
               checked={prefs.showHints}
@@ -504,11 +511,11 @@ export function AppXiangqi() {
           <span>
             {prefs.mode === 'ai'
               ? topColor === aiColor
-                ? `AI (${prefs.difficulty})`
-                : 'You'
+                ? `${t('ui.ai')} (${diffLabel(prefs.difficulty)})`
+                : t('ui.you')
               : topColor === 'r'
-                ? 'Red'
-                : 'Black'}
+                ? t('ui.red')
+                : t('ui.black')}
           </span>
           {topAdv > 0 && <span className="xq-adv">+{topAdv}</span>}
         </div>
@@ -585,7 +592,7 @@ export function AppXiangqi() {
             <p>{bannerSub}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>
@@ -598,11 +605,11 @@ export function AppXiangqi() {
           <span>
             {prefs.mode === 'ai'
               ? bottomColor === aiColor
-                ? `AI (${prefs.difficulty})`
-                : 'You'
+                ? `${t('ui.ai')} (${diffLabel(prefs.difficulty)})`
+                : t('ui.you')
               : bottomColor === 'r'
-                ? 'Red'
-                : 'Black'}
+                ? t('ui.red')
+                : t('ui.black')}
           </span>
           {bottomAdv > 0 && <span className="xq-adv">+{bottomAdv}</span>}
         </div>

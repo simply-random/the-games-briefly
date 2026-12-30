@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -24,6 +25,7 @@ interface CheckersPrefs {
 }
 
 export function AppCheckers() {
+  const t = useT();
   const [prefs, setPrefs] = useState<CheckersPrefs>(() =>
     loadGamePrefs<CheckersPrefs>('checkers', {
       mode: 'ai',
@@ -172,13 +174,13 @@ export function AppCheckers() {
   const winnerText =
     state.winner === 1
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Red Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.red') })
       : state.winner === 2
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'Slate Wins!'
-        : 'Draw Game!';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: t('ui.dark') })
+        : t('ui.draw');
 
   const statusText = state.over
     ? winnerText
@@ -187,16 +189,16 @@ export function AppCheckers() {
       : prefs.mode === 'ai'
         ? state.turn === 1
           ? mustJump
-            ? 'Your Turn (Red) — Capture required'
-            : 'Your Turn (Red)'
-          : 'AI Thinking…'
+            ? `${t('ui.yourTurn')} (${t('ui.red')}) — Capture required`
+            : `${t('ui.yourTurn')} (${t('ui.red')})`
+          : t('ui.aiThinking')
         : state.turn === 1
           ? mustJump
-            ? 'Red Turn — Capture required'
-            : 'Red Turn'
+            ? `${t('ui.turnOf', { player: t('ui.red') })} — Capture required`
+            : t('ui.turnOf', { player: t('ui.red') })
           : mustJump
-            ? 'Slate Turn — Capture required'
-            : 'Slate Turn';
+            ? `${t('ui.turnOf', { player: t('ui.dark') })} — Capture required`
+            : t('ui.turnOf', { player: t('ui.dark') });
 
   return (
     <GameShell
@@ -216,7 +218,7 @@ export function AppCheckers() {
             onClick={handleUndo}
             disabled={history.length === 0 || (prefs.mode === 'ai' && state.turn === 2 && !state.over)}
           >
-            Undo
+            {t('ui.undo')}
           </button>
           <div className="seg-group" role="group" aria-label="Game mode">
             <button
@@ -225,7 +227,7 @@ export function AppCheckers() {
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -233,7 +235,7 @@ export function AppCheckers() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
         </div>
@@ -242,7 +244,7 @@ export function AppCheckers() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as CheckersDifficulty[]).map((d) => (
                 <button
@@ -252,7 +254,7 @@ export function AppCheckers() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
@@ -266,7 +268,7 @@ export function AppCheckers() {
             />
           </label>
           <label className="setting-row setting-toggle">
-            <span>Show move hints</span>
+            <span>{t('ui.showHints')}</span>
             <input
               type="checkbox"
               checked={prefs.showHints}
@@ -355,11 +357,11 @@ export function AppCheckers() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              Red {counts.p1} — Slate {counts.p2}
+              {t('ui.red')} {counts.p1} — {t('ui.dark')} {counts.p2}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

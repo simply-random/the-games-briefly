@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -37,10 +39,18 @@ function isSameSource(a: KlondikeSource | null, b: KlondikeSource): boolean {
 }
 
 export function AppKlondike() {
+  const t = useT();
   const [prefs, setPrefs] = useState<KlondikePrefs>(() =>
     loadGamePrefs<KlondikePrefs>('klondike', { drawMode: 1 }),
   );
-  const [state, setState] = useState<KlondikeState>(() => createKlondikeState(prefs.drawMode));
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const [isDaily, setIsDaily] = useState(() => isDailyUrl());
+  const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('klondike', todayKey));
+  const [state, setState] = useState<KlondikeState>(() =>
+    isDailyUrl()
+      ? createKlondikeState(1, getDailyRng('klondike', getTodayKey()))
+      : createKlondikeState(prefs.drawMode),
+  );
   const [history, setHistory] = useState<KlondikeState[]>([]);
   const [selected, setSelected] = useState<KlondikeSource | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -60,9 +70,13 @@ export function AppKlondike() {
       setAutoRunning(false);
       sfx.win();
       vibrate([30, 40, 60]);
+      if (isDaily) {
+        recordDailyCompletion('klondike', todayKey);
+        setDailyDone(true);
+      }
       recordGameResult('klondike', { won: true, score: next.score, timeSec: elapsed });
     },
-    [elapsed],
+    [elapsed, isDaily, todayKey],
   );
 
   useEffect(() => {
@@ -90,14 +104,21 @@ export function AppKlondike() {
 
   const restart = useCallback(
     (mode: DrawMode = prefs.drawMode) => {
-      setState(createKlondikeState(mode));
+      if (mode !== prefs.drawMode) {
+        setIsDaily(false);
+        setState(createKlondikeState(mode));
+      } else if (isDaily) {
+        setState(createKlondikeState(1, getDailyRng('klondike', todayKey)));
+      } else {
+        setState(createKlondikeState(mode));
+      }
       setHistory([]);
       setSelected(null);
       setElapsed(0);
       setAutoRunning(false);
       sfx.tap();
     },
-    [prefs.drawMode],
+    [prefs.drawMode, isDaily, todayKey],
   );
 
   const updateDrawMode = (drawMode: DrawMode) => {
@@ -230,6 +251,7 @@ export function AppKlondike() {
       title="Klondike Solitaire"
       accent="#16a34a"
       iconUrl="./icon.svg"
+      dailyBadge={isDaily ? { date: todayKey, completed: dailyDone } : undefined}
       pills={[
         { label: 'Score', value: state.score },
         { label: 'Moves', value: state.moves },
@@ -244,7 +266,7 @@ export function AppKlondike() {
               className="btn-primary kln-auto-btn"
               onClick={() => setAutoRunning(true)}
             >
-              Auto-Complete
+              {t('ui.autoComplete')}
             </button>
           )}
           <button
@@ -253,16 +275,16 @@ export function AppKlondike() {
             onClick={handleUndo}
             disabled={history.length === 0 || autoRunning}
           >
-            Undo
+            {t('ui.undo')}
           </button>
-          <div className="seg-group" role="group" aria-label="Draw mode">
+          <div className="seg-group" role="group" aria-label={t('ui.drawMode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.drawMode === 1}
               onClick={() => updateDrawMode(1)}
             >
-              Draw 1
+              {t('ui.draw1')}
             </button>
             <button
               type="button"
@@ -270,7 +292,7 @@ export function AppKlondike() {
               aria-pressed={prefs.drawMode === 3}
               onClick={() => updateDrawMode(3)}
             >
-              Draw 3
+              {t('ui.draw3')}
             </button>
           </div>
         </div>
@@ -278,7 +300,7 @@ export function AppKlondike() {
       onRestart={() => restart()}
       settingsContent={
         <div className="setting-row">
-          <span>Stock draw</span>
+          <span>{t('ui.drawMode')}</span>
           <div className="seg-group">
             <button
               type="button"
@@ -286,7 +308,7 @@ export function AppKlondike() {
               aria-pressed={prefs.drawMode === 1}
               onClick={() => updateDrawMode(1)}
             >
-              Draw 1
+              {t('ui.draw1')}
             </button>
             <button
               type="button"
@@ -294,7 +316,7 @@ export function AppKlondike() {
               aria-pressed={prefs.drawMode === 3}
               onClick={() => updateDrawMode(3)}
             >
-              Draw 3
+              {t('ui.draw3')}
             </button>
           </div>
         </div>
@@ -480,13 +502,13 @@ export function AppKlondike() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>You Win!</h2>
+            <h2>{t('ui.youWin')}</h2>
             <p>
-              Score {state.score} · {state.moves} moves · {formatTime(elapsed)}
+              {t('ui.finalScore', { score: state.score })} · {t('ui.movesCount', { moves: state.moves })} · {formatTime(elapsed)}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart()}>
-                New Deal
+                {t('ui.newDeal')}
               </button>
             </div>
           </div>

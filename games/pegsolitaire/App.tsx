@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -19,6 +20,7 @@ interface PegPrefs {
 }
 
 export function AppPegSolitaire() {
+  const t = useT();
   const [prefs, setPrefs] = useState<PegPrefs>(() =>
     loadGamePrefs<PegPrefs>('pegsolitaire', {
       variant: 'english',
@@ -141,11 +143,9 @@ export function AppPegSolitaire() {
   const wins = loadGameStat('pegsolitaire').wins;
   const statusText =
     state.status === 'won'
-      ? state.centerWin
-        ? 'Perfect! 1 peg left right in the center!'
-        : 'Victory! Only 1 peg remaining!'
+      ? t('ui.victory')
       : state.status === 'lost'
-        ? `No moves left — ${state.pegsLeft} pegs remaining`
+        ? t('ui.noMovesLeft')
         : selected
           ? 'Choose a highlighted hole to jump into'
           : 'Select a peg to jump over an adjacent peg';
@@ -167,14 +167,14 @@ export function AppPegSolitaire() {
           onClick={handleUndo}
           disabled={history.length === 0}
         >
-          Undo
+          {t('ui.undo')}
         </button>
       }
       onRestart={restart}
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board layout</span>
+            <span>{t('ui.layout')}</span>
             <div className="seg-group">
               <button
                 type="button"
@@ -262,26 +262,24 @@ export function AppPegSolitaire() {
           <div className="board-banner">
             <h2>
               {state.status === 'won'
-                ? state.centerWin
-                  ? 'Perfect Center Win!'
-                  : 'You Win!'
-                : 'No Moves Left'}
+                ? t('ui.youWin')
+                : t('ui.noMovesLeft')}
             </h2>
             <p>
               {state.status === 'won'
                 ? state.centerWin
                   ? '1 peg left right in the center hole!'
                   : '1 peg remaining on the board.'
-                : `${state.pegsLeft} pegs remaining after ${state.moves} jumps.`}
+                : t('ui.movesCount', { moves: state.moves })}
             </p>
             <div className="board-banner-actions">
               {state.status === 'lost' && history.length > 0 && (
                 <button type="button" className="btn-secondary" onClick={handleUndo}>
-                  Undo
+                  {t('ui.undo')}
                 </button>
               )}
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

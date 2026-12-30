@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -21,6 +22,7 @@ interface SnakePrefs {
 }
 
 export function AppSnake() {
+  const t = useT();
   const [prefs, setPrefs] = useState<SnakePrefs>(() =>
     loadGamePrefs<SnakePrefs>('snake', { wrapWalls: false, speed: 'normal', size: 20 }),
   );
@@ -242,7 +244,11 @@ export function AppSnake() {
           <button type="button" className="btn-secondary" onClick={togglePause}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <Icon name={state.status === 'playing' ? 'pause' : 'play'} size={14} />
-              {state.status === 'playing' ? 'Pause' : 'Play'}
+              {state.status === 'playing'
+                ? t('ui.pause')
+                : state.status === 'ready'
+                  ? t('ui.start')
+                  : t('ui.resume')}
             </span>
           </button>
         </div>
@@ -251,7 +257,7 @@ export function AppSnake() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Speed</span>
+            <span>{t('ui.speed')}</span>
             <div className="seg-group">
               {(['chill', 'normal', 'fast'] as SnakeSpeed[]).map((sp) => (
                 <button
@@ -261,13 +267,13 @@ export function AppSnake() {
                   aria-pressed={prefs.speed === sp}
                   onClick={() => updatePrefs({ speed: sp })}
                 >
-                  {sp[0].toUpperCase() + sp.slice(1)}
+                  {sp === 'chill' ? t('ui.slow') : sp === 'normal' ? t('ui.normal') : t('ui.fast')}
                 </button>
               ))}
             </div>
           </div>
           <div className="setting-row">
-            <span>Grid size</span>
+            <span>{t('ui.gridSize')}</span>
             <div className="seg-group">
               {([15, 20, 25] as const).map((sz) => (
                 <button
@@ -314,15 +320,15 @@ export function AppSnake() {
 
         {state.status === 'ready' && (
           <div className="board-banner">
-            <h2>Ready to Slither?</h2>
-            <p>Press any arrow key or tap Start</p>
+            <h2>{t('ui.readyToPlay')}</h2>
+            <p>{t('ui.tapToStart')}</p>
             <div className="board-banner-actions">
               <button
                 type="button"
                 className="btn-primary"
                 onClick={() => setState((s) => ({ ...s, status: 'playing' }))}
               >
-                Start Game
+                {t('ui.startGame')}
               </button>
             </div>
           </div>
@@ -330,10 +336,10 @@ export function AppSnake() {
 
         {state.status === 'paused' && (
           <div className="board-banner">
-            <h2>Paused</h2>
+            <h2>{t('ui.paused')}</h2>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={togglePause}>
-                Resume
+                {t('ui.resume')}
               </button>
             </div>
           </div>
@@ -341,11 +347,11 @@ export function AppSnake() {
 
         {state.status === 'over' && (
           <div className="board-banner">
-            <h2>Game Over</h2>
-            <p>Score: {state.score} · Length: {state.snake.length}</p>
+            <h2>{t('ui.gameOver')}</h2>
+            <p>{t('ui.finalScore', { score: state.score })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart(wrapWalls)}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>
@@ -354,17 +360,17 @@ export function AppSnake() {
 
       <div className="touch-dpad" aria-label="Directional controls">
         <div />
-        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('up')} aria-label="Up">
+        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('up')} aria-label={t('ui.up')}>
           ▲
         </button>
         <div />
-        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('left')} aria-label="Left">
+        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('left')} aria-label={t('ui.left')}>
           ◀
         </button>
-        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('down')} aria-label="Down">
+        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('down')} aria-label={t('ui.down')}>
           ▼
         </button>
-        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('right')} aria-label="Right">
+        <button type="button" className="touch-dpad-btn" onClick={() => queueDir('right')} aria-label={t('ui.right')}>
           ▶
         </button>
       </div>

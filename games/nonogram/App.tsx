@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -20,10 +22,16 @@ interface NonoPrefs {
 }
 
 export function AppNonogram() {
+  const t = useT();
   const [prefs, setPrefs] = useState<NonoPrefs>(() =>
     loadGamePrefs<NonoPrefs>('nonogram', { size: 5, showMistakes: false, autoCross: true }),
   );
-  const [puzzle, setPuzzle] = useState<NonogramPuzzle>(() => generateNonogram(prefs.size));
+  const todayKey = useMemo(() => getTodayKey(), []);
+  const [isDaily, setIsDaily] = useState(() => isDailyUrl());
+  const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('nonogram', todayKey));
+  const [puzzle, setPuzzle] = useState<NonogramPuzzle>(() =>
+    isDailyUrl() ? generateNonogram(8, getDailyRng('nonogram', getTodayKey())) : generateNonogram(prefs.size),
+  );
   const [tool, setTool] = useState<'fill' | 'cross'>('fill');
   const [won, setWon] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -38,16 +46,21 @@ export function AppNonogram() {
   const restart = useCallback(
     (nextSize: NonoSize = prefs.size) => {
       if (nextSize !== prefs.size) {
+        setIsDaily(false);
         const next = { ...prefs, size: nextSize };
         setPrefs(next);
         saveGamePrefs('nonogram', next);
+        setPuzzle(generateNonogram(nextSize));
+      } else if (isDaily) {
+        setPuzzle(generateNonogram(8, getDailyRng('nonogram', todayKey)));
+      } else {
+        setPuzzle(generateNonogram(nextSize));
       }
-      setPuzzle(generateNonogram(nextSize));
       setWon(false);
       setElapsed(0);
       sfx.tap();
     },
-    [prefs],
+    [prefs, isDaily, todayKey],
   );
 
   const updatePrefs = (patch: Partial<NonoPrefs>) => {
@@ -69,6 +82,10 @@ export function AppNonogram() {
         setWon(true);
         sfx.win();
         vibrate([30, 40, 60]);
+        if (isDaily) {
+          recordDailyCompletion('nonogram', todayKey);
+          setDailyDone(true);
+        }
         const updated = recordGameResult('nonogram', { won: true, timeSec: elapsed });
         setBestTime(updated.bestTimeSec);
       } else {
@@ -86,13 +103,14 @@ export function AppNonogram() {
       title="Nonogram"
       accent="#6366f1"
       iconUrl="./icon.svg"
+      dailyBadge={isDaily ? { date: todayKey, completed: dailyDone } : undefined}
       pills={[
         { label: 'Time', value: formatTime(elapsed) },
         ...(bestTime !== undefined ? [{ label: 'Best', value: formatTime(bestTime) }] : []),
       ]}
       controls={
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <div className="seg-group" role="group" aria-label="Grid size">
+          <div className="seg-group" role="group" aria-label={t('ui.gridSize')}>
             {([5, 8, 10] as NonoSize[]).map((sz) => (
               <button
                 key={sz}
@@ -112,7 +130,7 @@ export function AppNonogram() {
               aria-pressed={tool === 'fill'}
               onClick={() => setTool('fill')}
             >
-              ■ Fill
+              ■ {t('ui.fill')}
             </button>
             <button
               type="button"
@@ -120,7 +138,7 @@ export function AppNonogram() {
               aria-pressed={tool === 'cross'}
               onClick={() => setTool('cross')}
             >
-              × Mark
+              × {t('ui.mark')}
             </button>
           </div>
         </div>
@@ -129,7 +147,7 @@ export function AppNonogram() {
       settingsContent={
         <>
           <label className="setting-row setting-toggle">
-            <span>Auto-cross completed lines</span>
+            <span>{t('ui.autoCross')}</span>
             <input
               type="checkbox"
               checked={prefs.autoCross}
@@ -137,7 +155,7 @@ export function AppNonogram() {
             />
           </label>
           <label className="setting-row setting-toggle">
-            <span>Highlight mistakes in red</span>
+            <span>{t('ui.showMistakes')}</span>
             <input
               type="checkbox"
               checked={prefs.showMistakes}
@@ -214,11 +232,11 @@ export function AppNonogram() {
 
         {won && (
           <div className="board-banner">
-            <h2>Picture Complete!</h2>
-            <p>Solved in {formatTime(elapsed)}</p>
+            <h2>{t('ui.puzzleSolved')}</h2>
+            <p>{t('ui.solvedIn', { time: formatTime(elapsed) })}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart(prefs.size)}>
-                New Puzzle
+                {t('ui.newGame')}
               </button>
             </div>
           </div>

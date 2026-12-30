@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { isSoundEnabled, sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
@@ -92,6 +93,7 @@ const PAD_META: Array<{
 ];
 
 export function AppSimon() {
+  const t = useT();
   const [config, setConfig] = useState<SimonConfig>(() =>
     loadGamePrefs<SimonConfig>('simon', DEFAULT_SIMON_CONFIG),
   );
@@ -242,14 +244,14 @@ export function AppSimon() {
 
   const statusText =
     state.status === 'idle'
-      ? 'Press Start to watch the first sequence'
+      ? t('ui.readyToPlay')
       : state.status === 'showing'
-        ? 'Watch carefully…'
+        ? t('ui.watch')
         : state.status === 'input'
-          ? `Your turn (${state.inputIndex + 1} / ${state.sequence.length})`
+          ? `${t('ui.repeat')} (${state.inputIndex + 1} / ${state.sequence.length})`
           : state.status === 'mistake'
             ? 'Oops! Replaying sequence…'
-            : `Game Over — Completed ${state.completedRounds} round${state.completedRounds === 1 ? '' : 's'}`;
+            : `${t('ui.gameOver')} — ${state.completedRounds}`;
 
   return (
     <GameShell
@@ -266,7 +268,7 @@ export function AppSimon() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Playback Speed</span>
+            <span>{t('ui.speed')}</span>
             <div className="seg-group">
               {(['normal', 'fast'] as SimonSpeed[]).map((sp) => (
                 <button
@@ -276,7 +278,7 @@ export function AppSimon() {
                   aria-pressed={config.speed === sp}
                   onClick={() => updateConfig({ speed: sp })}
                 >
-                  {sp[0].toUpperCase() + sp.slice(1)}
+                  {t(`ui.${sp}`)}
                 </button>
               ))}
             </div>
@@ -342,17 +344,19 @@ export function AppSimon() {
           {state.status === 'idle' || state.status === 'over' ? (
             <button type="button" className="simon-hub-btn" onClick={startGame}>
               <span className="simon-hub-round">{state.status === 'over' ? '↻' : '▶'}</span>
-              <span className="simon-hub-sub">{state.status === 'over' ? 'Retry' : 'Start'}</span>
+              <span className="simon-hub-sub">
+                {state.status === 'over' ? t('ui.restart') : t('ui.start')}
+              </span>
             </button>
           ) : (
             <>
               <span className="simon-hub-round">{state.round}</span>
               <span className="simon-hub-sub">
                 {state.status === 'showing'
-                  ? 'Watch'
+                  ? t('ui.watch')
                   : state.status === 'mistake'
-                    ? 'Oops'
-                    : 'Repeat'}
+                    ? '!'
+                    : t('ui.yourTurn')}
               </span>
             </>
           )}

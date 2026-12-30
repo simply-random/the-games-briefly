@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -27,6 +28,7 @@ interface SpiderSelection {
 }
 
 export function AppSpider() {
+  const t = useT();
   const [prefs, setPrefs] = useState<SpiderPrefs>(() =>
     loadGamePrefs<SpiderPrefs>('spider', { suitCount: 1 }),
   );
@@ -189,9 +191,9 @@ export function AppSpider() {
             onClick={handleUndo}
             disabled={history.length === 0}
           >
-            Undo
+            {t('ui.undo')}
           </button>
-          <div className="seg-group" role="group" aria-label="Suit difficulty">
+          <div className="seg-group" role="group" aria-label={t('ui.suits')}>
             {([1, 2, 4] as SpiderSuitCount[]).map((cnt) => (
               <button
                 key={cnt}
@@ -200,7 +202,7 @@ export function AppSpider() {
                 aria-pressed={prefs.suitCount === cnt}
                 onClick={() => updateSuitCount(cnt)}
               >
-                {cnt === 1 ? '1 Suit' : `${cnt} Suits`}
+                {cnt === 1 ? t('ui.suit1') : cnt === 2 ? t('ui.suit2') : t('ui.suit4')}
               </button>
             ))}
           </div>
@@ -209,7 +211,7 @@ export function AppSpider() {
       onRestart={() => restart()}
       settingsContent={
         <div className="setting-row">
-          <span>Difficulty (Suits)</span>
+          <span>{t('ui.suits')}</span>
           <div className="seg-group">
             {([1, 2, 4] as SpiderSuitCount[]).map((cnt) => (
               <button
@@ -219,7 +221,7 @@ export function AppSpider() {
                 aria-pressed={prefs.suitCount === cnt}
                 onClick={() => updateSuitCount(cnt)}
               >
-                {cnt === 1 ? '1 Suit' : `${cnt} Suits`}
+                {cnt === 1 ? t('ui.suit1') : cnt === 2 ? t('ui.suit2') : t('ui.suit4')}
               </button>
             ))}
           </div>
@@ -273,7 +275,7 @@ export function AppSpider() {
           >
             <span className="sp-stock-deck">
               <span className="sp-stock-label">
-                {state.stock.length > 0 ? `Deal (${state.stock.length})` : 'Empty'}
+                {state.stock.length > 0 ? `${t('ui.deal')} (${state.stock.length})` : '—'}
               </span>
             </span>
           </button>
@@ -347,13 +349,13 @@ export function AppSpider() {
 
         {state.won && (
           <div className="board-banner">
-            <h2>Spider Cleared!</h2>
+            <h2>{t('ui.youWin')}</h2>
             <p>
-              Score {state.score} · {state.moves} moves · {formatTime(elapsed)}
+              {t('ui.finalScore', { score: state.score })} · {t('ui.movesCount', { moves: state.moves })} · {formatTime(elapsed)}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={() => restart()}>
-                New Deal
+                {t('ui.newDeal')}
               </button>
             </div>
           </div>

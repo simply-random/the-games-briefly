@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -24,6 +25,7 @@ const UNIT = 64;
 const PAD = 24;
 
 export function AppDotsBoxes() {
+  const t = useT();
   const [prefs, setPrefs] = useState<DotsBoxesPrefs>(() =>
     loadGamePrefs<DotsBoxesPrefs>('dotsboxes', {
       mode: 'ai',
@@ -122,23 +124,23 @@ export function AppDotsBoxes() {
   const winnerText =
     scores.p1 > scores.p2
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Player 1 Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.player1') })
       : scores.p2 > scores.p1
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'Player 2 Wins!'
-        : 'Draw Game!';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: t('ui.player2') })
+        : t('ui.draw');
 
   const turnText = state.over
     ? `${winnerText} (${scores.p1}–${scores.p2})`
     : prefs.mode === 'ai'
       ? state.turn === 1
-        ? 'Your Turn (Violet)'
-        : 'AI Thinking…'
+        ? t('ui.yourTurn')
+        : t('ui.aiThinking')
       : state.turn === 1
-        ? 'Player 1 Turn (Violet)'
-        : 'Player 2 Turn (Rose)';
+        ? t('ui.turnOf', { player: t('ui.player1') })
+        : t('ui.turnOf', { player: t('ui.player2') });
 
   const isLastEdge = (o: 'h' | 'v', r: number, c: number) =>
     state.lastEdge?.orientation === o &&
@@ -163,7 +165,7 @@ export function AppDotsBoxes() {
             onClick={handleUndo}
             disabled={history.length === 0 || (prefs.mode === 'ai' && state.turn === 2 && !state.over)}
           >
-            Undo
+            {t('ui.undo')}
           </button>
           <div className="seg-group" role="group" aria-label="Game mode">
             <button
@@ -172,7 +174,7 @@ export function AppDotsBoxes() {
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -180,7 +182,7 @@ export function AppDotsBoxes() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
         </div>
@@ -189,7 +191,7 @@ export function AppDotsBoxes() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Grid size</span>
+            <span>{t('ui.gridSize')}</span>
             <div className="seg-group">
               {([4, 5, 6] as GridSize[]).map((sz) => (
                 <button
@@ -205,7 +207,7 @@ export function AppDotsBoxes() {
             </div>
           </div>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as DotsBoxesDifficulty[]).map((d) => (
                 <button
@@ -215,7 +217,7 @@ export function AppDotsBoxes() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
@@ -409,12 +411,12 @@ export function AppDotsBoxes() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              {prefs.mode === 'ai' ? 'You' : 'P1'} {scores.p1} — {prefs.mode === 'ai' ? 'AI' : 'P2'}{' '}
-              {scores.p2}
+              {prefs.mode === 'ai' ? t('ui.you') : t('ui.player1')} {scores.p1} —{' '}
+              {prefs.mode === 'ai' ? t('ui.ai') : t('ui.player2')} {scores.p2}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

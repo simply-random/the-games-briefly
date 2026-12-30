@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type CSSProperties, type MouseEvent } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
@@ -79,6 +80,7 @@ function PipeSvg({
 }
 
 export function AppPipes() {
+  const t = useT();
   const [prefs, setPrefs] = useState<PipesPrefs>(() =>
     loadGamePrefs<PipesPrefs>('pipes', { size: 7 }),
   );
@@ -173,13 +175,13 @@ export function AppPipes() {
             sfx.tap();
           }}
         >
-          {lockMode ? 'Pin: On' : 'Pin: Off'}
+          {`${t('ui.mark')}: ${lockMode ? t('ui.on') : t('ui.off')}`}
         </button>
       }
       onRestart={restart}
       settingsContent={
         <div className="setting-row">
-          <span>Grid size</span>
+          <span>{t('ui.gridSize')}</span>
           <div className="seg-group">
             {([5, 7, 9] as PipesSize[]).map((sz) => (
               <button
@@ -246,14 +248,13 @@ export function AppPipes() {
 
         {state.solved && (
           <div className="board-banner">
-            <h2>Network Powered!</h2>
+            <h2>{t('ui.puzzleSolved')}</h2>
             <p>
-              All {state.totalCount} tiles connected in {state.moves} rotations (
-              {formatTime(elapsed)})
+              {t('ui.movesCount', { moves: state.moves })} · {t('ui.solvedIn', { time: formatTime(elapsed) })}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                New Puzzle
+                {t('ui.newGame')}
               </button>
             </div>
           </div>

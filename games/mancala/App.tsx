@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -40,6 +41,7 @@ function StoneCluster({ count, maxVisible = 12 }: { count: number; maxVisible?: 
 }
 
 export function AppMancala() {
+  const t = useT();
   const [prefs, setPrefs] = useState<MancalaPrefs>(() =>
     loadGamePrefs<MancalaPrefs>('mancala', {
       mode: 'ai',
@@ -145,23 +147,23 @@ export function AppMancala() {
   const winnerText =
     scores.p1 > scores.p2
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Player 1 Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.player1') })
       : scores.p2 > scores.p1
         ? prefs.mode === 'ai'
-          ? 'AI Wins!'
-          : 'Player 2 Wins!'
-        : 'Draw Game!';
+          ? t('ui.aiWins')
+          : t('ui.winnerWins', { winner: t('ui.player2') })
+        : t('ui.draw');
 
   const turnText = state.over
     ? `${winnerText} (${scores.p1}–${scores.p2})`
     : prefs.mode === 'ai'
       ? state.turn === 1
-        ? 'Your Turn (Bottom Row)'
-        : 'AI Thinking…'
+        ? t('ui.yourTurn')
+        : t('ui.aiThinking')
       : state.turn === 1
-        ? 'Player 1 Turn (Bottom)'
-        : 'Player 2 Turn (Top)';
+        ? t('ui.turnOf', { player: t('ui.player1') })
+        : t('ui.turnOf', { player: t('ui.player2') });
 
   // Top row displays P2 pits right-to-left: 12, 11, 10, 9, 8, 7
   const topPits = [12, 11, 10, 9, 8, 7];
@@ -186,7 +188,7 @@ export function AppMancala() {
             onClick={handleUndo}
             disabled={history.length === 0 || (prefs.mode === 'ai' && state.turn === 2 && !state.over)}
           >
-            Undo
+            {t('ui.undo')}
           </button>
           <div className="seg-group" role="group" aria-label="Game mode">
             <button
@@ -195,7 +197,7 @@ export function AppMancala() {
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -203,7 +205,7 @@ export function AppMancala() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
         </div>
@@ -212,7 +214,7 @@ export function AppMancala() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as MancalaDifficulty[]).map((d) => (
                 <button
@@ -222,7 +224,7 @@ export function AppMancala() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {t(`ui.${d}`)}
                 </button>
               ))}
             </div>
@@ -280,7 +282,7 @@ export function AppMancala() {
             className={`man-store p2${state.lastLanded === P2_STORE ? ' landed' : ''}${state.turn === 2 && !state.over ? ' active-side' : ''}`}
             aria-label={`${prefs.mode === 'ai' ? 'AI' : 'Player 2'} store: ${state.pits[P2_STORE]} stones`}
           >
-            <span className="man-store-label">{prefs.mode === 'ai' ? 'AI' : 'P2'}</span>
+            <span className="man-store-label">{prefs.mode === 'ai' ? t('ui.ai') : 'P2'}</span>
             <StoneCluster count={state.pits[P2_STORE]} maxVisible={18} />
             <span className="man-count">{state.pits[P2_STORE]}</span>
           </div>
@@ -309,8 +311,8 @@ export function AppMancala() {
             </div>
 
             <div className="man-divider">
-              <span className="man-dir-hint">← {prefs.mode === 'ai' ? 'AI' : 'P2'}</span>
-              <span className="man-dir-hint">{prefs.mode === 'ai' ? 'You' : 'P1'} →</span>
+              <span className="man-dir-hint">← {prefs.mode === 'ai' ? t('ui.ai') : 'P2'}</span>
+              <span className="man-dir-hint">{prefs.mode === 'ai' ? t('ui.you') : 'P1'} →</span>
             </div>
 
             <div className="man-row">
@@ -340,7 +342,7 @@ export function AppMancala() {
             className={`man-store p1${state.lastLanded === P1_STORE ? ' landed' : ''}${state.turn === 1 && !state.over ? ' active-side' : ''}`}
             aria-label={`${prefs.mode === 'ai' ? 'Your' : 'Player 1'} store: ${state.pits[P1_STORE]} stones`}
           >
-            <span className="man-store-label">{prefs.mode === 'ai' ? 'You' : 'P1'}</span>
+            <span className="man-store-label">{prefs.mode === 'ai' ? t('ui.you') : 'P1'}</span>
             <StoneCluster count={state.pits[P1_STORE]} maxVisible={18} />
             <span className="man-count">{state.pits[P1_STORE]}</span>
           </div>
@@ -350,12 +352,12 @@ export function AppMancala() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              {prefs.mode === 'ai' ? 'You' : 'P1'} {scores.p1} — {prefs.mode === 'ai' ? 'AI' : 'P2'}{' '}
-              {scores.p2}
+              {prefs.mode === 'ai' ? t('ui.you') : t('ui.player1')} {scores.p1} —{' '}
+              {prefs.mode === 'ai' ? t('ui.ai') : t('ui.player2')} {scores.p2}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

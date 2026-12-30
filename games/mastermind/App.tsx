@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -20,6 +21,7 @@ interface MastermindPrefs extends MastermindConfig {
 }
 
 export function AppMastermind() {
+  const t = useT();
   const [prefs, setPrefs] = useState<MastermindPrefs>(() =>
     loadGamePrefs<MastermindPrefs>('mastermind', {
       codeLength: 4,
@@ -211,7 +213,7 @@ export function AppMastermind() {
             </div>
           </div>
           <label className="setting-row setting-toggle">
-            <span>Allow duplicate colors</span>
+            <span>{t('ui.allowDuplicates')}</span>
             <input
               type="checkbox"
               checked={prefs.allowDuplicates}
@@ -381,7 +383,7 @@ export function AppMastermind() {
               onClick={handleClear}
               disabled={state.status !== 'playing' || state.draft.every((p) => p === null)}
             >
-              Clear
+              {t('ui.clear')}
             </button>
             <button
               type="button"
@@ -398,7 +400,7 @@ export function AppMastermind() {
               onClick={handleSubmit}
               disabled={state.status !== 'playing' || !draftComplete}
             >
-              Submit
+              {t('ui.submit')}
             </button>
           </div>
         </div>
@@ -407,11 +409,11 @@ export function AppMastermind() {
           <div className="mm-result-bar">
             <span>
               {state.status === 'won'
-                ? `Cracked in ${state.guesses.length} ${state.guesses.length === 1 ? 'guess' : 'guesses'}!`
-                : 'Out of guesses — try another code!'}
+                ? `${t('ui.youWin')} (${t('ui.movesCount', { moves: state.guesses.length })})`
+                : t('ui.gameOver')}
             </span>
             <button type="button" className="btn-primary" onClick={() => startNewGame(prefs)}>
-              Play Again
+              {t('ui.playAgain')}
             </button>
           </div>
         )}

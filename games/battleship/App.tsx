@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -31,6 +32,7 @@ const COL_LABELS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
 export function AppBattleship() {
+  const t = useT();
   const [prefs, setPrefs] = useState<BattleshipPrefs>(() =>
     loadGamePrefs<BattleshipPrefs>('battleship', { difficulty: 'medium' }),
   );
@@ -229,6 +231,9 @@ export function AppBattleship() {
   const wins = loadGameStat('battleship').wins;
   const fleetReady = isFleetComplete(state.player);
 
+  const diffLabel = (d: BattleshipDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
   const renderShipBadges = (ships: PlacedShip[], showRemainingOnly = false) => (
     <div className="bs-ship-badges">
       {FLEET_SPECS.map((spec) => {
@@ -274,7 +279,7 @@ export function AppBattleship() {
             ]
       }
       controls={
-        <div className="seg-group" role="group" aria-label="AI Difficulty">
+        <div className="seg-group" role="group" aria-label={t('ui.difficulty')}>
           {(['easy', 'medium', 'hard'] as BattleshipDifficulty[]).map((d) => (
             <button
               key={d}
@@ -283,7 +288,7 @@ export function AppBattleship() {
               aria-pressed={prefs.difficulty === d}
               onClick={() => updatePrefs({ difficulty: d })}
             >
-              {d[0].toUpperCase() + d.slice(1)}
+              {diffLabel(d)}
             </button>
           ))}
         </div>
@@ -291,8 +296,8 @@ export function AppBattleship() {
       onRestart={restart}
       settingsContent={
         <div className="setting-row">
-          <span>AI difficulty</span>
-          <div className="seg-group" role="group" aria-label="AI Difficulty">
+          <span>{t('ui.difficulty')}</span>
+          <div className="seg-group" role="group" aria-label={t('ui.difficulty')}>
             {(['easy', 'medium', 'hard'] as BattleshipDifficulty[]).map((d) => (
               <button
                 key={d}
@@ -301,7 +306,7 @@ export function AppBattleship() {
                 aria-pressed={prefs.difficulty === d}
                 onClick={() => updatePrefs({ difficulty: d })}
               >
-                {d[0].toUpperCase() + d.slice(1)}
+                {diffLabel(d)}
               </button>
             ))}
           </div>
@@ -338,7 +343,7 @@ export function AppBattleship() {
         <div className="bs-setup-layout">
           <div className="bs-board-card">
             <div className="bs-board-header">
-              <h2>Deploy Your Fleet</h2>
+              <h2>{t('ui.placeShips')}</h2>
               <span className="bs-orient-pill">
                 {orientation === 'H' ? 'Horizontal →' : 'Vertical ↓'}
               </span>
@@ -413,13 +418,13 @@ export function AppBattleship() {
 
             <div className="bs-dock-actions">
               <button type="button" className="btn-secondary" onClick={toggleOrientation}>
-                Rotate ({orientation})
+                {t('ui.rotate')} ({orientation})
               </button>
               <button type="button" className="btn-secondary" onClick={handleAutoPlace}>
-                Auto-Place
+                {t('ui.autoPlace')}
               </button>
               <button type="button" className="btn-secondary" onClick={handleClearFleet}>
-                Clear
+                {t('ui.clear')}
               </button>
             </div>
 
@@ -429,7 +434,7 @@ export function AppBattleship() {
               onClick={handleStartBattle}
               disabled={!fleetReady}
             >
-              Start Battle
+              {t('ui.startGame')}
             </button>
           </div>
         </div>
@@ -463,15 +468,15 @@ export function AppBattleship() {
               className={`bs-board-card bs-enemy-card${mobileTab !== 'enemy' ? ' mobile-hidden' : ''}`}
             >
               <div className="bs-board-header">
-                <h2>Enemy Waters</h2>
+                <h2>{t('ui.battlePhase')}</h2>
                 <span className={`bs-turn-tag${state.turn === 'player' && state.phase === 'battle' ? ' active' : ''}`}>
                   {state.phase === 'over'
                     ? state.winner === 'player'
-                      ? 'Cleared'
-                      : 'Survived'
+                      ? t('ui.victory')
+                      : t('ui.defeat')
                     : state.turn === 'player'
-                      ? 'Your Shot'
-                      : 'Enemy Firing…'}
+                      ? t('ui.yourTurn')
+                      : t('ui.aiThinking')}
                 </span>
               </div>
 
@@ -571,7 +576,7 @@ export function AppBattleship() {
 
           {state.phase === 'over' && (
             <div className="board-banner">
-              <h2>{state.winner === 'player' ? 'Victory!' : 'Defeat!'}</h2>
+              <h2>{state.winner === 'player' ? t('ui.victory') : t('ui.defeat')}</h2>
               <p>
                 {state.winner === 'player'
                   ? `Enemy fleet sunk in ${state.playerShots} shots (${accuracy}% accuracy).`
@@ -579,7 +584,7 @@ export function AppBattleship() {
               </p>
               <div className="board-banner-actions">
                 <button type="button" className="btn-primary" onClick={restart}>
-                  Play Again
+                  {t('ui.playAgain')}
                 </button>
               </div>
             </div>

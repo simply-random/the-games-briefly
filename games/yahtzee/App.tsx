@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -72,6 +73,7 @@ function DieFace({ value }: { value: number }) {
 }
 
 export function AppYahtzee() {
+  const t = useT();
   const [prefs, setPrefs] = useState<YahtzeePrefs>(() =>
     loadGamePrefs<YahtzeePrefs>('yahtzee', { mode: 'solo' }),
   );
@@ -185,19 +187,19 @@ export function AppYahtzee() {
   const bestScore = stat.bestScore ?? 0;
 
   const isPvp = state.mode === 'pvp';
-  const activePlayerName = state.turn === 0 ? 'Player 1' : 'Player 2';
+  const activePlayerName = state.turn === 0 ? t('ui.player1') : t('ui.player2');
 
   const statusText = state.over
     ? isPvp
       ? state.winner === 'tie'
-        ? `Tie Game! ${p1Totals.grandTotal} – ${p2Totals.grandTotal}`
-        : `${state.winner === 0 ? 'Player 1' : 'Player 2'} Wins!`
-      : `Final Score: ${p1Totals.grandTotal}`
+        ? `${t('ui.draw')} ${p1Totals.grandTotal} – ${p2Totals.grandTotal}`
+        : t('ui.winnerWins', { winner: state.winner === 0 ? t('ui.player1') : t('ui.player2') })
+      : t('ui.finalScore', { score: p1Totals.grandTotal })
     : !hasRolled
-      ? `${isPvp ? `${activePlayerName} — ` : ''}Roll the dice to start Round ${state.round}`
+      ? `${isPvp ? `${activePlayerName} — ` : ''}${t('ui.rollDice')}`
       : state.rollsLeft > 0
-        ? `${isPvp ? `${activePlayerName} — ` : ''}Tap dice to hold, roll again, or pick a category`
-        : `${isPvp ? `${activePlayerName} — ` : ''}Choose a category to score`;
+        ? `${isPvp ? `${activePlayerName} — ` : ''}${t('ui.rollDice')} (${state.rollsLeft})`
+        : `${isPvp ? `${activePlayerName} — ` : ''}${t('ui.score')}`;
 
   const renderCategoryRow = (cat: YahtzeeCategory) => {
     const p1Val = state.scorecards[0].scores[cat];
@@ -273,7 +275,7 @@ export function AppYahtzee() {
       iconUrl="./icon.svg"
       pills={pills}
       controls={
-        <div className="seg-group" role="group" aria-label="Game mode">
+        <div className="seg-group" role="group" aria-label={t('ui.mode')}>
           <button
             type="button"
             className="seg-btn"
@@ -288,22 +290,22 @@ export function AppYahtzee() {
             aria-pressed={prefs.mode === 'pvp'}
             onClick={() => updatePrefs({ mode: 'pvp' })}
           >
-            2P
+            {t('ui.twoPlayers')}
           </button>
         </div>
       }
       onRestart={restart}
       settingsContent={
         <div className="setting-row">
-          <span>Game mode</span>
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <span>{t('ui.mode')}</span>
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'solo'}
               onClick={() => updatePrefs({ mode: 'solo' })}
             >
-              Solo High Score
+              Solo
             </button>
             <button
               type="button"
@@ -311,7 +313,7 @@ export function AppYahtzee() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P Pass &amp; Play
+              {t('ui.passAndPlay')}
             </button>
           </div>
         </div>
@@ -357,7 +359,7 @@ export function AppYahtzee() {
                 aria-label={`Die ${idx + 1}: ${hasRolled ? val : 'not rolled'}${held ? ', held' : ''}`}
               >
                 <DieFace value={val} />
-                {held && <span className="yht-hold-tag">HELD</span>}
+                {held && <span className="yht-hold-tag">{t('ui.hold')}</span>}
               </button>
             );
           })}
@@ -371,10 +373,10 @@ export function AppYahtzee() {
             disabled={state.over || state.rollsLeft === 0}
           >
             {state.rollsLeft === 3
-              ? 'Roll Dice (3 left)'
+              ? `${t('ui.rollDice')} (3)`
               : state.rollsLeft > 0
-                ? `Roll Again (${state.rollsLeft} left)`
-                : 'Pick a Category'}
+                ? `${t('ui.roll')} (${state.rollsLeft})`
+                : t('ui.score')}
           </button>
           {hasRolled && isYahtzeeRoll(state.dice) && !state.over && (
             <span className="yht-yahtzee-badge">YAHTZEE!</span>
@@ -389,7 +391,7 @@ export function AppYahtzee() {
               <tr>
                 <th>Upper Section</th>
                 <th className={state.turn === 0 && !state.over ? 'active-col' : ''}>
-                  {isPvp ? 'P1' : 'Score'}
+                  {isPvp ? 'P1' : t('ui.score')}
                 </th>
                 {isPvp && (
                   <th className={state.turn === 1 && !state.over ? 'active-col' : ''}>P2</th>
@@ -428,7 +430,7 @@ export function AppYahtzee() {
               <tr>
                 <th>Lower Section</th>
                 <th className={state.turn === 0 && !state.over ? 'active-col' : ''}>
-                  {isPvp ? 'P1' : 'Score'}
+                  {isPvp ? 'P1' : t('ui.score')}
                 </th>
                 {isPvp && (
                   <th className={state.turn === 1 && !state.over ? 'active-col' : ''}>P2</th>
@@ -462,18 +464,20 @@ export function AppYahtzee() {
             <h2>
               {isPvp
                 ? state.winner === 'tie'
-                  ? "It's a Tie!"
-                  : `${state.winner === 0 ? 'Player 1' : 'Player 2'} Wins!`
-                : 'Game Complete!'}
+                  ? t('ui.draw')
+                  : t('ui.winnerWins', {
+                      winner: state.winner === 0 ? t('ui.player1') : t('ui.player2'),
+                    })
+                : t('ui.gameOver')}
             </h2>
             <p>
               {isPvp
-                ? `Player 1: ${p1Totals.grandTotal} pts — Player 2: ${p2Totals.grandTotal} pts`
-                : `Final Score: ${p1Totals.grandTotal} pts (Upper ${p1Totals.upperTotal} + Lower ${p1Totals.lowerTotal})`}
+                ? `${t('ui.player1')}: ${p1Totals.grandTotal} — ${t('ui.player2')}: ${p2Totals.grandTotal}`
+                : t('ui.finalScore', { score: p1Totals.grandTotal })}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

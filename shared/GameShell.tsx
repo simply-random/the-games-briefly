@@ -12,7 +12,12 @@ import {
 import { Modal } from './Modal';
 import { useGlobalPrefs } from './prefs';
 import { registerOfflineSW } from './pwa';
-import { isSoundEnabled, setSoundEnabled } from './sound';
+import {
+  getSoundVolume,
+  setSoundVolume,
+  sfx,
+  type SoundVolume,
+} from './sound';
 import { useTheme, type ThemeSetting } from './theme';
 
 export interface HudPill {
@@ -26,6 +31,7 @@ interface GameShellProps {
   iconUrl?: string;
   pills?: HudPill[];
   controls?: ReactNode;
+  dailyBadge?: { date: string; completed?: boolean };
   helpContent: ReactNode;
   settingsContent?: ReactNode;
   onRestart: () => void;
@@ -38,6 +44,7 @@ export function GameShell({
   iconUrl,
   pills = [],
   controls,
+  dailyBadge,
   helpContent,
   settingsContent,
   onRestart,
@@ -46,7 +53,8 @@ export function GameShell({
   const [theme, setTheme] = useTheme();
   const [langSetting, setLangSetting] = useLanguageSetting();
   const [globalPrefs, updateGlobalPrefs] = useGlobalPrefs();
-  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+  const [soundVolume, setSoundVolumeState] = useState<SoundVolume>(() => getSoundVolume());
+  const soundOn = soundVolume !== 'off';
   const [helpOpen, setHelpOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -66,10 +74,16 @@ export function GameShell({
   const isSubpath = import.meta.env.BASE_URL !== '/';
   const hubHref = isSubpath ? '../' : import.meta.env.DEV ? 'http://localhost:5190/' : null;
 
+  const changeSoundVolume = (next: SoundVolume) => {
+    setSoundVolumeState(next);
+    setSoundVolume(next);
+    if (next !== 'off') {
+      sfx.tap();
+    }
+  };
+
   const toggleSound = () => {
-    const next = !soundOn;
-    setSoundOn(next);
-    setSoundEnabled(next);
+    changeSoundVolume(soundOn ? 'off' : 'normal');
   };
 
   return (
@@ -126,6 +140,17 @@ export function GameShell({
           </button>
         </div>
       </header>
+
+      {dailyBadge && (
+        <div className={`daily-banner${dailyBadge.completed ? ' is-done' : ''}`}>
+          <Icon name={dailyBadge.completed ? 'check' : 'calendar'} size={14} />
+          <span>
+            {dailyBadge.completed
+              ? t('daily.completedBanner', { date: dailyBadge.date })
+              : t('daily.activeBanner', { date: dailyBadge.date })}
+          </span>
+        </div>
+      )}
 
       {(pills.length > 0 || controls) && (
         <div className="game-hud">
@@ -208,14 +233,28 @@ export function GameShell({
               </select>
             </div>
 
-            <label className="setting-row setting-toggle">
+            <div className="setting-row">
               <span>{t('shell.soundEffects')}</span>
-              <input
-                type="checkbox"
-                checked={soundOn}
-                onChange={toggleSound}
-              />
-            </label>
+              <div className="seg-group" role="group" aria-label={t('shell.soundEffects')}>
+                {(
+                  [
+                    { value: 'off', label: t('shell.soundOff') },
+                    { value: 'soft', label: t('shell.soundSoft') },
+                    { value: 'normal', label: t('shell.soundNormal') },
+                  ] as Array<{ value: SoundVolume; label: string }>
+                ).map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    className="seg-btn"
+                    aria-pressed={soundVolume === opt.value}
+                    onClick={() => changeSoundVolume(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             <label className="setting-row setting-toggle">
               <span>{t('shell.haptics')}</span>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -27,6 +28,7 @@ interface TaflPrefs {
 }
 
 export function AppHnefatafl() {
+  const t = useT();
   const [prefs, setPrefs] = useState<TaflPrefs>(() =>
     loadGamePrefs<TaflPrefs>('hnefatafl', {
       mode: 'ai',
@@ -158,10 +160,13 @@ export function AppHnefatafl() {
   const counts = useMemo(() => countTaflPieces(state.board), [state.board]);
   const bestWins = loadGameStat('hnefatafl').wins;
 
+  const diffLabel = (d: TaflDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
   const sideLabel = (side: TaflSide) => {
-    const base = side === 'defenders' ? 'Defenders' : 'Attackers';
+    const base = side === 'defenders' ? t('ui.defenders') : t('ui.attackers');
     if (prefs.mode === 'pvp') return base;
-    return side === prefs.playerSide ? `${base} (You)` : `${base} (AI)`;
+    return side === prefs.playerSide ? `${base} (${t('ui.you')})` : `${base} (${t('ui.ai')})`;
   };
 
   const winnerText =
@@ -169,19 +174,17 @@ export function AppHnefatafl() {
       ? ''
       : prefs.mode === 'ai'
         ? state.winner === prefs.playerSide
-          ? 'You Win!'
-          : 'AI Wins!'
-        : state.winner === 'defenders'
-          ? 'Defenders Win!'
-          : 'Attackers Win!';
+          ? t('ui.youWin')
+          : t('ui.aiWins')
+        : t('ui.winnerWins', {
+            winner: state.winner === 'defenders' ? t('ui.defenders') : t('ui.attackers'),
+          });
 
   const statusText = state.over
-    ? state.winner === 'defenders'
-      ? `${winnerText} — The King escaped!`
-      : `${winnerText} — The King was captured!`
+    ? winnerText
     : isAITurn
-      ? `${sideLabel(aiSide)} thinking…`
-      : `${sideLabel(state.turn)} turn`;
+      ? t('ui.aiThinking')
+      : t('ui.turnOf', { player: sideLabel(state.turn) });
 
   return (
     <GameShell
@@ -195,14 +198,14 @@ export function AppHnefatafl() {
       ]}
       controls={
         <div className="tafl-controls-bar">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -210,7 +213,7 @@ export function AppHnefatafl() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -219,7 +222,7 @@ export function AppHnefatafl() {
             onClick={handleUndo}
             disabled={history.length === 0 || isAITurn}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
@@ -227,7 +230,7 @@ export function AppHnefatafl() {
       settingsContent={
         <>
           <div className="setting-row">
-            <span>Board size</span>
+            <span>{t('ui.boardSize')}</span>
             <div className="seg-group">
               <button
                 type="button"
@@ -249,7 +252,7 @@ export function AppHnefatafl() {
           </div>
           {prefs.mode === 'ai' && (
             <div className="setting-row">
-              <span>Play as</span>
+              <span>{t('ui.playAs')}</span>
               <div className="seg-group">
                 <button
                   type="button"
@@ -257,7 +260,7 @@ export function AppHnefatafl() {
                   aria-pressed={prefs.playerSide === 'defenders'}
                   onClick={() => updatePrefs({ playerSide: 'defenders' })}
                 >
-                  Defenders
+                  {t('ui.defenders')}
                 </button>
                 <button
                   type="button"
@@ -265,13 +268,13 @@ export function AppHnefatafl() {
                   aria-pressed={prefs.playerSide === 'attackers'}
                   onClick={() => updatePrefs({ playerSide: 'attackers' })}
                 >
-                  Attackers
+                  {t('ui.attackers')}
                 </button>
               </div>
             </div>
           )}
           <div className="setting-row">
-            <span>AI difficulty</span>
+            <span>{t('ui.difficulty')}</span>
             <div className="seg-group">
               {(['easy', 'medium', 'hard'] as TaflDifficulty[]).map((d) => (
                 <button
@@ -281,7 +284,7 @@ export function AppHnefatafl() {
                   aria-pressed={prefs.difficulty === d}
                   onClick={() => updatePrefs({ difficulty: d })}
                 >
-                  {d[0].toUpperCase() + d.slice(1)}
+                  {diffLabel(d)}
                 </button>
               ))}
             </div>
@@ -359,11 +362,11 @@ export function AppHnefatafl() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              Defenders {counts.defenders} — Attackers {counts.attackers}
+              {t('ui.defenders')} {counts.defenders} — {t('ui.attackers')} {counts.attackers}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

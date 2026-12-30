@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -25,6 +26,7 @@ interface BlocksPrefs {
 }
 
 export function AppBlocks() {
+  const t = useT();
   const [prefs, setPrefs] = useState<BlocksPrefs>(() =>
     loadGamePrefs<BlocksPrefs>('blocks', { showGhost: true, startLevel: 1 }),
   );
@@ -225,7 +227,11 @@ export function AppBlocks() {
         <button type="button" className="btn-secondary" onClick={togglePause}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <Icon name={state.status === 'playing' ? 'pause' : 'play'} size={14} />
-            {state.status === 'playing' ? 'Pause' : 'Play'}
+            {state.status === 'playing'
+              ? t('ui.pause')
+              : state.status === 'ready'
+                ? t('ui.start')
+                : t('ui.resume')}
           </span>
         </button>
       }
@@ -233,7 +239,7 @@ export function AppBlocks() {
       settingsContent={
         <>
           <label className="setting-row setting-toggle">
-            <span>Show landing ghost piece</span>
+            <span>{t('ui.ghostPiece')}</span>
             <input
               type="checkbox"
               checked={prefs.showGhost}
@@ -241,7 +247,7 @@ export function AppBlocks() {
             />
           </label>
           <div className="setting-row">
-            <span>Starting level</span>
+            <span>{t('ui.startingLevel')}</span>
             <div className="seg-group">
               {([1, 3, 5, 8] as const).map((lvl) => (
                 <button
@@ -275,15 +281,15 @@ export function AppBlocks() {
 
           {state.status === 'ready' && (
             <div className="board-banner">
-              <h2>Blocks</h2>
-              <p>Clear lines &amp; level up</p>
+              <h2>{t('ui.readyToPlay')}</h2>
+              <p>{t('ui.tapToStart')}</p>
               <div className="board-banner-actions">
                 <button
                   type="button"
                   className="btn-primary"
                   onClick={() => setState((s) => ({ ...s, status: 'playing' }))}
                 >
-                  Start Game
+                  {t('ui.startGame')}
                 </button>
               </div>
             </div>
@@ -291,10 +297,10 @@ export function AppBlocks() {
 
           {state.status === 'paused' && (
             <div className="board-banner">
-              <h2>Paused</h2>
+              <h2>{t('ui.paused')}</h2>
               <div className="board-banner-actions">
                 <button type="button" className="btn-primary" onClick={togglePause}>
-                  Resume
+                  {t('ui.resume')}
                 </button>
               </div>
             </div>
@@ -302,11 +308,11 @@ export function AppBlocks() {
 
           {state.status === 'over' && (
             <div className="board-banner">
-              <h2>Game Over</h2>
-              <p>Score: {state.score.toLocaleString()} · {state.lines} lines</p>
+              <h2>{t('ui.gameOver')}</h2>
+              <p>{t('ui.finalScore', { score: state.score.toLocaleString() })}</p>
               <div className="board-banner-actions">
                 <button type="button" className="btn-primary" onClick={restart}>
-                  Play Again
+                  {t('ui.playAgain')}
                 </button>
               </div>
             </div>
@@ -315,7 +321,7 @@ export function AppBlocks() {
 
         <aside className="blocks-side">
           <div className="blocks-next-card">
-            <span className="blocks-next-label">Next</span>
+            <span className="blocks-next-label">{t('ui.next')}</span>
             <div
               className="blocks-next-grid"
               style={{ gridTemplateColumns: `repeat(${nextShape[0].length}, 16px)` }}
@@ -350,7 +356,7 @@ export function AppBlocks() {
           ▶
         </button>
         <button type="button" className="blocks-touch-btn" onClick={doHardDrop}>
-          Drop
+          {t('ui.drop')}
         </button>
       </div>
     </GameShell>

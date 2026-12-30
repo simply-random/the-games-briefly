@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
@@ -28,6 +29,7 @@ const BOT_LEFT = [11, 10, 9, 8, 7, 6];
 const BOT_RIGHT = [5, 4, 3, 2, 1, 0];
 
 export function AppBackgammon() {
+  const t = useT();
   const [prefs, setPrefs] = useState<BackgammonPrefs>(() =>
     loadGamePrefs<BackgammonPrefs>('backgammon', { mode: 'ai', difficulty: 'medium' }),
   );
@@ -213,32 +215,31 @@ export function AppBackgammon() {
   const pips = useMemo(() => getPipCounts(state), [state]);
   const bestWins = loadGameStat('backgammon').wins;
 
-  const p1Name = prefs.mode === 'ai' ? 'Light (You)' : 'Light';
-  const p2Name = prefs.mode === 'ai' ? 'Dark (AI)' : 'Dark';
+  const diffLabel = (d: BackgammonDifficulty) =>
+    d === 'easy' ? t('ui.easy') : d === 'medium' ? t('ui.medium') : t('ui.hard');
+
+  const p1Name = prefs.mode === 'ai' ? `${t('ui.light')} (${t('ui.you')})` : t('ui.light');
+  const p2Name = prefs.mode === 'ai' ? `${t('ui.dark')} (${t('ui.ai')})` : t('ui.dark');
   const currentName = state.turn === 1 ? p1Name : p2Name;
 
   const winnerText =
     state.winner === 1
       ? prefs.mode === 'ai'
-        ? 'You Win!'
-        : 'Light Wins!'
+        ? t('ui.youWin')
+        : t('ui.winnerWins', { winner: t('ui.light') })
       : prefs.mode === 'ai'
-        ? 'AI Wins!'
-        : 'Dark Wins!';
+        ? t('ui.aiWins')
+        : t('ui.winnerWins', { winner: t('ui.dark') });
 
   const statusText = state.over
     ? winnerText
     : state.notice
       ? state.notice
       : isAITurn
-        ? state.phase === 'roll'
-          ? 'AI rolling dice…'
-          : 'AI moving…'
+        ? t('ui.aiThinking')
         : state.phase === 'roll'
-          ? `${currentName}: Roll dice`
-          : state.bar[state.turn] > 0
-            ? `${currentName}: Enter from the Bar`
-            : `${currentName}: Tap a checker, then a highlighted point`;
+          ? `${currentName} — ${t('ui.rollDice')}`
+          : t('ui.turnOf', { player: currentName });
 
   // Compute display dice with used status
   const displayDice = useMemo(() => {
@@ -301,14 +302,14 @@ export function AppBackgammon() {
       ]}
       controls={
         <div className="bg-controls-bar">
-          <div className="seg-group" role="group" aria-label="Game mode">
+          <div className="seg-group" role="group" aria-label={t('ui.mode')}>
             <button
               type="button"
               className="seg-btn"
               aria-pressed={prefs.mode === 'ai'}
               onClick={() => updatePrefs({ mode: 'ai' })}
             >
-              vs. AI
+              {t('ui.vsAi')}
             </button>
             <button
               type="button"
@@ -316,7 +317,7 @@ export function AppBackgammon() {
               aria-pressed={prefs.mode === 'pvp'}
               onClick={() => updatePrefs({ mode: 'pvp' })}
             >
-              2P
+              {t('ui.twoPlayers')}
             </button>
           </div>
           <button
@@ -325,14 +326,14 @@ export function AppBackgammon() {
             onClick={handleUndo}
             disabled={turnHistory.length === 0 || isAITurn}
           >
-            Undo
+            {t('ui.undo')}
           </button>
         </div>
       }
       onRestart={restart}
       settingsContent={
         <div className="setting-row">
-          <span>AI difficulty</span>
+          <span>{t('ui.difficulty')}</span>
           <div className="seg-group">
             {(['easy', 'medium', 'hard'] as BackgammonDifficulty[]).map((d) => (
               <button
@@ -342,7 +343,7 @@ export function AppBackgammon() {
                 aria-pressed={prefs.difficulty === d}
                 onClick={() => updatePrefs({ difficulty: d })}
               >
-                {d[0].toUpperCase() + d.slice(1)}
+                {diffLabel(d)}
               </button>
             ))}
           </div>
@@ -386,7 +387,7 @@ export function AppBackgammon() {
               </span>
             ))
           ) : (
-            <span className="bg-die-placeholder">Ready to roll</span>
+            <span className="bg-die-placeholder">{t('ui.readyToPlay')}</span>
           )}
         </div>
         <button
@@ -395,7 +396,7 @@ export function AppBackgammon() {
           onClick={handleRoll}
           disabled={state.over || isAITurn || state.phase !== 'roll'}
         >
-          Roll Dice
+          {t('ui.rollDice')}
         </button>
       </div>
 
@@ -450,7 +451,7 @@ export function AppBackgammon() {
               onClick={() => handleBearOffClick(2)}
               aria-label={`Dark borne off: ${state.borneOff[2]}`}
             >
-              <span className="bg-off-title">Dark</span>
+              <span className="bg-off-title">{t('ui.dark')}</span>
               <span className="bg-off-count">{state.borneOff[2]}</span>
             </button>
             <button
@@ -459,7 +460,7 @@ export function AppBackgammon() {
               onClick={() => handleBearOffClick(1)}
               aria-label={`Light borne off: ${state.borneOff[1]}`}
             >
-              <span className="bg-off-title">Light</span>
+              <span className="bg-off-title">{t('ui.light')}</span>
               <span className="bg-off-count">{state.borneOff[1]}</span>
             </button>
           </div>
@@ -469,11 +470,11 @@ export function AppBackgammon() {
           <div className="board-banner">
             <h2>{winnerText}</h2>
             <p>
-              Light Off {state.borneOff[1]}/15 — Dark Off {state.borneOff[2]}/15
+              {t('ui.light')} {state.borneOff[1]}/15 — {t('ui.dark')} {state.borneOff[2]}/15
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>

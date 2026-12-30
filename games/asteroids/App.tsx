@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
@@ -16,6 +17,7 @@ import {
 type ControlKey = 'left' | 'right' | 'thrust' | 'fire' | 'hyperspace';
 
 export function AppAsteroids() {
+  const t = useT();
   const stateRef = useRef<AsteroidsState>(createAsteroidsState());
   const [hud, setHud] = useState({
     score: 0,
@@ -299,7 +301,11 @@ export function AppAsteroids() {
         <button type="button" className="btn-secondary" onClick={togglePlayPause}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <Icon name={hud.status === 'playing' ? 'pause' : 'play'} size={14} />
-            {hud.status === 'playing' ? 'Pause' : 'Play'}
+            {hud.status === 'playing'
+              ? t('ui.pause')
+              : hud.status === 'paused'
+                ? t('ui.resume')
+                : t('ui.start')}
           </span>
         </button>
       }
@@ -321,10 +327,10 @@ export function AppAsteroids() {
         {hud.status === 'ready' && (
           <div className="board-banner">
             <h2>Asteroids</h2>
-            <p>Blast the rocks and dodge the debris</p>
+            <p>{t('ui.tapToStart')}</p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={togglePlayPause}>
-                Launch Ship
+                {t('ui.startGame')}
               </button>
             </div>
           </div>
@@ -332,10 +338,10 @@ export function AppAsteroids() {
 
         {hud.status === 'paused' && (
           <div className="board-banner">
-            <h2>Paused</h2>
+            <h2>{t('ui.paused')}</h2>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={togglePlayPause}>
-                Resume
+                {t('ui.resume')}
               </button>
             </div>
           </div>
@@ -343,13 +349,13 @@ export function AppAsteroids() {
 
         {hud.status === 'over' && (
           <div className="board-banner">
-            <h2>Game Over</h2>
+            <h2>{t('ui.gameOver')}</h2>
             <p>
-              Score: {hud.score.toLocaleString()} · Wave {hud.wave}
+              {t('ui.finalScore', { score: hud.score.toLocaleString() })} · Wave {hud.wave}
             </p>
             <div className="board-banner-actions">
               <button type="button" className="btn-primary" onClick={restart}>
-                Play Again
+                {t('ui.playAgain')}
               </button>
             </div>
           </div>
@@ -391,7 +397,7 @@ export function AppAsteroids() {
           aria-label="Fire Laser"
           {...bindBtn('fire')}
         >
-          FIRE
+          {t('ui.fire')}
         </button>
         <button
           type="button"

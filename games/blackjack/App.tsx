@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { recordGameResult } from '../../shared/stats';
@@ -31,23 +32,6 @@ interface BlackjackPrefs {
   dealerHitsSoft17: boolean;
 }
 
-function outcomeLabel(outcome: HandOutcome): string {
-  switch (outcome) {
-    case 'blackjack':
-      return 'Blackjack 3:2';
-    case 'win':
-      return 'Win';
-    case 'push':
-      return 'Push';
-    case 'bust':
-      return 'Bust';
-    case 'lose':
-      return 'Lose';
-    default:
-      return '';
-  }
-}
-
 function PlayingCard({ card, hidden = false }: { card: Card; hidden?: boolean }) {
   if (hidden) {
     return <div className="bj-card back" aria-label="Hidden dealer card" />;
@@ -69,6 +53,23 @@ function PlayingCard({ card, hidden = false }: { card: Card; hidden?: boolean })
 }
 
 export function AppBlackjack() {
+  const t = useT();
+  const outcomeLabel = (outcome: HandOutcome): string => {
+    switch (outcome) {
+      case 'blackjack':
+        return t('ui.blackjack');
+      case 'win':
+        return t('ui.youWin');
+      case 'push':
+        return t('ui.push');
+      case 'bust':
+        return t('ui.bust');
+      case 'lose':
+        return t('ui.youLost');
+      default:
+        return '';
+    }
+  };
   const [prefs, setPrefs] = useState<BlackjackPrefs>(() =>
     loadGamePrefs<BlackjackPrefs>('blackjack', { dealerHitsSoft17: false }),
   );
@@ -221,7 +222,7 @@ export function AppBlackjack() {
       onRestart={restart}
       settingsContent={
         <label className="setting-row setting-toggle">
-          <span>Dealer hits on soft 17</span>
+          <span>{t('ui.dealerHitsSoft17')}</span>
           <input
             type="checkbox"
             checked={prefs.dealerHitsSoft17}
@@ -258,7 +259,7 @@ export function AppBlackjack() {
       <div className="bj-table">
         <section className="bj-zone" aria-label="Dealer hand">
           <div className="bj-zone-header">
-            <span className="bj-zone-label">Dealer</span>
+            <span className="bj-zone-label">{t('ui.dealer')}</span>
             <span className="bj-score-badge">{dealerScoreText}</span>
           </div>
           <div className="bj-cards">
@@ -281,7 +282,7 @@ export function AppBlackjack() {
         <section className="bj-zone" aria-label="Player hands">
           {state.hands.length === 0 ? (
             <div className="bj-bet-spot">
-              <span className="bj-bet-spot-label">Current Wager</span>
+              <span className="bj-bet-spot-label">{t('ui.bet')}</span>
               <span className="bj-bet-spot-val">${formatAmount(state.currentBet)}</span>
             </div>
           ) : (
@@ -296,7 +297,7 @@ export function AppBlackjack() {
                   >
                     <div className="bj-zone-header">
                       <span className="bj-zone-label">
-                        {state.hands.length > 1 ? `Hand ${idx + 1}` : 'You'} · ${formatAmount(hand.bet)}
+                        {state.hands.length > 1 ? `${t('ui.you')} #${idx + 1}` : t('ui.you')} · ${formatAmount(hand.bet)}
                       </span>
                       <span className="bj-score-badge">
                         {ev.total}
@@ -349,7 +350,7 @@ export function AppBlackjack() {
                       disabled={state.currentBet === 0}
                       onClick={handleClearBet}
                     >
-                      Clear
+                      {t('ui.clearBet')}
                     </button>
                     {state.currentBet === 0 &&
                       state.lastBet > 0 &&
@@ -359,7 +360,7 @@ export function AppBlackjack() {
                           className="btn-secondary"
                           onClick={handleRebetAndDeal}
                         >
-                          Rebet ${formatAmount(state.lastBet)}
+                          {t('ui.rebet')} ${formatAmount(state.lastBet)}
                         </button>
                       )}
                     <button
@@ -368,7 +369,7 @@ export function AppBlackjack() {
                       disabled={state.currentBet === 0}
                       onClick={handleDeal}
                     >
-                      Deal
+                      {t('ui.deal')}
                     </button>
                   </div>
                 </>
@@ -379,10 +380,10 @@ export function AppBlackjack() {
           {state.phase === 'player' && (
             <div className="bj-btn-row">
               <button type="button" className="btn-primary" onClick={handleHit}>
-                Hit
+                {t('ui.hit')}
               </button>
               <button type="button" className="btn-secondary" onClick={handleStand}>
-                Stand
+                {t('ui.stand')}
               </button>
               <button
                 type="button"
@@ -390,7 +391,7 @@ export function AppBlackjack() {
                 disabled={!canDoubleDown(state)}
                 onClick={handleDouble}
               >
-                Double
+                {t('ui.double')}
               </button>
               <button
                 type="button"
@@ -398,7 +399,7 @@ export function AppBlackjack() {
                 disabled={!canSplit(state)}
                 onClick={handleSplit}
               >
-                Split
+                {t('ui.split')}
               </button>
             </div>
           )}
@@ -406,15 +407,15 @@ export function AppBlackjack() {
           {state.phase === 'settled' && (
             <div className="bj-btn-row">
               <button type="button" className="btn-secondary" onClick={handleNewHand}>
-                Change Bet
+                {t('ui.bet')}
               </button>
               {state.lastBet > 0 && state.bankroll >= state.lastBet ? (
                 <button type="button" className="btn-primary" onClick={handleRebetAndDeal}>
-                  Deal Again (${formatAmount(state.lastBet)})
+                  {t('ui.rebet')} (${formatAmount(state.lastBet)})
                 </button>
               ) : (
                 <button type="button" className="btn-primary" onClick={handleNewHand}>
-                  Next Hand
+                  {t('ui.nextRound')}
                 </button>
               )}
             </div>
