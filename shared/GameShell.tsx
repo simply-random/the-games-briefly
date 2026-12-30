@@ -1,8 +1,10 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
+import { useGlobalPrefs } from './prefs';
+import { registerOfflineSW } from './pwa';
 import { isSoundEnabled, setSoundEnabled } from './sound';
-import { useTheme } from './theme';
+import { useTheme, type ThemeSetting } from './theme';
 
 export interface HudPill {
   label: string;
@@ -16,6 +18,7 @@ interface GameShellProps {
   pills?: HudPill[];
   controls?: ReactNode;
   helpContent: ReactNode;
+  settingsContent?: ReactNode;
   onRestart: () => void;
   children: ReactNode;
 }
@@ -27,12 +30,19 @@ export function GameShell({
   pills = [],
   controls,
   helpContent,
+  settingsContent,
   onRestart,
   children,
 }: GameShellProps) {
-  useTheme();
+  const [theme, setTheme] = useTheme();
+  const [globalPrefs, updateGlobalPrefs] = useGlobalPrefs();
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const [helpOpen, setHelpOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  useEffect(() => {
+    registerOfflineSW();
+  }, []);
 
   const isSubpath = import.meta.env.BASE_URL !== '/';
   const hubHref = isSubpath ? '../' : import.meta.env.DEV ? 'http://localhost:5190/' : null;
@@ -67,6 +77,15 @@ export function GameShell({
             aria-label={soundOn ? 'Mute sound' : 'Enable sound'}
           >
             <Icon name={soundOn ? 'volume' : 'mute'} size={17} />
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setSettingsOpen(true)}
+            title="Settings"
+            aria-label="Settings"
+          >
+            <Icon name="settings" size={17} />
           </button>
           <button
             type="button"
@@ -107,6 +126,70 @@ export function GameShell({
 
       <Modal open={helpOpen} title={`How to Play ${title}`} onClose={() => setHelpOpen(false)}>
         {helpContent}
+      </Modal>
+
+      <Modal open={settingsOpen} title={`${title} Settings`} onClose={() => setSettingsOpen(false)}>
+        <div className="settings-stack">
+          {settingsContent && (
+            <div className="settings-section">
+              <div className="settings-section-title">Game Options</div>
+              {settingsContent}
+            </div>
+          )}
+
+          <div className="settings-section">
+            <div className="settings-section-title">Appearance &amp; Feedback</div>
+            <div className="setting-row">
+              <span>Theme</span>
+              <div className="seg-group" role="group" aria-label="Color theme">
+                {(
+                  [
+                    { value: 'auto', label: 'Auto' },
+                    { value: 'light', label: 'Light' },
+                    { value: 'dark', label: 'Dark' },
+                  ] as Array<{ value: ThemeSetting; label: string }>
+                ).map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    className="seg-btn"
+                    aria-pressed={theme === opt.value}
+                    onClick={() => setTheme(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="setting-row setting-toggle">
+              <span>Sound effects</span>
+              <input
+                type="checkbox"
+                checked={soundOn}
+                onChange={toggleSound}
+              />
+            </label>
+
+            <label className="setting-row setting-toggle">
+              <span>Haptic vibration (mobile)</span>
+              <input
+                type="checkbox"
+                checked={globalPrefs.haptics}
+                onChange={(e) => updateGlobalPrefs({ haptics: e.target.checked })}
+              />
+            </label>
+
+            <label className="setting-row setting-toggle">
+              <span>High-contrast colors</span>
+              <input
+                type="checkbox"
+                checked={globalPrefs.highContrast}
+                onChange={(e) => updateGlobalPrefs({ highContrast: e.target.checked })}
+              />
+            </label>
+          </div>
+        </div>
       </Modal>
     </div>
   );

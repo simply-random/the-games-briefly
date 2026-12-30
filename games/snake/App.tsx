@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { Icon } from '../../shared/Icon';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
 import {
@@ -9,25 +10,51 @@ import {
   isOpposite,
   stepSnake,
   type SnakeDir,
+  type SnakeSpeed,
   type SnakeState,
 } from './engine';
 
+interface SnakePrefs {
+  wrapWalls: boolean;
+  speed: SnakeSpeed;
+  size: 15 | 20 | 25;
+}
+
 export function AppSnake() {
-  const [wrapWalls, setWrapWalls] = useState(false);
-  const [state, setState] = useState<SnakeState>(() => createSnakeState(false));
+  const [prefs, setPrefs] = useState<SnakePrefs>(() =>
+    loadGamePrefs<SnakePrefs>('snake', { wrapWalls: false, speed: 'normal', size: 20 }),
+  );
+  const wrapWalls = prefs.wrapWalls;
+  const [state, setState] = useState<SnakeState>(() =>
+    createSnakeState(prefs.wrapWalls, Math.random, prefs.size),
+  );
   const [best, setBest] = useState(() => loadGameStat('snake').bestScore ?? 0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dirQueue = useRef<SnakeDir[]>([]);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
+  const updatePrefs = (patch: Partial<SnakePrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('snake', next);
+    if (patch.size !== undefined || patch.wrapWalls !== undefined) {
+      dirQueue.current = [];
+      setState(createSnakeState(next.wrapWalls, Math.random, next.size));
+    }
+  };
+
   const restart = useCallback(
     (wrap = wrapWalls) => {
       dirQueue.current = [];
-      setWrapWalls(wrap);
-      setState({ ...createSnakeState(wrap), status: 'playing' });
+      if (wrap !== prefs.wrapWalls) {
+        const next = { ...prefs, wrapWalls: wrap };
+        setPrefs(next);
+        saveGamePrefs('snake', next);
+      }
+      setState({ ...createSnakeState(wrap, Math.random, prefs.size), status: 'playing' });
       sfx.tap();
     },
-    [wrapWalls],
+    [wrapWalls, prefs],
   );
 
   const queueDir = useCallback((next: SnakeDir) => {
@@ -55,26 +82,28 @@ export function AppSnake() {
 
   useEffect(() => {
     if (state.status !== 'playing') return;
-    const ms = getTickMs(state.score);
+    const ms = getTickMs(state.score, prefs.speed);
     const id = window.setInterval(() => {
       const nextDir = dirQueue.current.shift();
       setState((curr) => {
         const res = stepSnake(curr, nextDir);
         if (res.ate) {
           sfx.merge();
+          vibrate(14);
           if (res.state.score > best) {
             setBest(res.state.score);
             recordHighScore('snake', res.state.score);
           }
         } else if (res.died) {
           sfx.lose();
+          vibrate(70);
           recordGameResult('snake', { won: res.state.score >= 100, score: res.state.score });
         }
         return res.state;
       });
     }, ms);
     return () => window.clearInterval(id);
-  }, [state.status, state.score, best]);
+  }, [state.status, state.score, best, prefs.speed]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -219,6 +248,42 @@ export function AppSnake() {
         </div>
       }
       onRestart={() => restart(wrapWalls)}
+      settingsContent={
+        <>
+          <div className="setting-row">
+            <span>Speed</span>
+            <div className="seg-group">
+              {(['chill', 'normal', 'fast'] as SnakeSpeed[]).map((sp) => (
+                <button
+                  key={sp}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.speed === sp}
+                  onClick={() => updatePrefs({ speed: sp })}
+                >
+                  {sp[0].toUpperCase() + sp.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="setting-row">
+            <span>Grid size</span>
+            <div className="seg-group">
+              {([15, 20, 25] as const).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.size === sz}
+                  onClick={() => updatePrefs({ size: sz })}
+                >
+                  {sz}×{sz}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      }
       helpContent={
         <>
           <p>Guide the snake to eat red apples and grow longer without running into walls or your own tail.</p>

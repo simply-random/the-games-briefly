@@ -1,15 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { Icon } from '../../shared/Icon';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
 import { createInitialState, move, type Direction, type State2048 } from './engine';
 
+interface Prefs2048 {
+  size: 4 | 5;
+  target: 1024 | 2048 | 4096;
+}
+
 export function App2048() {
-  const [state, setState] = useState<State2048>(() => createInitialState());
+  const [prefs, setPrefs] = useState<Prefs2048>(() =>
+    loadGamePrefs<Prefs2048>('2048', { size: 4, target: 2048 }),
+  );
+  const [state, setState] = useState<State2048>(() =>
+    createInitialState(Math.random, prefs.size, prefs.target),
+  );
   const [prevState, setPrevState] = useState<State2048 | null>(null);
   const [best, setBest] = useState(() => loadGameStat('2048').bestScore ?? 0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const updatePrefs = (patch: Partial<Prefs2048>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('2048', next);
+    setState(createInitialState(Math.random, next.size, next.target));
+    setPrevState(null);
+  };
 
   const handleMove = useCallback(
     (dir: Direction) => {
@@ -17,14 +36,19 @@ export function App2048() {
         const res = move(curr, dir);
         if (!res.moved) return curr;
         setPrevState(curr);
-        if (res.gained > 0) sfx.merge();
-        else sfx.tap();
+        if (res.gained > 0) {
+          sfx.merge();
+          vibrate(14);
+        } else {
+          sfx.tap();
+        }
         if (res.state.score > best) {
           setBest(res.state.score);
           recordHighScore('2048', res.state.score);
         }
         if (res.state.won && !curr.won) {
           sfx.win();
+          vibrate([30, 40, 60]);
           recordGameResult('2048', { won: true, score: res.state.score });
         } else if (res.state.over && !curr.over) {
           sfx.lose();
@@ -37,10 +61,10 @@ export function App2048() {
   );
 
   const restart = useCallback(() => {
-    setState(createInitialState());
+    setState(createInitialState(Math.random, prefs.size, prefs.target));
     setPrevState(null);
     sfx.tap();
-  }, []);
+  }, [prefs.size, prefs.target]);
 
   const undo = () => {
     if (!prevState) return;
@@ -93,6 +117,42 @@ export function App2048() {
         </button>
       }
       onRestart={restart}
+      settingsContent={
+        <>
+          <div className="setting-row">
+            <span>Grid size</span>
+            <div className="seg-group">
+              {([4, 5] as const).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.size === sz}
+                  onClick={() => updatePrefs({ size: sz })}
+                >
+                  {sz}×{sz}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="setting-row">
+            <span>Target tile</span>
+            <div className="seg-group">
+              {([1024, 2048, 4096] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.target === t}
+                  onClick={() => updatePrefs({ target: t })}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      }
       helpContent={
         <>
           <p>Slide numbered tiles across the 4×4 grid. When two tiles with the same number collide, they merge into one!</p>
@@ -106,6 +166,10 @@ export function App2048() {
     >
       <div
         className="board-2048"
+        style={{
+          gridTemplateColumns: `repeat(${state.size}, 1fr)`,
+          gridTemplateRows: `repeat(${state.size}, 1fr)`,
+        }}
         onPointerDown={(e) => {
           touchStart.current = { x: e.clientX, y: e.clientY };
         }}
@@ -133,7 +197,7 @@ export function App2048() {
 
         {state.won && !state.keepPlaying && (
           <div className="board-banner">
-            <h2>You reached 2048!</h2>
+            <h2>You reached {state.target}!</h2>
             <p>Score: {state.score.toLocaleString()}</p>
             <div className="board-banner-actions">
               <button

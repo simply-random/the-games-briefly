@@ -4,8 +4,12 @@ import { createBoard, revealCell, toggleFlag } from '../games/minesweeper/engine
 import { generateSudoku, getConflicts, isSolved } from '../games/sudoku/engine';
 import { createSnakeState, stepSnake } from '../games/snake/engine';
 import { createBlocksState, hardDrop, movePiece, rotatePiece } from '../games/blocks/engine';
-import { evaluateGuess, getDailyWord, getKeyboardStatuses } from '../games/wordplay/engine';
+import { evaluateGuess, getDailyWord, getKeyboardStatuses, validateHardMode } from '../games/wordplay/engine';
 import { closeMismatched, createMemoryState, flipCard } from '../games/memory/engine';
+import { chooseAIMove, createConnect4State, dropDisc } from '../games/connect4/engine';
+import { applyReversiMove, chooseReversiAI, countDiscs, createReversiState, getValidMoves } from '../games/reversi/engine';
+import { createBreakoutState, stepBreakout } from '../games/breakout/engine';
+import { computeLineClues, generateNonogram, isNonogramSolved } from '../games/nonogram/engine';
 import { formatTime } from '../shared/stats';
 
 const seededRng = (seed = 42) => {
@@ -19,6 +23,8 @@ const seededRng = (seed = 42) => {
 describe('2048 engine', () => {
   it('merges matching tiles and adds score', () => {
     const state = {
+      size: 4,
+      target: 2048,
       grid: [
         [2, 2, 4, 0],
         [0, 0, 0, 0],
@@ -176,5 +182,67 @@ describe('Memory engine', () => {
   it('formats timer strings', () => {
     expect(formatTime(65)).toBe('1:05');
     expect(formatTime(0)).toBe('0:00');
+  });
+});
+
+describe('Wordplay hard mode', () => {
+  it('enforces revealed green and yellow letters', () => {
+    expect(validateHardMode('SLATE', ['CRANE'], 'CRANE')).toContain('Position 1 must be C');
+    expect(validateHardMode('CRANE', ['CRANE'], 'CRANE')).toBeNull();
+  });
+});
+
+describe('Connect 4 engine', () => {
+  it('detects 4 in a row and AI takes winning move', () => {
+    let s = createConnect4State(1);
+    for (let i = 0; i < 3; i++) {
+      s = dropDisc(s, 0); // P1
+      s = dropDisc(s, 1); // P2
+    }
+    const winState = dropDisc(s, 0);
+    expect(winState.winner).toBe(1);
+    expect(winState.winCells).toHaveLength(4);
+
+    // AI should block or take column 0 when player threatens
+    const aiCol = chooseAIMove(s.board, 2, 'hard', seededRng());
+    expect(aiCol).toBe(1); // AI has 3 in col 1 and takes the immediate win!
+  });
+});
+
+describe('Reversi engine', () => {
+  it('flips opponent discs and chooses valid AI move', () => {
+    const s0 = createReversiState();
+    const moves = getValidMoves(s0.board, 1);
+    expect(moves).toHaveLength(4);
+    const s1 = applyReversiMove(s0, moves[0][0], moves[0][1]);
+    expect(countDiscs(s1.board)).toEqual({ dark: 4, light: 1 });
+    const aiMove = chooseReversiAI(s1.board, 2, 'medium', seededRng());
+    expect(aiMove).not.toBeNull();
+  });
+});
+
+describe('Breakout engine', () => {
+  it('moves ball and destroys bricks on collision', () => {
+    const s0 = { ...createBreakoutState({ speed: 'normal', paddleSize: 'normal', lives: 3 }), status: 'playing' as const };
+    const brick = s0.bricks[0];
+    const aiming = { ...s0, ballX: brick.x + brick.w / 2, ballY: brick.y + brick.h + 5, vx: 0, vy: -5 };
+    const res = stepBreakout(aiming, 'normal', 'normal');
+    expect(res.event).toBe('brick');
+    expect(res.state.bricks.length).toBe(s0.bricks.length - 1);
+    expect(res.state.score).toBe(10);
+  });
+});
+
+describe('Nonogram engine', () => {
+  it('computes line clues and validates solved boards', () => {
+    expect(computeLineClues([true, true, false, true, false])).toEqual([2, 1]);
+    expect(computeLineClues([false, false, false])).toEqual([0]);
+    const puzzle = generateNonogram(5, seededRng());
+    expect(isNonogramSolved(puzzle)).toBe(false);
+    const solved = {
+      ...puzzle,
+      grid: puzzle.solution.map((row) => row.map((v) => (v ? 1 : 0) as 0 | 1 | 2)),
+    };
+    expect(isNonogramSolved(solved)).toBe(true);
   });
 });

@@ -1,7 +1,11 @@
 import icon2048 from '../games/2048/public/icon.svg?url';
 import iconBlocks from '../games/blocks/public/icon.svg?url';
+import iconBreakout from '../games/breakout/public/icon.svg?url';
+import iconConnect4 from '../games/connect4/public/icon.svg?url';
 import iconMemory from '../games/memory/public/icon.svg?url';
 import iconMinesweeper from '../games/minesweeper/public/icon.svg?url';
+import iconNonogram from '../games/nonogram/public/icon.svg?url';
+import iconReversi from '../games/reversi/public/icon.svg?url';
 import iconSnake from '../games/snake/public/icon.svg?url';
 import iconSudoku from '../games/sudoku/public/icon.svg?url';
 import iconWordplay from '../games/wordplay/public/icon.svg?url';
@@ -12,7 +16,7 @@ export interface GameEntry {
   name: string;
   tagline: string;
   badge: string;
-  group: 'puzzle' | 'arcade' | 'logic';
+  group: 'puzzle' | 'arcade' | 'tabletop' | 'logic';
   icon: string;
   devPort: number;
   accent: string;
@@ -23,13 +27,13 @@ export const HUB_GAMES: readonly GameEntry[] = [
   {
     id: '2048',
     name: '2048',
-    tagline: 'Slide & merge matching tiles on a 4×4 grid to reach 2048 — or push far beyond.',
+    tagline: 'Slide & merge matching tiles on a 4×4 or 5×5 grid to reach 2048 — or push far beyond.',
     badge: 'Slide Puzzle',
     group: 'puzzle',
     icon: icon2048,
     devPort: 5191,
     accent: '#f59e0b',
-    highlights: ['Keyboard arrows, WASD & touch swipe', '1-step undo & endless mode', 'Best score saved automatically'],
+    highlights: ['4×4 & 5×5 grids · Custom target tile', 'Keyboard arrows, WASD & touch swipe', '1-step undo & endless mode'],
   },
   {
     id: 'minesweeper',
@@ -40,7 +44,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
     icon: iconMinesweeper,
     devPort: 5192,
     accent: '#ef4444',
-    highlights: ['Easy 9×9, Medium 12×12 & Hard 16×16', 'First click is always safe', 'Tap-to-flag mode for mobile'],
+    highlights: ['9×9, 12×12 & 16×16 boards', 'First click is always safe', 'Tap-to-flag & chord-click support'],
   },
   {
     id: 'sudoku',
@@ -51,7 +55,18 @@ export const HUB_GAMES: readonly GameEntry[] = [
     icon: iconSudoku,
     devPort: 5193,
     accent: '#38bdf8',
-    highlights: ['Easy, Medium & Hard generator', 'Pencil-mark notes & auto-highlight', 'Instant conflict & completion checks'],
+    highlights: ['Easy, Medium & Hard generator', 'Auto-clear notes & conflict toggles', 'Keyboard & touch number pad'],
+  },
+  {
+    id: 'nonogram',
+    name: 'Nonogram',
+    tagline: 'Use row and column number clues to shade the hidden pixel picture grid.',
+    badge: 'Picross Grid',
+    group: 'puzzle',
+    icon: iconNonogram,
+    devPort: 5201,
+    accent: '#6366f1',
+    highlights: ['5×5, 8×8 & 10×10 generated grids', 'Auto-cross completed lines', 'Fill / Mark × mode + mistake check'],
   },
   {
     id: 'snake',
@@ -62,7 +77,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
     icon: iconSnake,
     devPort: 5194,
     accent: '#22c55e',
-    highlights: ['Classic walls or wrap-around mode', 'Smooth 60fps canvas + speed scaling', 'Swipe, D-pad & keyboard controls'],
+    highlights: ['Chill, Normal & Fast speeds', 'Walls or wrap-around · 3 grid sizes', 'Swipe, D-pad & keyboard controls'],
   },
   {
     id: 'blocks',
@@ -73,7 +88,40 @@ export const HUB_GAMES: readonly GameEntry[] = [
     icon: iconBlocks,
     devPort: 5195,
     accent: '#a855f7',
-    highlights: ['Ghost piece preview & next queue', 'Hard drop, wall kicks & level speedups', 'On-screen controls for touch play'],
+    highlights: ['Toggleable ghost preview & next queue', 'Custom starting level (1–8)', 'Hard drop, wall kicks & touch bar'],
+  },
+  {
+    id: 'breakout',
+    name: 'Breakout',
+    tagline: 'Deflect the ball off your paddle, shatter multi-row brick walls, and level up.',
+    badge: 'Brick Breaker',
+    group: 'arcade',
+    icon: iconBreakout,
+    devPort: 5200,
+    accent: '#06b6d4',
+    highlights: ['Custom ball speed, paddle width & lives', 'Smooth 60fps canvas + armored bricks', 'Drag, mouse & keyboard controls'],
+  },
+  {
+    id: 'connect4',
+    name: 'Connect 4',
+    tagline: 'Drop discs into 7 columns and link four in a row before your opponent does.',
+    badge: 'Tabletop AI',
+    group: 'tabletop',
+    icon: iconConnect4,
+    devPort: 5198,
+    accent: '#3b82f6',
+    highlights: ['Easy, Medium & Hard minimax AI', '2-Player pass & play + undo move', 'Click/tap columns or press 1–7'],
+  },
+  {
+    id: 'reversi',
+    name: 'Reversi',
+    tagline: 'Outflank and flip your opponent’s discs to dominate the 8×8 board.',
+    badge: 'Strategy AI',
+    group: 'tabletop',
+    icon: iconReversi,
+    devPort: 5199,
+    accent: '#10b981',
+    highlights: ['Positional AI (Easy / Medium / Hard)', '2-Player local mode + move hints', 'Automatic pass & corner strategy'],
   },
   {
     id: 'wordplay',
@@ -84,7 +132,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
     icon: iconWordplay,
     devPort: 5196,
     accent: '#14b8a6',
-    highlights: ['Daily word + unlimited Free Play', 'On-screen & physical keyboard support', 'Tracks win streaks & solved count'],
+    highlights: ['Daily word + unlimited Free Play', 'Hard Mode & high-contrast colors', 'Tracks win streaks & solved count'],
   },
   {
     id: 'memory',
@@ -95,6 +143,6 @@ export const HUB_GAMES: readonly GameEntry[] = [
     icon: iconMemory,
     devPort: 5197,
     accent: '#ec4899',
-    highlights: ['4×4 Relaxed & 6×4 Challenge boards', 'Streak combo scoring & timer', 'Crisp vector symbols, zero lag'],
+    highlights: ['4×4 Relaxed & 6×4 Challenge boards', 'Customizable card peek timing', 'Streak combo scoring & timer'],
   },
 ];

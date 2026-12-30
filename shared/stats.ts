@@ -1,4 +1,15 @@
-export type GameId = '2048' | 'minesweeper' | 'sudoku' | 'snake' | 'blocks' | 'wordplay' | 'memory';
+export type GameId =
+  | '2048'
+  | 'minesweeper'
+  | 'sudoku'
+  | 'snake'
+  | 'blocks'
+  | 'wordplay'
+  | 'memory'
+  | 'connect4'
+  | 'reversi'
+  | 'breakout'
+  | 'nonogram';
 
 export interface GameStat {
   bestScore?: number;

@@ -1,7 +1,7 @@
 {
   "name": "The Games, Briefly",
   "short_name": "Briefly",
-  "description": "Just one quick round. 7 instant offline-ready browser games: 2048, Minesweeper, Sudoku, Snake, Blocks, Wordplay, and Memory.",
+  "description": "Just one quick round. 11 instant offline-ready browser games: 2048, Minesweeper, Sudoku, Nonogram, Snake, Blocks, Breakout, Connect 4, Reversi, Wordplay, and Memory.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

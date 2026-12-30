@@ -40,18 +40,22 @@ export function spawnFood(size: number, snake: Point[], rng: () => number = Math
   return free[Math.floor(rng() * free.length)];
 }
 
-export function createSnakeState(wrapWalls = false, rng: () => number = Math.random): SnakeState {
-  const mid = Math.floor(BOARD_SIZE / 2);
+export function createSnakeState(
+  wrapWalls = false,
+  rng: () => number = Math.random,
+  size = BOARD_SIZE,
+): SnakeState {
+  const mid = Math.floor(size / 2);
   const snake: Point[] = [
     { x: mid, y: mid },
     { x: mid - 1, y: mid },
     { x: mid - 2, y: mid },
   ];
   return {
-    size: BOARD_SIZE,
+    size,
     snake,
     dir: 'right',
-    food: spawnFood(BOARD_SIZE, snake, rng),
+    food: spawnFood(size, snake, rng),
     score: 0,
     wrapWalls,
     status: 'ready',
@@ -101,6 +105,10 @@ export function stepSnake(
   };
 }
 
-export function getTickMs(score: number): number {
-  return Math.max(68, 140 - Math.floor(score / 30) * 6);
+export type SnakeSpeed = 'chill' | 'normal' | 'fast';
+
+export function getTickMs(score: number, speed: SnakeSpeed = 'normal'): number {
+  const base = speed === 'chill' ? 175 : speed === 'fast' ? 105 : 140;
+  const floor = speed === 'chill' ? 92 : speed === 'fast' ? 54 : 68;
+  return Math.max(floor, base - Math.floor(score / 30) * 6);
 }

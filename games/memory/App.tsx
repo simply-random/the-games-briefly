@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
 import {
@@ -10,11 +11,29 @@ import {
   type MemoryState,
 } from './engine';
 
+interface MemoryPrefs {
+  mode: MemoryMode;
+  flipDelayMs: 450 | 700 | 1050;
+}
+
 export function AppMemory() {
-  const [mode, setMode] = useState<MemoryMode>('4x4');
-  const [state, setState] = useState<MemoryState>(() => createMemoryState('4x4'));
+  const [prefs, setPrefs] = useState<MemoryPrefs>(() =>
+    loadGamePrefs<MemoryPrefs>('memory', { mode: '4x4', flipDelayMs: 700 }),
+  );
+  const mode = prefs.mode;
+  const [state, setState] = useState<MemoryState>(() => createMemoryState(prefs.mode));
   const [elapsed, setElapsed] = useState(0);
   const [best, setBest] = useState(() => loadGameStat('memory').bestScore ?? 0);
+
+  const updatePrefs = (patch: Partial<MemoryPrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('memory', next);
+    if (patch.mode && patch.mode !== prefs.mode) {
+      setState(createMemoryState(patch.mode));
+      setElapsed(0);
+    }
+  };
 
   useEffect(() => {
     if (state.won || state.moves === 0) return;
@@ -26,18 +45,22 @@ export function AppMemory() {
     if (state.openIndices.length !== 2) return;
     const id = window.setTimeout(() => {
       setState((curr) => closeMismatched(curr));
-    }, 680);
+    }, prefs.flipDelayMs);
     return () => window.clearTimeout(id);
-  }, [state.openIndices]);
+  }, [state.openIndices, prefs.flipDelayMs]);
 
   const restart = useCallback(
     (nextMode: MemoryMode = mode) => {
-      setMode(nextMode);
+      if (nextMode !== mode) {
+        const next = { ...prefs, mode: nextMode };
+        setPrefs(next);
+        saveGamePrefs('memory', next);
+      }
       setState(createMemoryState(nextMode));
       setElapsed(0);
       sfx.tap();
     },
-    [mode],
+    [mode, prefs],
   );
 
   const handleFlip = (idx: number) => {
@@ -49,6 +72,7 @@ export function AppMemory() {
       } else if (res.result === 'match') {
         if (res.state.won) {
           sfx.win();
+          vibrate([30, 40, 60]);
           const finalScore = res.state.score + Math.max(0, 300 - elapsed * 2);
           if (finalScore > best) {
             setBest(finalScore);
@@ -58,6 +82,7 @@ export function AppMemory() {
           return { ...res.state, score: finalScore };
         }
         sfx.merge();
+        vibrate(14);
       } else if (res.result === 'mismatch') {
         sfx.tap();
       }
@@ -97,6 +122,30 @@ export function AppMemory() {
         </div>
       }
       onRestart={() => restart(mode)}
+      settingsContent={
+        <div className="setting-row">
+          <span>Mismatch peek time</span>
+          <div className="seg-group">
+            {(
+              [
+                { v: 450, label: 'Fast' },
+                { v: 700, label: 'Normal' },
+                { v: 1050, label: 'Long' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.v}
+                type="button"
+                className="seg-btn"
+                aria-pressed={prefs.flipDelayMs === opt.v}
+                onClick={() => updatePrefs({ flipDelayMs: opt.v })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      }
       helpContent={
         <>
           <p>Flip two cards at a time to uncover matching pairs.</p>

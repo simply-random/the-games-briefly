@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { Icon } from '../../shared/Icon';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
 import {
@@ -18,10 +19,29 @@ import {
   type BlocksState,
 } from './engine';
 
+interface BlocksPrefs {
+  showGhost: boolean;
+  startLevel: 1 | 3 | 5 | 8;
+}
+
 export function AppBlocks() {
-  const [state, setState] = useState<BlocksState>(() => createBlocksState());
+  const [prefs, setPrefs] = useState<BlocksPrefs>(() =>
+    loadGamePrefs<BlocksPrefs>('blocks', { showGhost: true, startLevel: 1 }),
+  );
+  const [state, setState] = useState<BlocksState>(() =>
+    createBlocksState(Math.random, prefs.startLevel),
+  );
   const [best, setBest] = useState(() => loadGameStat('blocks').bestScore ?? 0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const updatePrefs = (patch: Partial<BlocksPrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('blocks', next);
+    if (patch.startLevel !== undefined) {
+      setState(createBlocksState(Math.random, next.startLevel));
+    }
+  };
 
   const syncScore = useCallback(
     (next: BlocksState, cleared: number, over: boolean) => {
@@ -31,18 +51,20 @@ export function AppBlocks() {
       }
       if (over) {
         sfx.lose();
+        vibrate(70);
         recordGameResult('blocks', { won: next.lines >= 10, score: next.score });
       } else if (cleared > 0) {
         sfx.clear();
+        vibrate(cleared >= 4 ? [20, 30, 40] : 16);
       }
     },
     [best],
   );
 
   const restart = useCallback(() => {
-    setState({ ...createBlocksState(), status: 'playing' });
+    setState({ ...createBlocksState(Math.random, prefs.startLevel), status: 'playing' });
     sfx.tap();
-  }, []);
+  }, [prefs.startLevel]);
 
   const togglePause = useCallback(() => {
     setState((curr) => {
@@ -168,12 +190,14 @@ export function AppBlocks() {
     }
 
     // Ghost piece
-    const ghostY = getGhostY(state);
     const { matrix, x, y, type } = state.active;
     const color = PIECE_COLORS[type];
-    for (let r = 0; r < matrix.length; r++) {
-      for (let c = 0; c < matrix[r].length; c++) {
-        if (matrix[r][c]) drawCell(x + c, ghostY + r, color, 0.22);
+    if (prefs.showGhost) {
+      const ghostY = getGhostY(state);
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (matrix[r][c]) drawCell(x + c, ghostY + r, color, 0.22);
+        }
       }
     }
     // Active piece
@@ -182,7 +206,7 @@ export function AppBlocks() {
         if (matrix[r][c]) drawCell(x + c, y + r, color, 1);
       }
     }
-  }, [state]);
+  }, [state, prefs.showGhost]);
 
   const nextShape = getShapePreview(state.nextType);
 
@@ -206,6 +230,34 @@ export function AppBlocks() {
         </button>
       }
       onRestart={restart}
+      settingsContent={
+        <>
+          <label className="setting-row setting-toggle">
+            <span>Show landing ghost piece</span>
+            <input
+              type="checkbox"
+              checked={prefs.showGhost}
+              onChange={(e) => updatePrefs({ showGhost: e.target.checked })}
+            />
+          </label>
+          <div className="setting-row">
+            <span>Starting level</span>
+            <div className="seg-group">
+              {([1, 3, 5, 8] as const).map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={prefs.startLevel === lvl}
+                  onClick={() => updatePrefs({ startLevel: lvl })}
+                >
+                  {lvl}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      }
       helpContent={
         <>
           <p>Rotate and position falling blocks to complete full horizontal lines. Clearing multiple lines at once awards combo points!</p>

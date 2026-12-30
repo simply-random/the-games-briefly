@@ -264,3 +264,25 @@ export function getKeyboardStatuses(
   }
   return map;
 }
+
+export function validateHardMode(
+  guess: string,
+  prevGuesses: string[],
+  target: string,
+): string | null {
+  if (prevGuesses.length === 0) return null;
+  const g = guess.toUpperCase();
+  const last = prevGuesses[prevGuesses.length - 1];
+  const evals = evaluateGuess(last, target);
+  for (let i = 0; i < WORD_LENGTH; i++) {
+    if (evals[i] === 'correct' && g[i] !== last[i]) {
+      return `Position ${i + 1} must be ${last[i]}`;
+    }
+  }
+  for (let i = 0; i < WORD_LENGTH; i++) {
+    if (evals[i] === 'present' && !g.includes(last[i])) {
+      return `Guess must contain ${last[i]}`;
+    }
+  }
+  return null;
+}

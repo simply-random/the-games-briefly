@@ -114,3 +114,17 @@
   color: var(--muted);
   opacity: 0.55;
 }
+
+:root[data-contrast='high'] .word-tile[data-status='correct'],
+:root[data-contrast='high'] .word-key[data-status='correct'] {
+  background: #f97316;
+  border-color: #f97316;
+  color: #ffffff;
+}
+
+:root[data-contrast='high'] .word-tile[data-status='present'],
+:root[data-contrast='high'] .word-key[data-status='present'] {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0b1220;
+}

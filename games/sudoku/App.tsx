@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { Icon } from '../../shared/Icon';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
 import {
@@ -11,14 +12,41 @@ import {
   type SudokuPuzzle,
 } from './engine';
 
+interface SudokuPrefs {
+  difficulty: SudokuDifficulty;
+  showConflicts: boolean;
+  highlightMatching: boolean;
+  autoClearNotes: boolean;
+}
+
 export function AppSudoku() {
-  const [difficulty, setDifficulty] = useState<SudokuDifficulty>('easy');
-  const [puzzle, setPuzzle] = useState<SudokuPuzzle>(() => generateSudoku('easy'));
+  const [prefs, setPrefs] = useState<SudokuPrefs>(() =>
+    loadGamePrefs<SudokuPrefs>('sudoku', {
+      difficulty: 'easy',
+      showConflicts: true,
+      highlightMatching: true,
+      autoClearNotes: true,
+    }),
+  );
+  const difficulty = prefs.difficulty;
+  const [puzzle, setPuzzle] = useState<SudokuPuzzle>(() => generateSudoku(prefs.difficulty));
   const [selected, setSelected] = useState<[number, number] | null>([0, 0]);
   const [noteMode, setNoteMode] = useState(false);
   const [won, setWon] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [bestTime, setBestTime] = useState(() => loadGameStat('sudoku').bestTimeSec);
+
+  const updatePrefs = (patch: Partial<SudokuPrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('sudoku', next);
+    if (patch.difficulty && patch.difficulty !== prefs.difficulty) {
+      setPuzzle(generateSudoku(patch.difficulty));
+      setSelected([0, 0]);
+      setWon(false);
+      setElapsed(0);
+    }
+  };
 
   useEffect(() => {
     if (won) return;
@@ -37,14 +65,18 @@ export function AppSudoku() {
 
   const restart = useCallback(
     (diff: SudokuDifficulty = difficulty) => {
-      setDifficulty(diff);
+      if (diff !== difficulty) {
+        const next = { ...prefs, difficulty: diff };
+        setPrefs(next);
+        saveGamePrefs('sudoku', next);
+      }
       setPuzzle(generateSudoku(diff));
       setSelected([0, 0]);
       setWon(false);
       setElapsed(0);
       sfx.tap();
     },
-    [difficulty],
+    [difficulty, prefs],
   );
 
   const placeNumber = useCallback(
@@ -69,11 +101,25 @@ export function AppSudoku() {
         board[r][c] = num;
         if (num > 0) {
           notes[r][c] = [];
+          if (prefs.autoClearNotes) {
+            const br = Math.floor(r / 3) * 3;
+            const bc = Math.floor(c / 3) * 3;
+            for (let i = 0; i < 9; i++) {
+              notes[r][i] = notes[r][i].filter((n) => n !== num);
+              notes[i][c] = notes[i][c].filter((n) => n !== num);
+            }
+            for (let dr = 0; dr < 3; dr++) {
+              for (let dc = 0; dc < 3; dc++) {
+                notes[br + dr][bc + dc] = notes[br + dr][bc + dc].filter((n) => n !== num);
+              }
+            }
+          }
         }
 
         if (isSolved(board)) {
           setWon(true);
           sfx.win();
+          vibrate([30, 40, 60]);
           const updated = recordGameResult('sudoku', { won: true, timeSec: elapsed });
           setBestTime(updated.bestTimeSec);
         } else {
@@ -82,7 +128,7 @@ export function AppSudoku() {
         return { ...prev, board, notes };
       });
     },
-    [won, selected, puzzle.given, noteMode, elapsed],
+    [won, selected, puzzle.given, noteMode, elapsed, prefs.autoClearNotes],
   );
 
   const giveHint = () => {
@@ -156,6 +202,34 @@ export function AppSudoku() {
         </div>
       }
       onRestart={() => restart(difficulty)}
+      settingsContent={
+        <>
+          <label className="setting-row setting-toggle">
+            <span>Highlight conflicts</span>
+            <input
+              type="checkbox"
+              checked={prefs.showConflicts}
+              onChange={(e) => updatePrefs({ showConflicts: e.target.checked })}
+            />
+          </label>
+          <label className="setting-row setting-toggle">
+            <span>Highlight matching digits</span>
+            <input
+              type="checkbox"
+              checked={prefs.highlightMatching}
+              onChange={(e) => updatePrefs({ highlightMatching: e.target.checked })}
+            />
+          </label>
+          <label className="setting-row setting-toggle">
+            <span>Auto-clear pencil notes</span>
+            <input
+              type="checkbox"
+              checked={prefs.autoClearNotes}
+              onChange={(e) => updatePrefs({ autoClearNotes: e.target.checked })}
+            />
+          </label>
+        </>
+      }
       helpContent={
         <>
           <p>Fill every row, column, and 3×3 box with the digits 1 through 9 without repeating.</p>
@@ -178,14 +252,14 @@ export function AppSudoku() {
                   selected[1] === c ||
                   (Math.floor(selected[0] / 3) === Math.floor(r / 3) &&
                     Math.floor(selected[1] / 3) === Math.floor(c / 3)));
-              const isSameNum = selVal > 0 && val === selVal && !isSel;
+              const isSameNum = prefs.highlightMatching && selVal > 0 && val === selVal && !isSel;
               const classes = [
                 'sudoku-cell',
                 puzzle.given[r][c] ? 'given' : '',
                 isPeer ? 'peer' : '',
                 isSameNum ? 'same-num' : '',
                 isSel ? 'selected' : '',
-                conflicts[r][c] ? 'conflict' : '',
+                prefs.showConflicts && conflicts[r][c] ? 'conflict' : '',
                 c === 2 || c === 5 ? 'box-right' : '',
                 r === 2 || r === 5 ? 'box-bottom' : '',
               ]

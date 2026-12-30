@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
 import {
@@ -8,6 +9,7 @@ import {
   getKeyboardStatuses,
   getRandomWord,
   MAX_GUESSES,
+  validateHardMode,
   WORD_LENGTH,
 } from './engine';
 
@@ -19,7 +21,14 @@ const KB_ROWS = [
 
 type WordMode = 'daily' | 'free';
 
+interface WordPrefs {
+  hardMode: boolean;
+}
+
 export function AppWord() {
+  const [prefs, setPrefs] = useState<WordPrefs>(() =>
+    loadGamePrefs<WordPrefs>('wordplay', { hardMode: false }),
+  );
   const [mode, setMode] = useState<WordMode>('daily');
   const [target, setTarget] = useState<string>(() => getDailyWord());
   const [guesses, setGuesses] = useState<string[]>([]);
@@ -27,6 +36,12 @@ export function AppWord() {
   const [status, setStatus] = useState<'playing' | 'won' | 'lost'>('playing');
   const [toast, setToast] = useState('');
   const [stat, setStat] = useState(() => loadGameStat('wordplay'));
+
+  const updatePrefs = (patch: Partial<WordPrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('wordplay', next);
+  };
 
   const startMode = useCallback((nextMode: WordMode) => {
     setMode(nextMode);
@@ -45,6 +60,14 @@ export function AppWord() {
       return;
     }
     const guess = current.toUpperCase();
+    if (prefs.hardMode) {
+      const err = validateHardMode(guess, guesses, target);
+      if (err) {
+        setToast(err);
+        vibrate(25);
+        return;
+      }
+    }
     const nextGuesses = [...guesses, guess];
     setGuesses(nextGuesses);
     setCurrent('');
@@ -53,6 +76,7 @@ export function AppWord() {
     if (guess === target) {
       setStatus('won');
       sfx.win();
+      vibrate([30, 40, 60]);
       setStat(recordGameResult('wordplay', { won: true, score: (MAX_GUESSES - nextGuesses.length + 1) * 100 }));
     } else if (nextGuesses.length >= MAX_GUESSES) {
       setStatus('lost');
@@ -61,7 +85,7 @@ export function AppWord() {
     } else {
       sfx.merge();
     }
-  }, [status, current, guesses, target]);
+  }, [status, current, guesses, target, prefs.hardMode]);
 
   const handleKey = useCallback(
     (key: string) => {
@@ -123,6 +147,16 @@ export function AppWord() {
         </div>
       }
       onRestart={() => startMode(mode === 'daily' ? 'free' : 'free')}
+      settingsContent={
+        <label className="setting-row setting-toggle">
+          <span>Hard mode (must reuse revealed hints)</span>
+          <input
+            type="checkbox"
+            checked={prefs.hardMode}
+            onChange={(e) => updatePrefs({ hardMode: e.target.checked })}
+          />
+        </label>
+      }
       helpContent={
         <>
           <p>Guess the hidden 5-letter word in 6 tries.</p>

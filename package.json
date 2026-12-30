@@ -13,6 +13,10 @@
     "dev:blocks": "vite --config vite.blocks.config.ts --host",
     "dev:wordplay": "vite --config vite.wordplay.config.ts --host",
     "dev:memory": "vite --config vite.memory.config.ts --host",
+    "dev:connect4": "vite --config vite.connect4.config.ts --host",
+    "dev:reversi": "vite --config vite.reversi.config.ts --host",
+    "dev:breakout": "vite --config vite.breakout.config.ts --host",
+    "dev:nonogram": "vite --config vite.nonogram.config.ts --host",
     "test": "vitest run",
     "build": "tsc --noEmit && node scripts/build_hub_all.mjs",
     "build:hub": "tsc --noEmit && vite build --config vite.hub.config.ts",
@@ -24,6 +28,10 @@
     "build:blocks": "tsc --noEmit && vite build --config vite.blocks.config.ts",
     "build:wordplay": "tsc --noEmit && vite build --config vite.wordplay.config.ts",
     "build:memory": "tsc --noEmit && vite build --config vite.memory.config.ts",
+    "build:connect4": "tsc --noEmit && vite build --config vite.connect4.config.ts",
+    "build:reversi": "tsc --noEmit && vite build --config vite.reversi.config.ts",
+    "build:breakout": "tsc --noEmit && vite build --config vite.breakout.config.ts",
+    "build:nonogram": "tsc --noEmit && vite build --config vite.nonogram.config.ts",
     "preview:hub": "vite preview --config vite.hub.config.ts --host"
   },
   "dependencies": {

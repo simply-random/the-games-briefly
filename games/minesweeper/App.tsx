@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { Icon } from '../../shared/Icon';
+import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
 import {
@@ -13,12 +14,30 @@ import {
   type MineState,
 } from './engine';
 
+interface MinePrefs {
+  difficulty: Difficulty;
+  chordClick: boolean;
+}
+
 export function AppMinesweeper() {
-  const [difficulty, setDifficulty] = useState<Difficulty>('easy');
-  const [state, setState] = useState<MineState>(() => createBoard('easy'));
+  const [prefs, setPrefs] = useState<MinePrefs>(() =>
+    loadGamePrefs<MinePrefs>('minesweeper', { difficulty: 'easy', chordClick: true }),
+  );
+  const difficulty = prefs.difficulty;
+  const [state, setState] = useState<MineState>(() => createBoard(prefs.difficulty));
   const [flagMode, setFlagMode] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [bestTime, setBestTime] = useState(() => loadGameStat('minesweeper').bestTimeSec);
+
+  const updatePrefs = (patch: Partial<MinePrefs>) => {
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    saveGamePrefs('minesweeper', next);
+    if (patch.difficulty && patch.difficulty !== prefs.difficulty) {
+      setState(createBoard(patch.difficulty));
+      setElapsed(0);
+    }
+  };
 
   useEffect(() => {
     if (state.status !== 'playing') return;
@@ -28,32 +47,42 @@ export function AppMinesweeper() {
 
   const restart = useCallback(
     (diff: Difficulty = difficulty) => {
-      setDifficulty(diff);
+      if (diff !== difficulty) {
+        const next = { ...prefs, difficulty: diff };
+        setPrefs(next);
+        saveGamePrefs('minesweeper', next);
+      }
       setState(createBoard(diff));
       setElapsed(0);
       sfx.tap();
     },
-    [difficulty],
+    [difficulty, prefs],
   );
 
   const handleCellClick = (r: number, c: number) => {
     if (flagMode) {
       setState((curr) => {
         const next = toggleFlag(curr, r, c);
-        if (next !== curr) sfx.flag();
+        if (next !== curr) {
+          sfx.flag();
+          vibrate(10);
+        }
         return next;
       });
       return;
     }
+    if (!prefs.chordClick && state.board[r]?.[c]?.revealed) return;
     setState((curr) => {
       const next = revealCell(curr, r, c);
       if (next === curr) return curr;
       if (next.status === 'won' && curr.status !== 'won') {
         sfx.win();
+        vibrate([30, 40, 60]);
         const updated = recordGameResult('minesweeper', { won: true, timeSec: elapsed });
         setBestTime(updated.bestTimeSec);
       } else if (next.status === 'lost' && curr.status !== 'lost') {
         sfx.lose();
+        vibrate(80);
         recordGameResult('minesweeper', { won: false });
       } else {
         sfx.tap();
@@ -116,6 +145,34 @@ export function AppMinesweeper() {
         </div>
       }
       onRestart={() => restart(difficulty)}
+      settingsContent={
+        <>
+          <div className="setting-row">
+            <span>Board size</span>
+            <div className="seg-group">
+              {(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={difficulty === d}
+                  onClick={() => updatePrefs({ difficulty: d })}
+                >
+                  {DIFFICULTIES[d].label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <label className="setting-row setting-toggle">
+            <span>Tap revealed number to chord</span>
+            <input
+              type="checkbox"
+              checked={prefs.chordClick}
+              onChange={(e) => updatePrefs({ chordClick: e.target.checked })}
+            />
+          </label>
+        </>
+      }
       helpContent={
         <>
           <p>Uncover all safe squares without detonating a hidden mine. Numbers tell you how many mines touch that square.</p>

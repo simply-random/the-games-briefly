@@ -118,7 +118,10 @@ export function collides(
   return false;
 }
 
-export function createBlocksState(rng: () => number = Math.random): BlocksState {
+export function createBlocksState(
+  rng: () => number = Math.random,
+  startLevel = 1,
+): BlocksState {
   const board = Array.from({ length: ROWS }, () => Array<PieceType | null>(COLS).fill(null));
   const first = pullFromBag([], rng);
   const second = pullFromBag(first.bag, rng);
@@ -129,7 +132,7 @@ export function createBlocksState(rng: () => number = Math.random): BlocksState 
     bag: second.bag,
     score: 0,
     lines: 0,
-    level: 1,
+    level: Math.max(1, startLevel),
     status: 'ready',
   };
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Icon } from '../shared/Icon';
+import { registerOfflineSW } from '../shared/pwa';
 import { formatTime, loadAllStats, type GameStat, type StatsStore } from '../shared/stats';
 import { useTheme, type ThemeSetting } from '../shared/theme';
 import { HUB_GAMES, type GameEntry } from './games';
@@ -7,17 +8,18 @@ import { HUB_GAMES, type GameEntry } from './games';
 const GROUPS: Array<{ id: GameEntry['group']; title: string }> = [
   { id: 'puzzle', title: 'Puzzles — Numbers & Grids' },
   { id: 'arcade', title: 'Arcade — Reflex & Flow' },
+  { id: 'tabletop', title: 'Tabletop — Strategy vs. AI or 2P' },
   { id: 'logic', title: 'Quick Logic — Words & Memory' },
 ];
 
 function formatStatBadge(game: GameEntry, stat?: GameStat): string | null {
   if (!stat || (stat.played === 0 && stat.bestScore === undefined)) return null;
-  if (game.id === 'minesweeper' || game.id === 'sudoku') {
+  if (game.id === 'minesweeper' || game.id === 'sudoku' || game.id === 'nonogram') {
     if (stat.bestTimeSec !== undefined) return `Best ${formatTime(stat.bestTimeSec)} · ${stat.wins} wins`;
     return `${stat.wins} wins`;
   }
-  if (game.id === 'wordplay') {
-    return `${stat.wins} solved · Streak ${stat.streak}`;
+  if (game.id === 'wordplay' || game.id === 'connect4' || game.id === 'reversi') {
+    return `${stat.wins} wins · Streak ${stat.streak}`;
   }
   if (stat.bestScore !== undefined && stat.bestScore > 0) {
     return `Best ${stat.bestScore.toLocaleString()}`;
@@ -30,6 +32,7 @@ export function HubApp() {
   const [stats, setStats] = useState<StatsStore>(() => loadAllStats());
 
   useEffect(() => {
+    registerOfflineSW();
     const refresh = () => setStats(loadAllStats());
     window.addEventListener('focus', refresh);
     window.addEventListener('storage', refresh);
@@ -57,7 +60,7 @@ export function HubApp() {
             <div>
               <h1>The Games, Briefly</h1>
               <p>
-                Just one quick round · 7 offline-ready games · Shared stats &amp; themes
+                Just one quick round · 11 offline-ready games · Shared stats &amp; settings
                 {totalPlayed > 0 ? ` · ${totalWins} wins / ${totalPlayed} played` : ''}
               </p>
             </div>

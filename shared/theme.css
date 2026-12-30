@@ -411,6 +411,51 @@ dialog.game-dialog::backdrop {
   margin-top: 4px;
 }
 
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.setting-toggle {
+  cursor: pointer;
+}
+
+.setting-toggle input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--game-accent, var(--accent));
+  cursor: pointer;
+}
+
+:root[data-contrast='high'] {
+  --glass-border: light-dark(rgba(15, 23, 42, 0.36), rgba(255, 255, 255, 0.36));
+  --muted: light-dark(#1e293b, #cbd5e1);
+}
+
 @media (max-width: 480px) {
   .game-title {
     font-size: 15px;
