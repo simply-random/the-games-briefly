@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#14532d"/>
+  <rect x="20" y="24" width="54" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" transform="rotate(-8 47 62)"/>
+  <rect x="52" y="28" width="54" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" transform="rotate(6 79 66)"/>
+  <text x="79" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="38" font-weight="800" fill="#dc2626" transform="rotate(6 79 66)">♥</text>
+  <text x="41" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#0f172a" transform="rotate(-8 47 62)">♠</text>
+</svg>

@@ -1,0 +1,125 @@
+.peg-undo-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.peg-undo-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.peg-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  min-height: 20px;
+  text-align: center;
+}
+
+.peg-board-wrap {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 18px;
+  border-radius: 999px;
+  background: light-dark(
+    radial-gradient(circle at 30% 25%, #b45309, #78350f 65%, #451a03),
+    radial-gradient(circle at 30% 25%, #78350f, #451a03 65%, #270e02)
+  );
+  border: 3px solid rgba(251, 191, 36, 0.28);
+  box-shadow:
+    inset 0 4px 12px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.45),
+    0 18px 40px var(--shadow-color);
+  user-select: none;
+  touch-action: manipulation;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.peg-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(5px, 1.8vw, 10px);
+  width: 86%;
+  height: 86%;
+}
+
+.peg-void {
+  pointer-events: none;
+}
+
+.peg-hole {
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 0;
+  padding: 12%;
+  background: rgba(20, 8, 2, 0.62);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.7),
+    0 1px 1px rgba(255, 214, 153, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.peg-hole.center {
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.7),
+    0 0 0 2px rgba(251, 191, 36, 0.45);
+}
+
+.peg-hole.target {
+  background: rgba(22, 101, 52, 0.72);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 0 0 2.5px #4ade80;
+}
+
+.peg-hole.target:hover {
+  transform: scale(1.06);
+}
+
+.peg-piece {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 28%, #fef3c7, #f59e0b 48%, #92400e 95%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 4px rgba(69, 26, 3, 0.55),
+    0 4px 8px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.peg-piece.movable {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    0 0 0 2px rgba(254, 240, 138, 0.65),
+    0 4px 8px rgba(0, 0, 0, 0.55);
+}
+
+.peg-piece.selected {
+  transform: scale(1.14) translateY(-2px);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    0 0 0 3px #fef08a,
+    0 8px 14px rgba(0, 0, 0, 0.65);
+}
+
+.peg-target-dot {
+  width: 42%;
+  height: 42%;
+  border-radius: 999px;
+  background: #86efac;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+}
+
+.peg-board-wrap .board-banner {
+  border-radius: 999px;
+}

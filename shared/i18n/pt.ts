@@ -7,6 +7,7 @@ export const messages: Messages = {
   'hub.statsSummary': ' · {wins} vitórias / {played} partidas',
   'hub.footer': '© 2026 simply-random · The Games, Briefly · Coleção PWA 100% no cliente',
   'hub.group.puzzle': 'Quebra-cabeças — Números e Grades',
+  'hub.group.card': 'Cartas e Paciência — Baralhos Clássicos',
   'hub.group.arcade': 'Arcade — Reflexo e Ritmo',
   'hub.group.tabletop': 'Tabuleiro — Estratégia vs. IA ou 2J',
   'hub.group.logic': 'Lógica Rápida — Palavras e Memória',
@@ -81,93 +82,289 @@ export const messages: Messages = {
   'pill.Board': 'Tabuleiro',
   'pill.Mode': 'Modo',
   'pill.Round': 'Rodada',
+  'pill.Bankroll': 'Saldo',
+  'pill.Bet': 'Aposta',
+  'pill.Runs': 'Sequências',
+  'pill.Par': 'Par',
+  'pill.Pegs': 'Pinos',
+  'pill.Optimal': 'Ótimo',
+  'pill.Wave': 'Onda',
+  'pill.Walls': 'Paredes',
+  'pill.Ships': 'Navios',
+  'pill.Rolls': 'Rolagens',
+  'pill.Flooded': 'Inundado',
+  'pill.Powered': 'Energizado',
+  'pill.Hand': 'Mão',
+  'pill.Dealer': 'Banca',
+  'pill.Sente': 'Sente',
+  'pill.Gote': 'Gote',
+  'pill.Foundations': 'Fundações',
+  'pill.Free': 'Livres',
+  'pill.Stock': 'Monte',
 
-  // 22 Games: Name, Badge, Tagline
+  // 44 Games: Name, Badge, Tagline & Instructions (help)
   'game.2048.name': '2048',
   'game.2048.badge': 'Quebra-cabeça',
   'game.2048.tagline': 'Deslize e combine peças iguais em uma grade 4×4 ou 5×5 para chegar a 2048 — ou ir muito além.',
+  'game.2048.help':
+    'Use as setas, WASD ou deslize o dedo para mover todas as peças pelo tabuleiro.\nQuando duas peças com o mesmo número colidem, elas se fundem na soma delas.\nAlcance a peça-meta (padrão 2048) para vencer, ou continue jogando no modo infinito.\nUse Desfazer para voltar uma jogada, ou altere o tamanho da grade e a meta nas Configurações.',
 
   'game.minesweeper.name': 'Campo Minado',
   'game.minesweeper.badge': 'Grade Clássica',
   'game.minesweeper.tagline': 'Revele casas seguras, marque minas ocultas e limpe o campo o mais rápido que puder.',
+  'game.minesweeper.help':
+    'Clique ou toque em uma casa para revelá-la; sua primeira jogada é sempre segura.\nOs números mostram quantas minas tocam aquela casa nas 8 direções.\nClique com o botão direito (ou ative o modo Bandeira) para marcar minas suspeitas.\nClique em um número já revelado com todas as bandeiras ao redor marcadas para abrir as casas vizinhas restantes.',
 
   'game.sudoku.name': 'Sudoku',
   'game.sudoku.badge': 'Lógica Numérica',
   'game.sudoku.tagline': 'Quebra-cabeças lógicos 9×9 gerados na hora com anotações a lápis, alertas de conflito e dicas.',
+  'game.sudoku.help':
+    'Preencha cada linha, coluna e bloco 3×3 com os dígitos de 1 a 9 sem repetir.\nSelecione uma célula e toque em um número ou pressione 1–9 no teclado (Backspace para apagar).\nAtive o modo Notas para anotar números candidatos em uma célula.\nUse Dica se ficar preso, ou ajuste a dificuldade e o destaque de conflitos nas Configurações.',
 
   'game.nonogram.name': 'Nonograma',
   'game.nonogram.badge': 'Grade Picross',
   'game.nonogram.tagline': 'Use as pistas numéricas das linhas e colunas para revelar a imagem oculta em pixels.',
+  'game.nonogram.help':
+    'Cada pista numérica indica o tamanho de um grupo consecutivo de quadrados preenchidos naquela linha ou coluna.\nGrupos consecutivos são separados por pelo menos um quadrado vazio.\nToque para preencher quadrados, ou alterne para o modo Marcar × (ou clique direito) para descartar casas vazias.\nPreencha todos os quadrados necessários para revelar a imagem oculta.',
 
   'game.snake.name': 'Cobrinha',
   'game.snake.badge': 'Arcade Retrô',
   'game.snake.tagline': 'Guie a serpente neon, coma maçãs brilhantes e cresça sem bater nas paredes nem em si mesmo.',
+  'game.snake.help':
+    'Conduza a cobra com as setas, WASD, gestos de deslize ou o direcional na tela.\nComa maçãs brilhantes para marcar pontos e crescer.\nEvite bater na própria cauda — e nas paredes, a menos que o modo atravessar bordas esteja ativado.\nPersonalize velocidade, tamanho da grade e comportamento das paredes nas Configurações.',
 
   'game.blocks.name': 'Blocos',
   'game.blocks.badge': 'Blocos em Queda',
   'game.blocks.tagline': 'Gire, encaixe e empilhe tetrominós para eliminar linhas e acumular bônus de combo.',
+  'game.blocks.help':
+    'Mova as peças para esquerda/direita com as setas ou A/D, gire com Cima/W, acelere a queda com Baixo/S e solte direto com Espaço.\nComplete linhas horizontais inteiras para eliminá-las e ganhar bônus de combo.\nEliminar várias linhas de uma vez rende mais pontos e acelera o nível.\nAtive a prévia da peça fantasma e escolha o nível inicial nas Configurações.',
 
   'game.breakout.name': 'Breakout',
   'game.breakout.badge': 'Quebra-blocos',
   'game.breakout.tagline': 'Rebata a bola com a barra, destrua paredes de tijolos em camadas e avance de nível.',
+  'game.breakout.help':
+    'Mova a barra com o mouse, arrastando na tela ou com as setas Esquerda/Direita.\nRebata a bola para destruir todos os tijolos; tijolos reforçados exigem vários impactos.\nBater perto das pontas da barra rebate a bola em ângulos mais fechados.\nLimpe toda a parede para avançar ao próximo nível antes de perder todas as vidas.',
 
   'game.connect4.name': 'Ligue 4',
   'game.connect4.badge': 'Tabuleiro IA',
   'game.connect4.tagline': 'Solte fichas nas 7 colunas e alinhe quatro seguidas antes do seu oponente.',
+  'game.connect4.help':
+    'Alterne turnos soltando fichas coloridas em qualquer uma das 7 colunas (clique ou pressione as teclas 1–7).\nAs fichas caem até o espaço livre mais baixo da coluna.\nSeja o primeiro a alinhar quatro das suas fichas na horizontal, vertical ou diagonal.\nAlterne entre dificuldades da IA ou o modo 2 Jogadores local nas Configurações.',
 
   'game.reversi.name': 'Reversi',
   'game.reversi.badge': 'Estratégia IA',
   'game.reversi.tagline': 'Cerque e vire as fichas do oponente para dominar o tabuleiro 8×8.',
+  'game.reversi.help':
+    'Coloque uma ficha de modo a cercar uma ou mais fichas do oponente em linha reta (horizontal, vertical ou diagonal).\nTodas as fichas cercadas do oponente viram para a sua cor.\nSe você não tiver nenhuma jogada válida, sua vez passa automaticamente.\nVence quem tiver mais fichas quando o tabuleiro encher ou ninguém puder jogar.',
 
   'game.checkers.name': 'Damas',
   'game.checkers.badge': 'Tabuleiro Clássico',
   'game.checkers.tagline': 'Salte, encadeie capturas múltiplas e coroe damas no clássico tabuleiro 8×8.',
+  'game.checkers.help':
+    'Mova as peças na diagonal para frente nas casas escuras.\nSalte sobre uma peça adversária adjacente para uma casa vazia para capturá-la; capturas e saltos múltiplos são obrigatórios.\nChegue à última fileira para coroar uma Dama, que pode se mover e capturar tanto para frente quanto para trás.\nCapture todas as peças do oponente ou deixe-o sem jogadas legais para vencer.',
 
   'game.mancala.name': 'Mancala',
   'game.mancala.badge': 'Cova e Pedras',
   'game.mancala.tagline': 'Semeie pedras pelas covas de Kalah para ganhar jogadas extras e capturar pedras opostas.',
+  'game.mancala.help':
+    'Escolha uma das suas 6 covas para semear suas pedras no sentido anti-horário, uma por cova (pulando o depósito do oponente).\nTerminar com a última pedra no seu próprio depósito garante uma jogada extra.\nTerminar em uma cova vazia do seu lado captura essa pedra e todas as pedras da cova oposta.\nQuando as covas de um lado esvaziam, as pedras restantes vão para seu dono; vence quem tiver mais pedras no depósito.',
 
   'game.dotsboxes.name': 'Pontos e Caixas',
   'game.dotsboxes.badge': 'Território',
   'game.dotsboxes.tagline': 'Trace arestas, feche caixas para ganhar jogadas bônus e supere o rival nas cadeias finais.',
+  'game.dotsboxes.help':
+    'Toque em qualquer segmento livre entre dois pontos adjacentes para reivindicá-lo.\nCompletar o quarto lado de uma caixa 1×1 conquista a caixa e concede uma jogada bônus imediata.\nFique atento às cadeias longas — às vezes sacrificar duas caixas permite capturar uma cadeia maior.\nVence quem tiver mais caixas quando todas as arestas forem traçadas.',
 
   'game.gomoku.name': 'Gomoku',
   'game.gomoku.badge': 'Cinco em Linha',
   'game.gomoku.tagline': 'Posicione pedras na grade de madeira e dispute para formar cinco em linha.',
+  'game.gomoku.help':
+    'As Pretas jogam primeiro; alterne turnos colocando pedras em qualquer interseção vazia da grade.\nCrie sequências abertas de três e quatro pedras enquanto bloqueia as ameaças do oponente.\nVence o primeiro jogador a formar uma linha contínua de cinco ou mais pedras na horizontal, vertical ou diagonal.\nEscolha entre tabuleiros 13×13 e 15×15 ou o modo 2 Jogadores nas Configurações.',
 
   'game.uttt.name': 'Jogo da Velha Supremo',
   'game.uttt.badge': 'Meta-estratégia',
   'game.uttt.tagline': 'Vença tabuleiros 3×3 locais para conquistar a grade maior — cada jogada define o próximo tabuleiro do rival.',
+  'game.uttt.help':
+    'O tabuleiro é uma meta-grade 3×3 composta por nove jogos da velha 3×3 locais.\nA casa em que você joga envia seu oponente para o tabuleiro local correspondente.\nSe esse tabuleiro já estiver vencido ou cheio, o oponente pode jogar em qualquer tabuleiro local aberto.\nVença três tabuleiros locais em linha na meta-grade para vencer a partida.',
 
   'game.chess.name': 'Xadrez',
   'game.chess.badge': 'Regras Completas IA',
   'game.chess.tagline': 'A eterna batalha estratégica 8×8 com regras completas: roque, en passant e promoção.',
+  'game.chess.help':
+    'Clique em uma peça para ver seus movimentos legais e depois clique em uma casa destacada para mover.\nValem as regras completas: roque, captura en passant, promoção de peão, xeque, xeque-mate, afogamento e empates por 50 lances ou material insuficiente.\nProteja seu Rei e dê xeque-mate no Rei adversário para vencer.\nEscolha seu lado, a força da IA ou o modo 2 Jogadores nas Configurações.',
 
   'game.hex.name': 'Hex',
   'game.hex.badge': 'Conexão',
   'game.hex.tagline': 'Conecte suas bordas opostas através da grade hexagonal — empates são impossíveis.',
+  'game.hex.help':
+    'Alterne turnos colocando pedras coloridas em hexágonos vazios.\nConecte suas duas bordas opostas da mesma cor com uma cadeia contínua de pedras para vencer.\nCom a Regra da Torta (Pie Rule) ativada, o segundo jogador pode trocar de lado no 2º turno para equilibrar a vantagem inicial.\nHex nunca termina em empate — um jogador sempre conseguirá conectar.',
 
   'game.go.name': 'Go',
   'game.go.badge': '9×9 – 19×19',
   'game.go.tagline': 'Cerque territórios e capture pedras em tabuleiros 9×9, 13×13 ou no completo 19×19.',
+  'game.go.help':
+    'As Pretas jogam primeiro; coloque pedras nas interseções para cercar território vazio e capturar grupos inimigos.\nUm grupo de pedras sem nenhuma interseção vazia adjacente (liberdades) é capturado e removido.\nJogadas suicidas e repetição imediata do tabuleiro (Ko) são proibidas.\nPasse quando não houver jogadas úteis; dois passes seguidos encerram a partida e somam território + pedras (regras chinesas, Komi 6,5).',
 
   'game.morris.name': 'Trilha',
   'game.morris.badge': 'Clássico Antigo',
   'game.morris.tagline': 'Forme moinhos de três peças para capturar pedras rivais nas fases de colocação, movimento e voo.',
+  'game.morris.help':
+    'Fase 1 (Colocação): Alterne turnos colocando suas 9 pedras em interseções vazias.\nFase 2 (Movimento): Deslize pedras ao longo das linhas para pontos vazios adjacentes. Com 3 pedras restantes, você pode voar para qualquer ponto vazio (se ativado).\nFormar um Moinho (3 em linha) permite remover uma pedra adversária fora de um moinho (a menos que todas estejam em moinhos).\nReduza o oponente a 2 pedras ou bloqueie todos os seus movimentos para vencer.',
 
   'game.backgammon.name': 'Gamão',
   'game.backgammon.badge': 'Dados e Corrida',
   'game.backgammon.tagline': 'Role os dados, acerte peças isoladas, monte bloqueios e retire suas 15 peças primeiro.',
+  'game.backgammon.help':
+    'Role dois dados e mova suas peças em direção ao seu quadrante interno; duplas concedem quatro movimentos.\nCair sobre uma única peça adversária isolada (blot) envia-a para a barra; peças na barra devem retornar primeiro.\nVocê não pode pousar em casas ocupadas por duas ou mais peças adversárias.\nQuando todas as 15 peças estiverem no seu quadrante interno, retire-as — quem tirar todas as 15 primeiro vence.',
 
   'game.hnefatafl.name': 'Hnefatafl',
   'game.hnefatafl.badge': 'Xadrez Viking',
   'game.hnefatafl.tagline': 'Xadrez Viking assimétrico — escolte o Rei até um refúgio nos cantos ou cerque-o para capturá-lo.',
+  'game.hnefatafl.help':
+    'Todas as peças movem-se qualquer número de casas vazias na ortogonal (como uma torre de xadrez); apenas o Rei pode parar no trono central ou nos cantos.\nCapture peças comuns prendendo-as entre duas das suas (ou entre uma peça e um canto hostil/trono vazio).\nOs Defensores vencem levando o Rei a qualquer uma das quatro casas dos cantos.\nOs Atacantes vencem cercando o Rei nos 4 lados (ou em 3 lados mais o trono/borda).',
 
   'game.wordplay.name': 'Jogo de Palavras',
   'game.wordplay.badge': 'Diário e Livre',
   'game.wordplay.tagline': 'Descubra a palavra secreta de 5 letras em 6 tentativas com pistas por cores.',
+  'game.wordplay.help':
+    'Digite uma palavra válida de 5 letras e pressione Enter — você tem 6 tentativas.\nVerde significa que a letra está no lugar certo; amarelo significa que ela existe em outro lugar da palavra; cinza significa que não está na palavra.\nJogue a Palavra do Dia ou alterne para o modo Livre ilimitado nas Configurações.\nAtive o Modo Difícil para exigir o uso de todas as pistas reveladas nos palpites seguintes.',
 
   'game.memory.name': 'Jogo da Memória',
   'game.memory.badge': 'Memória Visual',
   'game.memory.tagline': 'Vire cartas para encontrar pares iguais com multiplicadores de combo e o mínimo de jogadas.',
+  'game.memory.help':
+    'Toque em quaisquer duas cartas viradas para baixo para revelá-las.\nPares iguais permanecem abertos e aumentam seu multiplicador de combo.\nCartas diferentes viram novamente para baixo após uma breve visualização.\nEncontre todos os pares no menor número de jogadas e no menor tempo possível.',
+
+  // 22 New Games
+  'game.klondike.name': 'Paciência Klondike',
+  'game.klondike.badge': 'Baralho Clássico',
+  'game.klondike.tagline': 'Monte quatro fundações por naipe do Ás ao Rei nas regras de 1 ou 3 cartas.',
+  'game.klondike.help':
+    'Empilhe cartas nas 7 colunas do tabuleiro em ordem decrescente com cores alternadas (vermelho sobre preto).\nMova os Ases para as 4 fundações e construa cada naipe do Ás ao Rei.\nToque no monte para comprar 1 ou 3 cartas (configurável nas Configurações) e coloque Reis em colunas vazias.\nToque em uma carta para selecionar e mover, ou use Autocompletar quando todas as cartas ocultas forem reveladas.',
+
+  'game.freecell.name': 'FreeCell',
+  'game.freecell.badge': 'Paciência Aberta',
+  'game.freecell.tagline': 'Todas as 52 cartas abertas — use quatro células livres com estratégia para ordenar cada naipe.',
+  'game.freecell.help':
+    'Todas as 52 cartas são distribuídas viradas para cima em 8 colunas; monte as 4 fundações do Ás ao Rei por naipe.\nEmpilhe cartas no tabuleiro em ordem decrescente e cores alternadas.\nUse as 4 Células Livres como espaços temporários de uma carta; células e colunas vazias permitem mover pilhas ordenadas maiores.\nQuase toda distribuição tem solução com planejamento cuidadoso.',
+
+  'game.spider.name': 'Paciência Spider',
+  'game.spider.badge': '1–4 Naipes',
+  'game.spider.tagline': 'Monte oito sequências completas do Rei ao Ás do mesmo naipe em dez colunas.',
+  'game.spider.help':
+    'Construa sequências decrescentes nas 10 colunas; qualquer carta pode ir sobre o valor imediatamente superior, mas apenas sequências do mesmo naipe se movem juntas.\nCompletar uma sequência inteira do Rei ao Ás de um mesmo naipe remove-a automaticamente.\nToque no monte para distribuir uma nova carta em cada coluna (preencha colunas vazias antes).\nEscolha a dificuldade de 1, 2 ou 4 naipes nas Configurações.',
+
+  'game.blackjack.name': 'Blackjack',
+  'game.blackjack.badge': 'Cassino 21',
+  'game.blackjack.tagline': 'Vença a banca chegando perto de 21 com Pedir, Parar, Dobrar, Dividir e controle de saldo.',
+  'game.blackjack.help':
+    'Faça uma aposta e pressione Distribuir para receber duas cartas contra a carta visível da banca.\nCartas numéricas valem seu número, figuras valem 10 e Ases valem 1 ou 11.\nEscolha Pedir para receber outra carta, Parar para manter, Dobrar para duplicar a aposta por uma carta final ou Dividir pares iguais.\nVença a banca sem passar de 21; um Blackjack natural paga 3:2.',
+
+  'game.mahjong.name': 'Mahjong Solitaire',
+  'game.mahjong.badge': 'Combinar Peças',
+  'game.mahjong.tagline': 'Limpe pirâmides de peças em camadas combinando pares livres em layouts clássicos.',
+  'game.mahjong.help':
+    'Selecione duas peças idênticas livres para removê-las do tabuleiro.\nUma peça está livre quando não há nada sobre ela e pelo menos seu lado esquerdo ou direito está desobstruído.\nEstações combinam com qualquer Estação e Flores combinam com qualquer Flor.\nUse Dica ou Embaralhar se travar, e alterne entre os layouts Tartaruga, Pirâmide e Arena nas Configurações.',
+
+  'game.mastermind.name': 'Mastermind',
+  'game.mastermind.badge': 'Decifrar Código',
+  'game.mastermind.tagline': 'Descubra o código secreto de cores usando pinos de acerto exato e posição trocada.',
+  'game.mastermind.help':
+    'Escolha cores da paleta (ou pressione as teclas 1–8) para preencher uma linha e pressione Enviar.\nCada pino preto sólido indica uma cor certa na posição certa; cada pino branco indica uma cor certa na posição errada.\nDeduza o código secreto exato antes de esgotar suas tentativas.\nAjuste o tamanho do código, o número de cores e as regras de repetição nas Configurações.',
+
+  'game.fifteen.name': 'Jogo dos 15',
+  'game.fifteen.badge': 'Peças Deslizantes',
+  'game.fifteen.tagline': 'Deslize peças numeradas em ordem em tabuleiros 3×3, 4×4 ou 5×5 sempre solucionáveis.',
+  'game.fifteen.help':
+    'Clique em qualquer peça na mesma linha ou coluna do espaço vazio para deslizá-la (ou use as setas / WASD).\nOrganize todas as peças em ordem crescente a partir do canto superior esquerdo, deixando o espaço vazio no canto inferior direito.\nTodo embaralhamento é matematicamente garantido como solucionável.\nExperimente tabuleiros 3×3, 4×4 ou 5×5 nas Configurações e bata seu recorde de tempo.',
+
+  'game.lightsout.name': 'Apague as Luzes',
+  'game.lightsout.badge': 'Grade Alternável',
+  'game.lightsout.tagline': 'Apague todos os quadrados acesos onde cada toque também inverte os vizinhos.',
+  'game.lightsout.help':
+    'Toque em qualquer quadrado para inverter sua luz junto com a de seus vizinhos ortogonais (cima, baixo, esquerda, direita).\nApague todas as luzes para resolver o quebra-cabeça.\nTodo tabuleiro gerado tem solução garantida — tente igualar ou superar o número Par de jogadas.\nUse Dica para uma ajuda, ou alterne entre grades 4×4, 5×5 e 6×6 nas Configurações.',
+
+  'game.kenken.name': 'KenKen',
+  'game.kenken.badge': 'Calcudoku',
+  'game.kenken.tagline': 'Preencha a grade com dígitos únicos por linha e coluna que satisfaçam cada gaiola aritmética.',
+  'game.kenken.help':
+    'Preencha cada linha e coluna com os dígitos de 1 a N sem repetir.\nCada gaiola de borda grossa traz um número-alvo e um operador (+, −, ×, ÷) que seus dígitos devem formar.\nOs dígitos podem se repetir dentro de uma gaiola, desde que não se repitam na mesma linha ou coluna.\nUse o modo Notas para candidatos, Dica se travar e escolha 4×4, 5×5 ou 6×6 nas Configurações.',
+
+  'game.floodit.name': 'Flood-It',
+  'game.floodit.badge': 'Inundar Cores',
+  'game.floodit.tagline': 'Unifique toda a grade em uma única cor a partir do canto superior esquerdo dentro do limite de jogadas.',
+  'game.floodit.help':
+    'Sua região inundada começa no canto superior esquerdo.\nEscolha uma cor na paleta (ou toque em uma peça daquela cor) para inundar sua região e absorver peças vizinhas da mesma cor.\nPreencha todo o tabuleiro com uma única cor antes de ficar sem jogadas.\nEscolha tabuleiros 10×10, 14×14 ou 18×18 nas Configurações.',
+
+  'game.pegsolitaire.name': 'Resta Um',
+  'game.pegsolitaire.badge': 'Quebra-cabeça de Saltos',
+  'game.pegsolitaire.tagline': 'Salte pinos na ortogonal sobre os vizinhos até restar apenas um único pino.',
+  'game.pegsolitaire.help':
+    'Selecione um pino e salte na horizontal ou vertical sobre um pino adjacente para um espaço vazio duas casas adiante.\nO pino saltado é removido do tabuleiro.\nContinue saltando até sobrar apenas um pino — terminar com ele no centro é uma vitória perfeita!\nAlterne entre os tabuleiros Inglês (33 furos) e Europeu (37 furos) nas Configurações.',
+
+  'game.pipes.name': 'Tubos',
+  'game.pipes.badge': 'Grade de Rede',
+  'game.pipes.tagline': 'Gire os segmentos de tubo para energizar todos os nós a partir da fonte central sem vazamentos.',
+  'game.pipes.help':
+    'Clique ou toque em qualquer peça para girá-la 90° no sentido horário; clique com o botão direito para travá-la no lugar.\nTubos conectados acendem ao vivo a partir da fonte de energia central.\nGire as peças até que todos os tubos do tabuleiro estejam energizados e sem pontas soltas.\nEscolha grades 5×5, 7×7 ou 9×9 nas Configurações.',
+
+  'game.hanoi.name': 'Torres de Hanói',
+  'game.hanoi.badge': 'Lógica Clássica',
+  'game.hanoi.tagline': 'Transfira toda a pilha de discos para o pino da direita no menor número de movimentos possível.',
+  'game.hanoi.help':
+    'Toque em um pino de origem e depois em um pino de destino (ou pressione as teclas 1, 2, 3) para mover o disco do topo.\nVocê só pode mover um disco por vez e nunca pode colocar um disco maior sobre um menor.\nTransfira a torre inteira para o pino mais à direita para vencer.\nBusque o número ótimo de movimentos (2ⁿ − 1) e ajuste a quantidade de discos (3–8) nas Configurações.',
+
+  'game.pong.name': 'Pong',
+  'game.pong.badge': 'Duelo Arcade',
+  'game.pong.tagline': 'Rebata a bola além do seu rival em partidas 1J vs. IA ou 2 Jogadores no mesmo dispositivo.',
+  'game.pong.help':
+    'Mova sua raquete com W/S, as setas Cima/Baixo ou arrastando diretamente na tela.\nAcerte a bola perto das bordas da raquete para lançá-la em ângulos mais fechados.\nMarque pontos sempre que o oponente deixar a bola passar.\nAlterne entre 1J vs. IA e 2J Local, ou ajuste a velocidade e a pontuação máxima nas Configurações.',
+
+  'game.invaders.name': 'Space Invaders',
+  'game.invaders.badge': 'Tiro Retrô',
+  'game.invaders.tagline': 'Defenda a Terra de ondas alienígenas, proteja-se atrás dos abrigos e abata OVNIs.',
+  'game.invaders.help':
+    'Mova seu canhão laser com as setas Esquerda/Direita (ou A/D) e atire com Espaço, ou use os controles na tela.\nDestrua todas as fileiras de alienígenas antes que alcancem seus abrigos; eles marcham mais rápido conforme restam menos.\nProteja-se atrás dos 4 escudos destrutíveis e acerte OVNIs bônus para pontos extras.\nLimpe uma onda para avançar e buscar um novo recorde.',
+
+  'game.asteroids.name': 'Asteroids',
+  'game.asteroids.badge': 'Espaço Vetorial',
+  'game.asteroids.tagline': 'Gire, acelere e destrua rochas espaciais que se dividem em um espaço contínuo.',
+  'game.asteroids.help':
+    'Gire a nave com Esquerda/Direita (A/D), acelere com Cima (W), dispare lasers com Espaço e teletransporte com H (Hiperespaço).\nAsteroides grandes se dividem em médios e pequenos antes de desaparecer.\nSua nave e seus disparos atravessam continuamente as bordas da tela.\nDestrua todos os asteroides para avançar à próxima onda sem perder todas as 3 vidas.',
+
+  'game.simon.name': 'Genius',
+  'game.simon.badge': 'Memória Sonora',
+  'game.simon.tagline': 'Observe e ouça a sequência crescente de luzes e tons e repita-a sem errar.',
+  'game.simon.help':
+    'Pressione Iniciar e observe os botões coloridos acenderem acompanhados de tons musicais.\nRepita a sequência exata tocando nos botões ou pressionando as teclas 1–4 (ou Q/W/A/S).\nCada rodada adiciona mais um passo à sequência.\nAtive a velocidade Rápida ou o Modo Estrito (reinicia ao errar) nas Configurações.',
+
+  'game.yahtzee.name': 'Yahtzee',
+  'game.yahtzee.badge': 'Cartela de Dados',
+  'game.yahtzee.tagline': 'Role cinco dados, segure os melhores e preencha as 13 categorias para alcançar a maior pontuação.',
+  'game.yahtzee.help':
+    'Role até 3 vezes por turno; toque em qualquer dado entre as rolagens para segurá-lo ou soltá-lo.\nEscolha uma categoria aberta na cartela para registrar seus pontos (prévias ao vivo mostram cada opção).\nFaça 63+ pontos na seção Superior para ganhar um bônus de 35 pontos; Yahtzees extras rendem +100 pontos de bônus.\nJogue Solo em busca de recorde ou 2 Jogadores local nas Configurações.',
+
+  'game.battleship.name': 'Batalha Naval',
+  'game.battleship.badge': 'Tática Naval',
+  'game.battleship.tagline': 'Posicione sua frota de 5 navios em uma grade 10×10 e afunde a armada inimiga primeiro.',
+  'game.battleship.help':
+    'Posicione seus 5 navios manualmente na sua grade (clique para posicionar, alterne Girar H/V) ou clique em Posicionamento Automático.\nPressione Iniciar Batalha e clique nas células das Águas Inimigas para disparar salvas.\nVermelho marca acerto, branco marca água; afunde todos os 5 navios inimigos antes que afundem os seus.\nAjuste a dificuldade da IA (Fácil, Médio, Difícil) nas Configurações.',
+
+  'game.quoridor.name': 'Quoridor',
+  'game.quoridor.badge': 'Corrida no Labirinto',
+  'game.quoridor.tagline': 'Leve seu peão até a borda oposta enquanto coloca paredes para desviar seu oponente.',
+  'game.quoridor.help':
+    'Na sua vez, mova seu peão 1 casa na ortogonal (saltando sobre um oponente adjacente) OU coloque uma parede.\nVocê tem 10 paredes; alterne entre os controles Mover, Parede Horizontal e Parede Vertical.\nAs paredes nunca podem fechar completamente o caminho de um jogador até a linha de chegada.\nVence o primeiro peão a alcançar qualquer casa da borda oposta.',
+
+  'game.xiangqi.name': 'Xiangqi',
+  'game.xiangqi.badge': 'Xadrez Chinês',
+  'game.xiangqi.tagline': 'Clássico Xadrez Chinês 9×10 com o Rio, Palácios, Canhões e General Voador.',
+  'game.xiangqi.help':
+    'O Vermelho joga primeiro; as peças ficam nas interseções da grade. General e Conselheiros permanecem no Palácio 3×3, e os Generais nunca podem se encarar sem obstrução.\nElefantes movem 2 pontos na diagonal (bloqueados se o ponto médio estiver ocupado) e não cruzam o Rio; Cavalos movem em L salvo se travados.\nCanhões movem como Carros, mas precisam saltar exatamente uma peça para capturar; Soldados ganham movimentos laterais após cruzar o Rio.\nDê xeque-mate ou afogamento no General adversário para vencer. Ative rótulos em inglês nas Configurações.',
+
+  'game.shogi.name': 'Shogi',
+  'game.shogi.badge': 'Xadrez Japonês',
+  'game.shogi.tagline': 'Xadrez Japonês 9×9 completo com promoção de peças e captura/reentrada das peças em mão.',
+  'game.shogi.help':
+    'Sente (embaixo) joga primeiro; as peças pontiagudas apontam na direção em que avançam.\nMover para dentro, dentro ou para fora das 3 últimas fileiras do oponente permite promover a maioria das peças para movimentos mais fortes.\nPeças inimigas capturadas vão para sua Mão (Komadai) e podem ser recolocadas em quase qualquer casa vazia na sua vez (sem dois peões não promovidos na mesma coluna).\nDê xeque-mate no Rei adversário para vencer. Ative rótulos em inglês nas Configurações.',
 };

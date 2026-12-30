@@ -20,7 +20,29 @@ export type GameId =
   | 'go'
   | 'morris'
   | 'backgammon'
-  | 'hnefatafl';
+  | 'hnefatafl'
+  | 'klondike'
+  | 'freecell'
+  | 'spider'
+  | 'blackjack'
+  | 'mahjong'
+  | 'mastermind'
+  | 'fifteen'
+  | 'lightsout'
+  | 'kenken'
+  | 'floodit'
+  | 'pegsolitaire'
+  | 'pipes'
+  | 'hanoi'
+  | 'pong'
+  | 'invaders'
+  | 'asteroids'
+  | 'simon'
+  | 'yahtzee'
+  | 'battleship'
+  | 'quoridor'
+  | 'xiangqi'
+  | 'shogi';
 
 export interface GameStat {
   bestScore?: number;

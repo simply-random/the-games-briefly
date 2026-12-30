@@ -21,7 +21,30 @@ import { applyGoMove, applyGoPass, chooseGoAI, createGoState, getStarPoints as g
 import { applyMorrisAction, chooseMorrisAI, createMorrisState, getCapturableTargets } from '../games/morris/engine';
 import { applyBackgammonMove, chooseBackgammonAI, createBackgammonState, getLegalMoves as getBackgammonMoves, getPipCounts, rollDice } from '../games/backgammon/engine';
 import { applyHnefataflMove, chooseHnefataflAI, createHnefataflState, findKing as findTaflKing, getAllLegalMoves as getTaflMoves } from '../games/hnefatafl/engine';
-import { LANGUAGES, resolveLanguage, setLanguage, t, translatePillLabel, translateTitle } from '../shared/i18n';
+import { createKlondikeState, drawFromStock, isKlondikeWon } from '../games/klondike/engine';
+import { createFreeCellState, isFreeCellWon, maxMovableCards } from '../games/freecell/engine';
+import { canDealFromStock, createSpiderState, dealFromStock } from '../games/spider/engine';
+import { createBlackjackState, dealRound, evaluateHand, hit, placeBet, stand } from '../games/blackjack/engine';
+import { createMahjongState, getAvailableMoves, removePair } from '../games/mahjong/engine';
+import { createMastermindState, evaluateGuess as evaluateMastermind, submitGuess } from '../games/mastermind/engine';
+import { createFifteenState, isSolvableBoard, isSolvedBoard, slideTileAt } from '../games/fifteen/engine';
+import { createLightsOutState, getLightsOutHint, isLightsOutSolved, toggleLightsOutCell } from '../games/lightsout/engine';
+import { generateKenKen, isKenKenSolved } from '../games/kenken/engine';
+import { applyFloodColor, createFloodState, countFlooded } from '../games/floodit/engine';
+import { applyPegMove, countPegs, createPegState, getValidPegMoves } from '../games/pegsolitaire/engine';
+import { generatePipesPuzzle, rotatePipeTile } from '../games/pipes/engine';
+import { applyHanoiMove, createHanoiState, getOptimalMoves } from '../games/hanoi/engine';
+import { createPongState, DEFAULT_PONG_CONFIG, stepPong } from '../games/pong/engine';
+import { createInvadersState, stepInvaders } from '../games/invaders/engine';
+import { createAsteroidsState, splitAsteroid, stepAsteroids } from '../games/asteroids/engine';
+import { startSimonGame, submitSimonInput } from '../games/simon/engine';
+import { createYahtzeeState, rollDice as rollYahtzee, scoreCategory } from '../games/yahtzee/engine';
+import { applyPlayerShot, createBattleshipState, isFleetComplete, randomizeFleet, startBattle } from '../games/battleship/engine';
+import { applyQuoridorAction, chooseQuoridorAI, createQuoridorState, getLegalPawnMoves } from '../games/quoridor/engine';
+import { applyXiangqiMove, chooseXiangqiAI, createXiangqiState, getAllLegalMoves as getXiangqiMoves } from '../games/xiangqi/engine';
+import { applyShogiMove, chooseShogiAI, createShogiState, getAllLegalMoves as getShogiMoves } from '../games/shogi/engine';
+import { HUB_GAMES } from '../hub/games';
+import { LANGUAGES, resolveLanguage, setLanguage, t, translateHelp, translatePillLabel, translateTitle } from '../shared/i18n';
 import { formatTime } from '../shared/stats';
 
 const seededRng = (seed = 42) => {
@@ -456,19 +479,230 @@ describe('Hnefatafl engine', () => {
   });
 });
 
+describe('Card & Solitaire engines', () => {
+  it('Klondike deals 7 columns and draws from stock', () => {
+    const s0 = createKlondikeState(1, seededRng());
+    expect(s0.tableau).toHaveLength(7);
+    expect(s0.stock).toHaveLength(24);
+    expect(isKlondikeWon(s0)).toBe(false);
+    const s1 = drawFromStock(s0);
+    expect(s1.waste).toHaveLength(1);
+    expect(s1.stock).toHaveLength(23);
+  });
+
+  it('FreeCell deals 52 face-up cards and computes supermove capacity', () => {
+    const s0 = createFreeCellState(seededRng());
+    expect(s0.tableau.flat()).toHaveLength(52);
+    expect(isFreeCellWon(s0)).toBe(false);
+    expect(maxMovableCards(s0)).toBe(5);
+  });
+
+  it('Spider deals 10 columns and deals a row from stock', () => {
+    const s0 = createSpiderState(1, seededRng());
+    expect(s0.tableau).toHaveLength(10);
+    expect(canDealFromStock(s0)).toBe(true);
+    const s1 = dealFromStock(s0);
+    expect(s1.stock.length).toBe(s0.stock.length - 1);
+  });
+
+  it('Blackjack bets, deals, evaluates hands, and settles stand', () => {
+    expect(evaluateHand([
+      { id: '1', suit: 'spades', rank: 1 },
+      { id: '2', suit: 'hearts', rank: 13 },
+    ]).isBlackjack).toBe(true);
+    let s = createBlackjackState(false, seededRng());
+    s = placeBet(s, 50);
+    s = dealRound(s);
+    if (s.phase === 'player') {
+      s = hit(s);
+      if (s.phase === 'player') s = stand(s);
+    }
+    expect(['settled', 'player']).toContain(s.phase);
+  });
+
+  it('Mahjong Solitaire generates solvable layout and removes free pairs', () => {
+    const s0 = createMahjongState('pyramid', seededRng());
+    const moves = getAvailableMoves(s0.tiles);
+    expect(moves.length).toBeGreaterThan(0);
+    const [a, b] = moves[0];
+    const s1 = removePair(s0, a, b);
+    expect(s1.tiles.filter((tile) => !tile.removed).length).toBe(s0.tiles.length - 2);
+  });
+});
+
+describe('Puzzle & Logic engines', () => {
+  it('Mastermind scores exact and misplaced pegs', () => {
+    expect(evaluateMastermind([0, 1, 2, 3], [0, 2, 4, 3])).toEqual({ exact: 2, misplaced: 1 });
+    const s0 = createMastermindState({ codeLength: 4, colorCount: 6 }, seededRng());
+    const ready = { ...s0, draft: [...s0.secret] };
+    const won = submitGuess(ready);
+    expect(won.status).toBe('won');
+  });
+
+  it('15-Puzzle generates guaranteed solvable boards and slides tiles', () => {
+    const s0 = createFifteenState(4, seededRng());
+    expect(isSolvableBoard(s0.board, 4)).toBe(true);
+    expect(isSolvedBoard(s0.board)).toBe(false);
+    const blank = s0.board.indexOf(0);
+    const neighbor = blank % 4 > 0 ? blank - 1 : blank + 1;
+    const s1 = slideTileAt(s0, neighbor);
+    expect(s1.moves).toBe(1);
+  });
+
+  it('Lights Out solves completely using hints', () => {
+    let s = createLightsOutState(4, seededRng());
+    expect(isLightsOutSolved(s.grid)).toBe(false);
+    for (let i = 0; i < 32 && !isLightsOutSolved(s.grid); i++) {
+      const hint = getLightsOutHint(s);
+      expect(hint).not.toBeNull();
+      s = toggleLightsOutCell(s, hint!);
+    }
+    expect(isLightsOutSolved(s.grid)).toBe(true);
+  });
+
+  it('KenKen generates valid Latin square puzzles with cages', () => {
+    const puzzle = generateKenKen(4, seededRng());
+    expect(puzzle.cages.length).toBeGreaterThan(0);
+    expect(isKenKenSolved(puzzle, puzzle.solution)).toBe(true);
+  });
+
+  it('Flood-It expands flooded region on color selection', () => {
+    const s0 = createFloodState(10, 6, seededRng());
+    const startCount = countFlooded(s0.grid);
+    const otherColor = (s0.grid[0][0] + 1) % 6;
+    const s1 = applyFloodColor(s0, otherColor);
+    expect(s1.moves).toBe(1);
+    expect(countFlooded(s1.grid)).toBeGreaterThanOrEqual(startCount);
+  });
+
+  it('Peg Solitaire starts with 32 pegs and applies jumps', () => {
+    const s0 = createPegState('english');
+    expect(countPegs(s0.board)).toBe(32);
+    const moves = getValidPegMoves(s0.board);
+    expect(moves).toHaveLength(4);
+    const s1 = applyPegMove(s0, moves[0]);
+    expect(countPegs(s1.board)).toBe(31);
+  });
+
+  it('Pipes generates spanning-tree grid and rotates tiles', () => {
+    const s0 = generatePipesPuzzle(5, seededRng());
+    const s1 = rotatePipeTile(s0, 0, 0);
+    expect(s1.moves).toBe(1);
+  });
+
+  it('Towers of Hanoi computes optimal moves and transfers discs', () => {
+    expect(getOptimalMoves(4)).toBe(15);
+    const s0 = createHanoiState(3);
+    const s1 = applyHanoiMove(s0, 0, 2);
+    expect(s1.moves).toBe(1);
+    expect(s1.pegs[2]).toEqual([1]);
+  });
+});
+
+describe('Retro Arcade engines', () => {
+  it('Pong steps ball and paddle physics cleanly', () => {
+    const s0 = { ...createPongState(DEFAULT_PONG_CONFIG, seededRng()), status: 'playing' as const };
+    const { state } = stepPong(s0, { leftDir: 1, rightDir: 0 }, DEFAULT_PONG_CONFIG, seededRng());
+    expect(state.ballX).not.toBe(s0.ballX);
+  });
+
+  it('Space Invaders initializes 55 aliens and steps frames', () => {
+    const s0 = createInvadersState({ status: 'playing' });
+    expect(s0.aliens).toHaveLength(55);
+    const { state } = stepInvaders(s0, { left: false, right: true, fire: true }, seededRng());
+    expect(state.bullets.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('Asteroids splits large rocks and steps ship motion', () => {
+    const s0 = createAsteroidsState({ status: 'playing' }, seededRng());
+    expect(s0.asteroids.length).toBeGreaterThan(0);
+    const { pieces } = splitAsteroid(s0.asteroids[0], 100, 1, seededRng());
+    expect(pieces).toHaveLength(2);
+    const { state } = stepAsteroids(s0, { left: false, right: true, thrust: true, fire: true, hyperspace: false }, seededRng());
+    expect(state.bullets.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('Simon Says advances on matching pad input', () => {
+    const s0 = startSimonGame(seededRng());
+    const ready = { ...s0, status: 'input' as const };
+    const res = submitSimonInput(ready, ready.sequence[0], false);
+    expect(res.result).toBe('roundComplete');
+  });
+});
+
+describe('Dice & Tabletop engines', () => {
+  it('Yahtzee scores categories and rolls dice', () => {
+    expect(scoreCategory([6, 6, 6, 6, 6], 'yahtzee')).toBe(50);
+    expect(scoreCategory([1, 2, 3, 4, 5], 'largeStraight')).toBe(40);
+    const s0 = createYahtzeeState('solo');
+    const s1 = rollYahtzee(s0, seededRng());
+    expect(s1.rollsLeft).toBe(2);
+  });
+
+  it('Battleship randomizes fleet, starts battle, and fires shots', () => {
+    const fleet = randomizeFleet(seededRng());
+    expect(isFleetComplete(fleet)).toBe(true);
+    const s0 = createBattleshipState('medium', seededRng());
+    const started = startBattle({ ...s0, player: fleet });
+    expect(started.phase).toBe('battle');
+    const afterShot = applyPlayerShot(started, 0, 0);
+    expect(afterShot.state.playerShots).toBe(1);
+  });
+
+  it('Quoridor generates legal pawn moves and runs AI', () => {
+    const s0 = createQuoridorState();
+    const moves = getLegalPawnMoves(s0, 0);
+    expect(moves.length).toBeGreaterThanOrEqual(3);
+    const s1 = applyQuoridorAction(s0, { type: 'move', to: moves[0] });
+    expect(s1.turn).toBe(1);
+    const aiAction = chooseQuoridorAI(s1, 'medium', seededRng());
+    expect(aiAction).not.toBeNull();
+  });
+
+  it('Xiangqi generates 44 opening moves and runs AI', () => {
+    const s0 = createXiangqiState();
+    const moves = getXiangqiMoves(s0);
+    expect(moves).toHaveLength(44);
+    const s1 = applyXiangqiMove(s0, moves[0]);
+    expect(s1.turn).toBe('b');
+    const aiMove = chooseXiangqiAI(s1, 'medium');
+    expect(aiMove).not.toBeNull();
+  });
+
+  it('Shogi generates 30 opening moves and runs AI', () => {
+    const s0 = createShogiState();
+    const moves = getShogiMoves(s0);
+    expect(moves).toHaveLength(30);
+    const s1 = applyShogiMove(s0, moves[0]);
+    expect(s1.turn).toBe('w');
+    const aiMove = chooseShogiAI(s1, 'medium');
+    expect(aiMove).not.toBeNull();
+  });
+});
+
 describe('i18n', () => {
-  it('resolves device locales and switches across all 9 languages', async () => {
+  it('resolves device locales, switches across all 9 languages, and translates all 44 game instructions', async () => {
     expect(LANGUAGES).toHaveLength(9);
+    expect(HUB_GAMES).toHaveLength(44);
     expect(resolveLanguage('auto', ['de-AT', 'en-US'])).toBe('de');
     expect(resolveLanguage('auto', ['zh-CN'])).toBe('zh');
     expect(resolveLanguage('auto', ['sv-SE'])).toBe('en');
 
     await setLanguage('ja');
     expect(translateTitle('Go')).toBe('囲碁');
+    expect(translateTitle('Shogi')).toBe('将棋');
     expect(translatePillLabel('Wins')).not.toBe('Wins');
     expect(t('hub.stat.wins', { wins: 5 })).toContain('5');
+    for (const game of HUB_GAMES) {
+      const help = translateHelp(game.name);
+      expect(help, `Missing Japanese help for ${game.name}`).toBeTruthy();
+      expect(help!.split('\n').length).toBeGreaterThanOrEqual(3);
+    }
 
     await setLanguage('en');
     expect(translateTitle('Go')).toBe('Go');
+    for (const game of HUB_GAMES) {
+      expect(translateHelp(game.name), `Missing English help for ${game.name}`).toBeTruthy();
+    }
   });
 });

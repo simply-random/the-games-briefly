@@ -1,0 +1,182 @@
+.kk-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kk-tool-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.kk-tool-btn.active {
+  background: var(--game-accent);
+  color: var(--on-accent);
+  border-color: var(--game-accent);
+}
+
+.kk-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.kk-board-wrap {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 14px 34px var(--shadow-color);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.kk-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--kk-size, 5), 1fr);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid var(--strong);
+  background: var(--surface);
+}
+
+.kk-cell {
+  aspect-ratio: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--surface);
+  border: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--muted) 35%, transparent);
+  border-right: 1px dashed color-mix(in srgb, var(--muted) 35%, transparent);
+  border-bottom: 1px dashed color-mix(in srgb, var(--muted) 35%, transparent);
+  border-left: 1px dashed color-mix(in srgb, var(--muted) 35%, transparent);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.kk-cell.b-top {
+  border-top: 2.5px solid var(--strong);
+}
+
+.kk-cell.b-right {
+  border-right: 2.5px solid var(--strong);
+}
+
+.kk-cell.b-bottom {
+  border-bottom: 2.5px solid var(--strong);
+}
+
+.kk-cell.b-left {
+  border-left: 2.5px solid var(--strong);
+}
+
+.kk-cell.peer {
+  background: color-mix(in srgb, var(--game-accent) 8%, var(--surface));
+}
+
+.kk-cell.cage-valid {
+  background: color-mix(in srgb, var(--success) 9%, var(--surface));
+}
+
+.kk-cell.cage-error {
+  background: color-mix(in srgb, var(--warn) 18%, var(--surface));
+}
+
+.kk-cell.conflict {
+  background: color-mix(in srgb, var(--danger) 20%, var(--surface));
+}
+
+.kk-cell.selected {
+  background: color-mix(in srgb, var(--game-accent) 24%, var(--surface));
+  box-shadow: inset 0 0 0 2px var(--game-accent);
+  z-index: 2;
+}
+
+.kk-clue {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: clamp(10px, 2.6vw, 13px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--game-accent);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+.kk-val {
+  font-size: clamp(20px, 6vw, 30px);
+  font-weight: 800;
+  color: var(--strong);
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kk-cell.conflict .kk-val {
+  color: var(--danger);
+}
+
+.kk-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 82%;
+  margin-top: 12px;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.kk-note {
+  font-size: clamp(9px, 2.2vw, 11px);
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.kk-numpad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 440px);
+}
+
+.kk-num-btn {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 44px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--strong);
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.kk-num-btn:hover:not(:disabled) {
+  border-color: var(--game-accent);
+  background: var(--surface-2);
+}
+
+.kk-num-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.kk-num-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.kk-erase-btn {
+  font-size: 18px;
+  color: var(--muted);
+}

@@ -1,25 +1,47 @@
 import icon2048 from '../games/2048/public/icon.svg?url';
+import iconAsteroids from '../games/asteroids/public/icon.svg?url';
 import iconBackgammon from '../games/backgammon/public/icon.svg?url';
+import iconBattleship from '../games/battleship/public/icon.svg?url';
+import iconBlackjack from '../games/blackjack/public/icon.svg?url';
 import iconBlocks from '../games/blocks/public/icon.svg?url';
 import iconBreakout from '../games/breakout/public/icon.svg?url';
 import iconCheckers from '../games/checkers/public/icon.svg?url';
 import iconChess from '../games/chess/public/icon.svg?url';
 import iconConnect4 from '../games/connect4/public/icon.svg?url';
 import iconDotsBoxes from '../games/dotsboxes/public/icon.svg?url';
+import iconFifteen from '../games/fifteen/public/icon.svg?url';
+import iconFloodIt from '../games/floodit/public/icon.svg?url';
+import iconFreeCell from '../games/freecell/public/icon.svg?url';
 import iconGo from '../games/go/public/icon.svg?url';
 import iconGomoku from '../games/gomoku/public/icon.svg?url';
+import iconHanoi from '../games/hanoi/public/icon.svg?url';
 import iconHex from '../games/hex/public/icon.svg?url';
 import iconHnefatafl from '../games/hnefatafl/public/icon.svg?url';
+import iconInvaders from '../games/invaders/public/icon.svg?url';
+import iconKenKen from '../games/kenken/public/icon.svg?url';
+import iconKlondike from '../games/klondike/public/icon.svg?url';
+import iconLightsOut from '../games/lightsout/public/icon.svg?url';
+import iconMahjong from '../games/mahjong/public/icon.svg?url';
 import iconMancala from '../games/mancala/public/icon.svg?url';
+import iconMastermind from '../games/mastermind/public/icon.svg?url';
 import iconMemory from '../games/memory/public/icon.svg?url';
 import iconMinesweeper from '../games/minesweeper/public/icon.svg?url';
 import iconMorris from '../games/morris/public/icon.svg?url';
 import iconNonogram from '../games/nonogram/public/icon.svg?url';
+import iconPegSolitaire from '../games/pegsolitaire/public/icon.svg?url';
+import iconPipes from '../games/pipes/public/icon.svg?url';
+import iconPong from '../games/pong/public/icon.svg?url';
+import iconQuoridor from '../games/quoridor/public/icon.svg?url';
 import iconReversi from '../games/reversi/public/icon.svg?url';
+import iconShogi from '../games/shogi/public/icon.svg?url';
+import iconSimon from '../games/simon/public/icon.svg?url';
 import iconSnake from '../games/snake/public/icon.svg?url';
+import iconSpider from '../games/spider/public/icon.svg?url';
 import iconSudoku from '../games/sudoku/public/icon.svg?url';
 import iconUttt from '../games/uttt/public/icon.svg?url';
 import iconWordplay from '../games/wordplay/public/icon.svg?url';
+import iconXiangqi from '../games/xiangqi/public/icon.svg?url';
+import iconYahtzee from '../games/yahtzee/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
 export interface GameEntry {
@@ -27,7 +49,7 @@ export interface GameEntry {
   name: string;
   tagline: string;
   badge: string;
-  group: 'puzzle' | 'arcade' | 'tabletop' | 'logic';
+  group: 'puzzle' | 'card' | 'arcade' | 'tabletop' | 'logic';
   icon: string;
   devPort: number;
   accent: string;
@@ -276,5 +298,247 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5197,
     accent: '#ec4899',
     highlights: ['4×4 Relaxed & 6×4 Challenge boards', 'Customizable card peek timing', 'Streak combo scoring & timer'],
+  },
+  {
+    id: 'klondike',
+    name: 'Klondike Solitaire',
+    tagline: 'Build four suited foundations from Ace to King using Draw 1 or Draw 3 rules.',
+    badge: 'Classic Deck',
+    group: 'card',
+    icon: iconKlondike,
+    devPort: 5213,
+    accent: '#16a34a',
+    highlights: ['Draw 1 & Draw 3 stock modes', 'Tap-to-move, undo & auto-complete', 'Move counter & best-time tracking'],
+  },
+  {
+    id: 'freecell',
+    name: 'FreeCell',
+    tagline: 'All 52 cards face-up — use four free cells strategically to sort every suit.',
+    badge: 'Open Solitaire',
+    group: 'card',
+    icon: iconFreeCell,
+    devPort: 5214,
+    accent: '#0284c7',
+    highlights: ['Supermove multi-card stack support', 'Auto-foundation safe moves & undo', 'All 52 cards visible from turn 1'],
+  },
+  {
+    id: 'spider',
+    name: 'Spider Solitaire',
+    tagline: 'Assemble eight complete King-to-Ace same-suit runs across ten columns.',
+    badge: '1–4 Suits',
+    group: 'card',
+    icon: iconSpider,
+    devPort: 5215,
+    accent: '#7c3aed',
+    highlights: ['1-Suit, 2-Suit & 4-Suit difficulties', 'Auto-clear K→A same-suit runs', 'Full undo stack & score tracking'],
+  },
+  {
+    id: 'blackjack',
+    name: 'Blackjack',
+    tagline: 'Beat the dealer to 21 with Hit, Stand, Double Down, Split, and bankroll tracking.',
+    badge: 'Casino 21',
+    group: 'card',
+    icon: iconBlackjack,
+    devPort: 5216,
+    accent: '#dc2626',
+    highlights: ['6-deck shoe · Natural 3:2 payout', 'Hit, Stand, Double Down & Split', 'Chip betting & free bankroll reload'],
+  },
+  {
+    id: 'mahjong',
+    name: 'Mahjong Solitaire',
+    tagline: 'Clear layered tile pyramids by pairing free matching tiles across classic layouts.',
+    badge: 'Tile Match',
+    group: 'card',
+    icon: iconMahjong,
+    devPort: 5217,
+    accent: '#d97706',
+    highlights: ['Turtle, Pyramid & Arena layouts', 'Guaranteed-solvable deals + Hint', 'Auto deadlock detection & Shuffle'],
+  },
+  {
+    id: 'fifteen',
+    name: '15-Puzzle',
+    tagline: 'Slide numbered tiles into order on guaranteed-solvable 3×3, 4×4, or 5×5 boards.',
+    badge: 'Sliding Tiles',
+    group: 'puzzle',
+    icon: iconFifteen,
+    devPort: 5219,
+    accent: '#f59e0b',
+    highlights: ['3×3, 4×4 & 5×5 solvable shuffles', 'Multi-tile row/column slide + arrows', 'Move counter & best-time timer'],
+  },
+  {
+    id: 'lightsout',
+    name: 'Lights Out',
+    tagline: 'Switch off every glowing tile where each tap flips its neighbors too.',
+    badge: 'Toggle Grid',
+    group: 'puzzle',
+    icon: iconLightsOut,
+    devPort: 5220,
+    accent: '#eab308',
+    highlights: ['4×4, 5×5 & 6×6 solvable boards', 'Exact Par move target & live Hint', 'Reset board or deal fresh puzzle'],
+  },
+  {
+    id: 'kenken',
+    name: 'KenKen',
+    tagline: 'Fill the grid with unique row/column digits that satisfy each arithmetic cage.',
+    badge: 'Calcudoku',
+    group: 'puzzle',
+    icon: iconKenKen,
+    devPort: 5221,
+    accent: '#06b6d4',
+    highlights: ['4×4, 5×5 & 6×6 cage generator', 'Pencil notes, conflict & cage checks', 'Keyboard input, Hint & timer'],
+  },
+  {
+    id: 'floodit',
+    name: 'Flood-It',
+    tagline: 'Unify the entire grid into a single color from the top-left within the move limit.',
+    badge: 'Color Flood',
+    group: 'puzzle',
+    icon: iconFloodIt,
+    devPort: 5222,
+    accent: '#8b5cf6',
+    highlights: ['10×10, 14×14 & 18×18 color grids', 'Tap swatches or board cells + Undo', 'Live flooded % & move budget'],
+  },
+  {
+    id: 'pegsolitaire',
+    name: 'Peg Solitaire',
+    tagline: 'Jump pegs orthogonally over neighbors until only a single peg remains.',
+    badge: 'Jump Puzzle',
+    group: 'puzzle',
+    icon: iconPegSolitaire,
+    devPort: 5223,
+    accent: '#b45309',
+    highlights: ['English (33) & European (37) boards', 'Highlighted jump targets & auto-jump', 'Full undo stack & center-peg win'],
+  },
+  {
+    id: 'pipes',
+    name: 'Pipes',
+    tagline: 'Rotate pipe tiles to power every node from the central source without leaks.',
+    badge: 'Netwalk Grid',
+    group: 'puzzle',
+    icon: iconPipes,
+    devPort: 5224,
+    accent: '#10b981',
+    highlights: ['5×5, 7×7 & 9×9 spanning-tree grids', 'Live glowing power-flow BFS', 'Right-click to lock/pin solved tiles'],
+  },
+  {
+    id: 'mastermind',
+    name: 'Mastermind',
+    tagline: 'Crack the hidden color code using exact and misplaced feedback pegs.',
+    badge: 'Codebreaker',
+    group: 'logic',
+    icon: iconMastermind,
+    devPort: 5218,
+    accent: '#ec4899',
+    highlights: ['4 or 5 peg codes · 6 or 8 colors', 'Duplicate toggle & number labels', 'Palette click + keyboard 1–8 support'],
+  },
+  {
+    id: 'hanoi',
+    name: 'Towers of Hanoi',
+    tagline: 'Transfer the entire stack of discs to the right peg in as few moves as possible.',
+    badge: 'Classic Logic',
+    group: 'logic',
+    icon: iconHanoi,
+    devPort: 5225,
+    accent: '#6366f1',
+    highlights: ['3 to 8 discs · Optimal 2ⁿ−1 tracker', 'Tap pegs or press keys 1, 2, 3', 'Full undo stack & crisp disc colors'],
+  },
+  {
+    id: 'pong',
+    name: 'Pong',
+    tagline: 'Deflect the ball past your rival in 1P vs. AI or 2-Player local matches.',
+    badge: 'Arcade Duel',
+    group: 'arcade',
+    icon: iconPong,
+    devPort: 5226,
+    accent: '#38bdf8',
+    highlights: ['1P vs. AI (3 levels) & 2P Local', 'Angle spin physics & custom speed', 'Keyboard + touch/pointer drag'],
+  },
+  {
+    id: 'invaders',
+    name: 'Space Invaders',
+    tagline: 'Defend Earth from marching alien waves, take cover behind bunkers, and snipe UFOs.',
+    badge: 'Retro Shooter',
+    group: 'arcade',
+    icon: iconInvaders,
+    devPort: 5227,
+    accent: '#22c55e',
+    highlights: ['5×11 animated pixel alien waves', '4 destructible shields & bonus UFOs', 'Escalating tempo + touch controls'],
+  },
+  {
+    id: 'asteroids',
+    name: 'Asteroids',
+    tagline: 'Rotate, thrust, and blast splitting space rocks across wrapping vector space.',
+    badge: 'Vector Space',
+    group: 'arcade',
+    icon: iconAsteroids,
+    devPort: 5228,
+    accent: '#94a3b8',
+    highlights: ['360° thrust, momentum & screen wrap', 'Large → Medium → Small rock splits', 'Hyperspace warp + mobile buttons'],
+  },
+  {
+    id: 'simon',
+    name: 'Simon Says',
+    tagline: 'Watch and listen to the growing light-and-tone sequence and repeat it flawlessly.',
+    badge: 'Tone Memory',
+    group: 'arcade',
+    icon: iconSimon,
+    devPort: 5229,
+    accent: '#f43f5e',
+    highlights: ['Synthesized Web Audio musical pads', 'Normal & Fast speeds + Strict Mode', 'Tap pads or keys 1–4 / Q-W-A-S'],
+  },
+  {
+    id: 'yahtzee',
+    name: 'Yahtzee',
+    tagline: 'Roll five dice, hold keepers, and fill all 13 scorecard categories for a top score.',
+    badge: 'Dice Scorecard',
+    group: 'tabletop',
+    icon: iconYahtzee,
+    devPort: 5230,
+    accent: '#ef4444',
+    highlights: ['Full 13-category scorecard + bonuses', 'Live potential score previews', 'Solo high score or 2P pass & play'],
+  },
+  {
+    id: 'battleship',
+    name: 'Battleship',
+    tagline: 'Deploy your 5-ship fleet on a 10×10 grid and sink the enemy armada first.',
+    badge: 'Naval Tactics',
+    group: 'tabletop',
+    icon: iconBattleship,
+    devPort: 5231,
+    accent: '#2563eb',
+    highlights: ['Manual rotate/place or Auto-Place', 'Hunt-and-target parity AI (3 levels)', 'Side-by-side desktop & mobile tabs'],
+  },
+  {
+    id: 'quoridor',
+    name: 'Quoridor',
+    tagline: 'Race your pawn to the opposite edge while placing walls to detour your opponent.',
+    badge: 'Maze Race',
+    group: 'tabletop',
+    icon: iconQuoridor,
+    devPort: 5232,
+    accent: '#d97706',
+    highlights: ['9×9 board · 10 walls per player', 'BFS path-safety validation & jumps', 'Shortest-path AI + 2P Local & Undo'],
+  },
+  {
+    id: 'xiangqi',
+    name: 'Xiangqi',
+    tagline: 'Classic 9×10 Chinese Chess with the River, Palaces, Cannons, and Flying General.',
+    badge: 'Chinese Chess',
+    group: 'tabletop',
+    icon: iconXiangqi,
+    devPort: 5233,
+    accent: '#b91c1c',
+    highlights: ['Full rules: River, Palaces & Cannons', 'Traditional Hanzi + English toggle', 'Alpha-beta AI (3 levels) & 2P Local'],
+  },
+  {
+    id: 'shogi',
+    name: 'Shogi',
+    tagline: 'Full 9×9 Japanese Chess with piece promotions and capturing/dropping pieces in hand.',
+    badge: 'Japanese Chess',
+    group: 'tabletop',
+    icon: iconShogi,
+    devPort: 5234,
+    accent: '#a16207',
+    highlights: ['Promotions & Komadai piece drops', 'Nifu & checkmate rules + Kanji/EN', 'Alpha-beta AI (3 levels) & 2P Local'],
   },
 ];

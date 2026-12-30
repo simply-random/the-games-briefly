@@ -4,6 +4,7 @@ import {
   LANGUAGES,
   isLanguageSetting,
   t,
+  translateHelp,
   translatePillLabel,
   translateTitle,
   useLanguageSetting,
@@ -50,6 +51,7 @@ export function GameShell({
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const displayTitle = translateTitle(title);
+  const localizedHelp = translateHelp(title);
 
   useEffect(() => {
     registerOfflineSW();
@@ -142,7 +144,15 @@ export function GameShell({
       <main className="game-stage">{children}</main>
 
       <Modal open={helpOpen} title={t('shell.helpTitle', { title: displayTitle })} onClose={() => setHelpOpen(false)}>
-        {helpContent}
+        {localizedHelp ? (
+          <ul>
+            {localizedHelp.split('\n').map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          helpContent
+        )}
       </Modal>
 
       <Modal open={settingsOpen} title={t('shell.settingsTitle', { title: displayTitle })} onClose={() => setSettingsOpen(false)}>

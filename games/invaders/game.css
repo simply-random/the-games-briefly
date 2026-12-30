@@ -1,0 +1,63 @@
+.invaders-wrap {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 480 / 560;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 32px var(--shadow-color);
+  touch-action: none;
+  user-select: none;
+}
+
+.invaders-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.invaders-touch-bar {
+  width: min(100%, 480px);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 8px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.invaders-touch-btn {
+  appearance: none;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  touch-action: manipulation;
+  transition: background 0.1s ease, transform 0.08s ease;
+}
+
+.invaders-touch-btn:active,
+.invaders-touch-btn[data-active='true'] {
+  background: var(--game-accent, #22c55e);
+  color: var(--on-accent);
+  transform: scale(0.97);
+}
+
+.invaders-touch-btn--fire {
+  border-color: color-mix(in srgb, var(--game-accent, #22c55e) 55%, var(--glass-border));
+}
+
+.invaders-hint {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}

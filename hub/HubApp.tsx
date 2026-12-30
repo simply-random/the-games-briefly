@@ -15,6 +15,7 @@ import { HUB_GAMES, type GameEntry } from './games';
 
 const GROUPS: Array<{ id: GameEntry['group']; titleKey: MessageKey }> = [
   { id: 'puzzle', titleKey: 'hub.group.puzzle' },
+  { id: 'card', titleKey: 'hub.group.card' },
   { id: 'arcade', titleKey: 'hub.group.arcade' },
   { id: 'tabletop', titleKey: 'hub.group.tabletop' },
   { id: 'logic', titleKey: 'hub.group.logic' },
@@ -22,13 +23,23 @@ const GROUPS: Array<{ id: GameEntry['group']; titleKey: MessageKey }> = [
 
 function formatStatBadge(game: GameEntry, stat?: GameStat): string | null {
   if (!stat || (stat.played === 0 && stat.bestScore === undefined)) return null;
-  if (game.id === 'minesweeper' || game.id === 'sudoku' || game.id === 'nonogram') {
+  if (
+    game.id === 'minesweeper' ||
+    game.id === 'sudoku' ||
+    game.id === 'nonogram' ||
+    game.id === 'klondike' ||
+    game.id === 'freecell' ||
+    game.id === 'mahjong' ||
+    game.id === 'fifteen' ||
+    game.id === 'kenken' ||
+    game.id === 'pipes'
+  ) {
     if (stat.bestTimeSec !== undefined) {
       return t('hub.stat.bestTime', { time: formatTime(stat.bestTimeSec), wins: stat.wins });
     }
     return t('hub.stat.wins', { wins: stat.wins });
   }
-  if (game.id === 'wordplay' || game.group === 'tabletop') {
+  if (game.id === 'wordplay' || game.group === 'tabletop' || game.id === 'blackjack') {
     return t('hub.stat.winsStreak', { wins: stat.wins, streak: stat.streak });
   }
   if (stat.bestScore !== undefined && stat.bestScore > 0) {

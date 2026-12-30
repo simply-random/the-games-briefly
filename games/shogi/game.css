@@ -1,0 +1,392 @@
+.shogi-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shogi-undo-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+.shogi-undo-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shogi-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  min-height: 20px;
+}
+
+.shogi-status.in-check {
+  color: var(--danger);
+}
+
+.shogi-komadai {
+  width: min(94vw, 540px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  min-height: 46px;
+  transition: border-color 0.14s ease;
+}
+
+.shogi-komadai.active-turn {
+  border-color: color-mix(in srgb, #a16207 58%, var(--glass-border));
+}
+
+.shogi-player-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shogi-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--muted);
+  flex-shrink: 0;
+}
+
+.shogi-swatch.b {
+  background: #1c1917;
+}
+
+.shogi-swatch.w {
+  background: #fef3c7;
+}
+
+.shogi-adv {
+  font-size: 11px;
+  font-weight: 800;
+  color: #a16207;
+  background: color-mix(in srgb, #a16207 16%, transparent);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.shogi-hand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.shogi-hand-empty {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.shogi-hand-btn {
+  position: relative;
+  width: 34px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  background: rgba(161, 98, 7, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease;
+}
+
+.shogi-hand-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #ca8a04;
+  background: rgba(161, 98, 7, 0.2);
+}
+
+.shogi-hand-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.shogi-hand-btn.selected {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.3);
+  transform: translateY(-2px);
+}
+
+.shogi-hand-koma {
+  width: 100%;
+  height: 100%;
+}
+
+.shogi-hand-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #a16207;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+.shogi-board-wrap {
+  position: relative;
+  width: min(94vw, 540px);
+  padding: 8px 6px 10px 10px;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(
+      91deg,
+      rgba(120, 72, 24, 0.045) 0px,
+      rgba(120, 72, 24, 0.045) 3px,
+      transparent 3px,
+      transparent 10px
+    ),
+    linear-gradient(155deg, #eccb8a 0%, #d9ad5e 55%, #c79646 100%);
+  border: 1px solid rgba(92, 58, 22, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 225, 0.58),
+    0 18px 40px var(--shadow-color);
+  user-select: none;
+}
+
+.shogi-board-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.shogi-file-header {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  padding-right: 18px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c3a14;
+  text-align: center;
+}
+
+.shogi-board-main {
+  display: flex;
+  align-items: stretch;
+}
+
+.shogi-grid {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  aspect-ratio: 9 / 9.4;
+  border: 2px solid #5c3a14;
+  background: rgba(255, 246, 224, 0.22);
+}
+
+.shogi-rank-side {
+  width: 18px;
+  display: grid;
+  grid-template-rows: repeat(9, 1fr);
+  align-items: center;
+  justify-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c3a14;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+}
+
+.shogi-hoshi {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4a2e10;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.shogi-hoshi.h1 { left: 33.3333%; top: 33.3333%; }
+.shogi-hoshi.h2 { left: 66.6667%; top: 33.3333%; }
+.shogi-hoshi.h3 { left: 33.3333%; top: 66.6667%; }
+.shogi-hoshi.h4 { left: 66.6667%; top: 66.6667%; }
+
+.shogi-sq {
+  position: relative;
+  border: 0;
+  border-right: 1px solid rgba(92, 58, 20, 0.62);
+  border-bottom: 1px solid rgba(92, 58, 20, 0.62);
+  padding: 2px;
+  margin: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.1s ease;
+}
+
+.shogi-sq:nth-of-type(9n) {
+  border-right: 0;
+}
+
+.shogi-sq:nth-of-type(n + 73) {
+  border-bottom: 0;
+}
+
+.shogi-sq.last-move {
+  background-color: rgba(250, 204, 21, 0.42);
+}
+
+.shogi-sq.selected {
+  background-color: rgba(234, 179, 8, 0.56) !important;
+  box-shadow: inset 0 0 0 2.5px #fef08a;
+}
+
+.shogi-sq.in-check {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 25%, rgba(220, 38, 38, 0.35) 100%) !important;
+}
+
+.shogi-sq.drop-target {
+  background-color: rgba(22, 163, 74, 0.16);
+}
+
+.shogi-koma {
+  width: 92%;
+  height: 92%;
+  filter: drop-shadow(0 2px 2px rgba(28, 25, 23, 0.32));
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.12s ease;
+}
+
+.shogi-koma.rotated {
+  transform: rotate(180deg);
+}
+
+.shogi-koma-kanji {
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  font-size: 50px;
+  font-weight: 800;
+}
+
+.shogi-koma-eng {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.shogi-hint-dot {
+  position: absolute;
+  z-index: 3;
+  width: 28%;
+  height: 28%;
+  border-radius: 999px;
+  background: rgba(161, 98, 7, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+.shogi-hint-dot.drop {
+  background: rgba(21, 128, 61, 0.62);
+}
+
+.shogi-hint-ring {
+  position: absolute;
+  z-index: 3;
+  inset: 4%;
+  border-radius: 8px;
+  border: 3px solid #dc2626;
+  pointer-events: none;
+}
+
+.shogi-promo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.shogi-promo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 36px var(--shadow-color);
+}
+
+.shogi-promo-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.shogi-promo-options {
+  display: flex;
+  gap: 12px;
+}
+
+.shogi-promo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.shogi-promo-btn:hover {
+  transform: translateY(-2px);
+  border-color: #a16207;
+}
+
+.shogi-promo-koma {
+  width: 52px;
+  height: 52px;
+}
+
+@media (min-width: 900px) {
+  .shogi-board-wrap,
+  .shogi-komadai {
+    width: min(94vw, 576px);
+  }
+}
+
+@media (max-width: 480px) {
+  .shogi-board-wrap {
+    padding: 5px 4px 6px 6px;
+  }
+  .shogi-file-header,
+  .shogi-rank-side {
+    font-size: 9px;
+  }
+}

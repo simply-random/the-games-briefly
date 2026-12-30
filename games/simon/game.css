@@ -1,0 +1,132 @@
+.simon-board {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.simon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 16px 34px var(--shadow-color));
+}
+
+.simon-pad {
+  cursor: pointer;
+  transition: filter 0.08s ease, opacity 0.08s ease, transform 0.08s ease;
+  transform-origin: 150px 150px;
+  outline: none;
+}
+
+.simon-pad[data-disabled='true'] {
+  cursor: default;
+}
+
+.simon-pad--0 {
+  fill: #16a34a;
+}
+.simon-pad--0[data-lit='true'] {
+  fill: #4ade80;
+  filter: drop-shadow(0 0 16px rgba(74, 222, 128, 0.85));
+}
+
+.simon-pad--1 {
+  fill: #e11d48;
+}
+.simon-pad--1[data-lit='true'] {
+  fill: #fb7185;
+  filter: drop-shadow(0 0 16px rgba(251, 113, 133, 0.85));
+}
+
+.simon-pad--2 {
+  fill: #ca8a04;
+}
+.simon-pad--2[data-lit='true'] {
+  fill: #facc15;
+  filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.85));
+}
+
+.simon-pad--3 {
+  fill: #2563eb;
+}
+.simon-pad--3[data-lit='true'] {
+  fill: #60a5fa;
+  filter: drop-shadow(0 0 16px rgba(96, 165, 250, 0.85));
+}
+
+.simon-pad-label {
+  fill: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.simon-hub {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  border: 4px solid var(--glass-border);
+  box-shadow: 0 8px 24px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  padding: 8px;
+}
+
+.simon-hub-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.simon-hub-round {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.simon-hub-sub {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.simon-status {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--body);
+  min-height: 22px;
+  text-align: center;
+}
+
+.simon-hint {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}

@@ -151,36 +151,63 @@ export function tOptional(key: string): string | undefined {
   return (messages as Record<string, string>)[key];
 }
 
-/** Maps an English game title (as passed to GameShell) to its localized title if available. */
-const ENGLISH_TITLE_TO_KEY: Record<string, MessageKey> = {
-  '2048': 'game.2048.name',
-  'Minesweeper': 'game.minesweeper.name',
-  'Sudoku': 'game.sudoku.name',
-  'Nonogram': 'game.nonogram.name',
-  'Snake': 'game.snake.name',
-  'Blocks': 'game.blocks.name',
-  'Breakout': 'game.breakout.name',
-  'Connect 4': 'game.connect4.name',
-  'Reversi': 'game.reversi.name',
-  'Checkers': 'game.checkers.name',
-  'Mancala': 'game.mancala.name',
-  'Dots & Boxes': 'game.dotsboxes.name',
-  'Gomoku': 'game.gomoku.name',
-  'Ultimate Tic-Tac-Toe': 'game.uttt.name',
-  'Chess': 'game.chess.name',
-  'Hex': 'game.hex.name',
-  'Go': 'game.go.name',
-  "Nine Men's Morris": 'game.morris.name',
-  'Nine Men’s Morris': 'game.morris.name',
-  'Backgammon': 'game.backgammon.name',
-  'Hnefatafl': 'game.hnefatafl.name',
-  'Wordplay': 'game.wordplay.name',
-  'Memory Match': 'game.memory.name',
+/** Maps an English game title (as passed to GameShell) to its game ID if available. */
+const ENGLISH_TITLE_TO_ID: Record<string, string> = {
+  '2048': '2048',
+  'Minesweeper': 'minesweeper',
+  'Sudoku': 'sudoku',
+  'Nonogram': 'nonogram',
+  'Snake': 'snake',
+  'Blocks': 'blocks',
+  'Breakout': 'breakout',
+  'Connect 4': 'connect4',
+  'Reversi': 'reversi',
+  'Checkers': 'checkers',
+  'Mancala': 'mancala',
+  'Dots & Boxes': 'dotsboxes',
+  'Gomoku': 'gomoku',
+  'Ultimate Tic-Tac-Toe': 'uttt',
+  'Chess': 'chess',
+  'Hex': 'hex',
+  'Go': 'go',
+  "Nine Men's Morris": 'morris',
+  'Nine Men’s Morris': 'morris',
+  'Backgammon': 'backgammon',
+  'Hnefatafl': 'hnefatafl',
+  'Wordplay': 'wordplay',
+  'Memory Match': 'memory',
+  'Klondike Solitaire': 'klondike',
+  'FreeCell': 'freecell',
+  'Spider Solitaire': 'spider',
+  'Blackjack': 'blackjack',
+  'Mahjong Solitaire': 'mahjong',
+  'Mastermind': 'mastermind',
+  '15-Puzzle': 'fifteen',
+  'Lights Out': 'lightsout',
+  'KenKen': 'kenken',
+  'Flood-It': 'floodit',
+  'Peg Solitaire': 'pegsolitaire',
+  'Pipes': 'pipes',
+  'Towers of Hanoi': 'hanoi',
+  'Pong': 'pong',
+  'Space Invaders': 'invaders',
+  'Asteroids': 'asteroids',
+  'Simon Says': 'simon',
+  'Yahtzee': 'yahtzee',
+  'Battleship': 'battleship',
+  'Quoridor': 'quoridor',
+  'Xiangqi': 'xiangqi',
+  'Shogi': 'shogi',
 };
 
 export function translateTitle(title: string): string {
-  const key = ENGLISH_TITLE_TO_KEY[title];
-  return key ? t(key) : title;
+  const id = ENGLISH_TITLE_TO_ID[title];
+  return id ? (tOptional(`game.${id}.name`) ?? title) : title;
+}
+
+export function translateHelp(title: string): string | undefined {
+  const id = ENGLISH_TITLE_TO_ID[title];
+  return id ? tOptional(`game.${id}.help`) : undefined;
 }
 
 export function translatePillLabel(label: string): string {
