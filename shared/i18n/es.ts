@@ -5,7 +5,7 @@ export const messages: Messages = {
   'app.title': 'The Games, Briefly',
   'hub.subtitle': 'Solo una partida rápida · {count} juegos sin conexión · Estadísticas y ajustes compartidos',
   'hub.statsSummary': ' · {wins} victorias / {played} jugadas',
-  'hub.footer': '© 2026 simply-random · The Games, Briefly · Colección de juegos PWA 100 % local',
+  'hub.footer': '© 2026 simply-random. Todos los derechos reservados.',
   'hub.group.puzzle': 'Puzles — Números y Cuadrículas',
   'hub.group.card': 'Cartas y Solitario — Barajas Clásicas',
   'hub.group.arcade': 'Arcade — Reflejos y Ritmo',
