@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': '完整 9×9 日本将棋，支持棋子成变以及俘获敌子后的打入规则。',
   'game.shogi.help':
     '先手（下方）先行，棋子尖端指向己方前进方向。\n走入、身处或离开对方底线三行时，多数棋子可选择升变以获得更强走法。\n吃掉的敌方棋子会归入己方持驹（手牌），回合内可打入棋盘上几乎任意空位（同列不可有两枚未升变步兵）。\n将死对方玉将即获胜。在设置中可切换英文标注。',
+
+  // 44 款游戏：主页卡片亮点（3 条，以 \n 分隔）
+  'game.2048.highlights':
+    '4×4 与 5×5 棋盘 · 自定义目标方块\n方向键、WASD 与触屏滑动操作\n支持一步撤回与无尽模式',
+  'game.minesweeper.highlights':
+    '9×9、12×12 与 16×16 棋盘\n首次点击必安全\n支持点击插旗与双击扫雷',
+  'game.sudoku.highlights':
+    '简单、中等与困难题库生成\n自动清理候选笔记与冲突提示\n支持键盘输入与触屏数字键盘',
+  'game.nonogram.highlights':
+    '5×5、8×8 与 10×10 随机题盘\n完成行列自动标 ×\n涂色 / 标 × 切换与纠错检查',
+  'game.snake.highlights':
+    '休闲、标准与极速三档速度\n撞墙或穿墙模式 · 3 种棋盘尺寸\n滑动、方向键与虚拟按键操控',
+  'game.blocks.highlights':
+    '可切换落点虚影与下一方块预览\n自定义起始等级（1–8）\n硬降、踢墙旋转与触屏控制栏',
+  'game.breakout.highlights':
+    '自定义球速、挡板宽度与生命数\n流畅 60fps 画布与护甲砖块\n支持拖拽、鼠标与键盘操控',
+  'game.connect4.highlights':
+    '简单、中等与困难极小极大 AI\n本地双人对战与悔棋功能\n点击棋列或按数字键 1–7 落子',
+  'game.reversi.highlights':
+    '位置评估 AI（简单 / 中等 / 困难）\n本地双人模式与落子提示\n自动过手与占角策略',
+  'game.checkers.highlights':
+    '强制连跳吃子与升王规则\n简单、中等与困难 Alpha-Beta AI\n本地双人模式与悔棋功能',
+  'game.mancala.highlights':
+    '每坑可选 3、4 或 5 颗棋子\n额外回合与对坑吃子规则\n极小极大 AI 与本地双人对战',
+  'game.dotsboxes.highlights':
+    '4×4、5×5 与 6×6 方格棋盘\n识链策略 AI 与双人模式\n精准触控判定与连得分回合',
+  'game.gomoku.highlights':
+    '带星位的 13×13 与 15×15 棋盘\n威胁评分 AI 与双人模式\n五连高亮显示与悔棋支持',
+  'game.uttt.highlights':
+    '高亮显示当前可落子的子棋盘\nAlpha-Beta AI 与双人模式\n2 分钟快节奏战术对决',
+  'game.chess.highlights':
+    '可选执白或执黑对阵 AI 或双人\n王车易位、吃过路兵与升变选择\n将军提醒、吃子记录与悔棋',
+  'game.hex.highlights':
+    '7×7、9×9 与 11×11 菱形六角盘\n可选交换规则（第 2 手互换）\n最短路 AI 与胜路高亮',
+  'game.go.highlights':
+    '9×9、13×13 及桌面端 19×19 全盘\n提子、打劫规则与中国数子计分\n悬停虚影落子、停着与悔棋',
+  'game.morris.highlights':
+    '24 点同心矢量棋盘\n落子、移动与可选飞子阶段\n成三提子规则 · AI 与双人对战',
+  'game.backgammon.highlights':
+    '完整 24 点棋盘、中杠与收子\n实时点数统计与落点高亮\n多步启发式 AI 与双人模式',
+  'game.hnefatafl.highlights':
+    '7×7 Brandubh 与 9×9 Tablut 棋盘\n可选守方或攻方对阵 AI\n夹击吃子与国王四角逃脱',
+  'game.wordplay.highlights':
+    '每日一词与无限自由模式\n困难模式与高对比度配色\n记录连胜次数与累计解题数',
+  'game.memory.highlights':
+    '4×4 轻松与 6×4 挑战棋盘\n可自定义翻牌停留时长\n连击计分与计时器',
+  'game.klondike.highlights':
+    '发 1 张与发 3 张牌库模式\n点击移动、撤回与自动收牌\n步数统计与最佳用时记录',
+  'game.freecell.highlights':
+    '支持多张牌组超级移动\n安全牌自动归位与撤回\n开局即明示全部 52 张牌',
+  'game.spider.highlights':
+    '单花色、双花色与四花色难度\n同花色 K→A 顺子自动消除\n完整撤回栈与得分记录',
+  'game.blackjack.highlights':
+    '6 副牌靴 · 天牌 3:2 赔率\n要牌、停牌、加倍与分牌\n筹码下注与免费重置筹码',
+  'game.mahjong.highlights':
+    '乌龟、金字塔与竞技场三种牌阵\n保证有解发牌与提示功能\n自动死局检测与重新洗牌',
+  'game.fifteen.highlights':
+    '3×3、4×4 与 5×5 可解打乱\n整行/整列多格滑动与方向键\n步数统计与最佳用时计时',
+  'game.lightsout.highlights':
+    '4×4、5×5 与 6×6 可解关卡\n精确标准步数目标与实时提示\n支持重置当前盘或开新局',
+  'game.kenken.highlights':
+    '4×4、5×5 与 6×6 算式笼生成\n草稿笔记、冲突与笼值校验\n键盘输入、提示与计时器',
+  'game.floodit.highlights':
+    '10×10、14×14 与 18×18 色块网格\n点击色板或棋盘格 · 支持撤回\n实时染色进度与剩余步数',
+  'game.pegsolitaire.highlights':
+    '英式（33 孔）与欧式（37 孔）棋盘\n高亮可跳落点与自动跳跃\n完整撤回与中心单子获胜',
+  'game.pipes.highlights':
+    '5×5、7×7 与 9×9 生成树管网\n实时 BFS 发光通电反馈\n右键锁定/固定已解方块',
+  'game.mastermind.highlights':
+    '4 位或 5 位密码 · 6 或 8 种颜色\n可选重复颜色与数字标注\n调色板点击与键盘 1–8 支持',
+  'game.hanoi.highlights':
+    '3 至 8 层圆盘 · 2ⁿ−1 最优步数追踪\n点击柱子或按键盘 1、2、3 移动\n完整撤回栈与清晰分层配色',
+  'game.pong.highlights':
+    '单人对阵 AI（3 档）与本地双人\n击球角度旋球物理与自定义球速\n键盘与触屏/指针拖拽控制',
+  'game.invaders.highlights':
+    '5×11 动画像素外星人编队\n4 座可摧毁掩体与奖励飞碟\n节奏逐波加快与触屏按键',
+  'game.asteroids.highlights':
+    '360° 推进、惯性漂移与画面环绕\n陨石逐级分裂：大 → 中 → 小\n超空间跃迁与移动端按键',
+  'game.simon.highlights':
+    'Web Audio 实时合成音乐按键\n标准与快速档位 · 严格模式\n触控点击或按键 1–4 / Q-W-A-S',
+  'game.yahtzee.highlights':
+    '完整 13 项计分表与奖励分\n实时预览每栏可得分数\n单人冲分或双人轮流对战',
+  'game.battleship.highlights':
+    '手动旋转布阵或一键自动部署\n奇偶搜寻瞄准 AI（3 档难度）\n桌面并排视图与移动端分页',
+  'game.quoridor.highlights':
+    '9×9 棋盘 · 每人 10 块挡板\nBFS 路径封死校验与越子规则\n最短路 AI · 本地双人与悔棋',
+  'game.xiangqi.highlights':
+    '完整规则：楚河汉界、九宫与炮\n传统汉字棋子与英文标注切换\nAlpha-Beta AI（3 档）与本地双人',
+  'game.shogi.highlights':
+    '棋子升变与持驹打入规则\n二步与将死判定 · 汉字/英文切换\nAlpha-Beta AI（3 档）与本地双人',
 };

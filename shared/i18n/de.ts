@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': 'Vollständiges 9×9-Japanisches Schach mit Figurenbeförderung und Wiedereinsetzen geschlagener Figuren.',
   'game.shogi.help':
     'Sente (unten) beginnt; die spitzen Figuren zeigen in ihre Zugrichtung.\nZiehst du in die letzten 3 Reihen des Gegners hinein, darin entlang oder heraus, lassen sich die meisten Figuren für stärkere Züge befördern.\nGeschlagene gegnerische Figuren wandern auf deine Hand (Komadai) und können in deinem Zug fast überall wieder eingesetzt werden (keine zwei unbeförderten Bauern auf derselben Linie).\nSetze den gegnerischen König schachmatt, um zu gewinnen. Englische Beschriftungen gibt es in den Einstellungen.',
+
+  // 44 Games: Hub Card Highlights (3 bullets separated by \n)
+  'game.2048.highlights':
+    '4×4- & 5×5-Gitter · Freie Zielkachel\nPfeiltasten, WASD & Wischgesten\n1-Zug-Rückgängig & Endlosmodus',
+  'game.minesweeper.highlights':
+    '9×9-, 12×12- & 16×16-Spielfelder\nErster Klick ist immer sicher\nTippen für Flaggen & Akkordklick',
+  'game.sudoku.highlights':
+    'Generator für Leicht, Mittel & Schwer\nAuto-Notizen löschen & Konfliktanzeige\nTastatur- & Touch-Ziffernblock',
+  'game.nonogram.highlights':
+    'Generierte 5×5-, 8×8- & 10×10-Gitter\nFertige Reihen automatisch abkreuzen\nFüllen-/Markieren-Modus + Fehlerprüfung',
+  'game.snake.highlights':
+    'Stufen Entspannt, Normal & Schnell\nWände oder Durchgang · 3 Feldgrößen\nWischen, Steuerkreuz & Tastatur',
+  'game.blocks.highlights':
+    'Optionale Geistvorschau & Warteschlange\nFrei wählbares Startlevel (1–8)\nHard Drop, Wall Kicks & Touch-Leiste',
+  'game.breakout.highlights':
+    'Balltempo, Schlägerbreite & Leben wählbar\nFlüssiges 60-fps-Canvas + Panzersteine\nZiehen, Maus- & Tastatursteuerung',
+  'game.connect4.highlights':
+    'Minimax-KI (Leicht, Mittel & Schwer)\n2-Spieler lokal + Zug zurücknehmen\nSpalten klicken/tippen oder 1–7 drücken',
+  'game.reversi.highlights':
+    'Positions-KI (Leicht / Mittel / Schwer)\n2-Spieler lokal + Zughinweise\nAutomatisches Passen & Eckenstrategie',
+  'game.checkers.highlights':
+    'Mehrfach-Schlagzwang & Damenumwandlung\nAlpha-Beta-KI (Leicht, Mittel & Schwer)\n2-Spieler lokal + Zug zurücknehmen',
+  'game.mancala.highlights':
+    '3, 4 oder 5 Steine pro Mulde\nFreizüge & Schlagen gegenüber\nMinimax-KI + 2-Spieler lokal',
+  'game.dotsboxes.highlights':
+    '4×4-, 5×5- & 6×6-Kästchengitter\nKettenstarke KI + 2-Spieler-Modus\nPräzise Touch-Trefferzonen & Bonuszüge',
+  'game.gomoku.highlights':
+    '13×13- & 15×15-Bretter mit Sternpunkten\nBedrohungs-KI + 2-Spieler-Modus\nMarkierte Gewinnreihe & Rückgängig',
+  'game.uttt.highlights':
+    'Aktives Zielbrett wird hervorgehoben\nAlpha-Beta-KI + 2-Spieler-Modus\nFlotte 2-Minuten-Taktikduelle',
+  'game.chess.highlights':
+    'Weiß oder Schwarz gegen KI oder 2P\nRochade, En passant & Umwandlungswahl\nSchachwarnung, geschlagene Figuren & Undo',
+  'game.hex.highlights':
+    '7×7-, 9×9- & 11×11-Rauten-Hexgitter\nOptionale Kuchenregel (Zug-2-Tausch)\nKürzester-Pfad-KI + Siegespfad-Anzeige',
+  'game.go.highlights':
+    '9×9, 13×13 & volles 19×19 am Desktop\nSchlagen, Ko-Regel & chinesische Wertung\nVorschau-Stein, Passen & Rückgängig',
+  'game.morris.highlights':
+    'Konzentrisches 24-Punkte-SVG-Brett\nSetz-, Schiebe- & optionale Sprungphase\nMühle-Schlagregeln + KI & 2-Spieler',
+  'game.backgammon.highlights':
+    'Volles 24-Punkte-Brett, Bar & Auswürfeln\nLive-Pip-Zähler & markierte Zielfelder\nMehrzug-Heuristik-KI + 2-Spieler',
+  'game.hnefatafl.highlights':
+    '7×7-Brandubh- & 9×9-Tablut-Bretter\nVerteidiger oder Angreifer gegen KI\nEinklammern & Flucht in die Ecken',
+  'game.wordplay.highlights':
+    'Tageswort + unbegrenztes Freies Spiel\nSchwerer Modus & Kontrastfarben\nZählt Siegesserien & gelöste Wörter',
+  'game.memory.highlights':
+    '4×4 Entspannt & 6×4 Herausforderung\nAnpassbare Karten-Einblendzeit\nSerien-Kombo-Punkte & Stoppuhr',
+  'game.klondike.highlights':
+    '1-Karten- & 3-Karten-Ziehmodus\nTippen zum Ziehen, Undo & Auto-Abschluss\nZugzähler & Bestzeit-Tracking',
+  'game.freecell.highlights':
+    'Supermove für Mehrkarten-Stapel\nSicheres Auto-Ablegen & Rückgängig\nAlle 52 Karten ab Zug 1 sichtbar',
+  'game.spider.highlights':
+    '1-Farben-, 2-Farben- & 4-Farben-Modus\nAuto-Abbau von K→A-Folgen einer Farbe\nVoller Undo-Verlauf & Punktezählung',
+  'game.blackjack.highlights':
+    '6-Deck-Schuh · Natural zahlt 3:2\nHit, Stand, Double Down & Split\nJetons setzen & Gratis-Nachladen',
+  'game.mahjong.highlights':
+    'Layouts Schildkröte, Pyramide & Arena\nGarantiert lösbare Partien + Hinweis\nAuto-Sackgassen-Erkennung & Mischen',
+  'game.fifteen.highlights':
+    'Lösbare 3×3-, 4×4- & 5×5-Mischungen\nMehrkachel-Verschiebung + Pfeiltasten\nZugzähler & Bestzeit-Timer',
+  'game.lightsout.highlights':
+    'Lösbare 4×4-, 5×5- & 6×6-Bretter\nExaktes Par-Ziel & Live-Hinweis\nBrett zurücksetzen oder neues Rätsel',
+  'game.kenken.highlights':
+    '4×4-, 5×5- & 6×6-Käfig-Generator\nBleistiftnotizen, Konflikt- & Käfigprüfung\nTastatureingabe, Hinweis & Timer',
+  'game.floodit.highlights':
+    '10×10-, 14×14- & 18×18-Farbgitter\nFarbfelder oder Kacheln tippen + Undo\nLive-Füllstand in % & Zuglimit',
+  'game.pegsolitaire.highlights':
+    'Englisches (33) & Europäisches (37) Brett\nMarkierte Sprungziele & Auto-Sprung\nVoller Undo-Verlauf & Sieg in der Mitte',
+  'game.pipes.highlights':
+    '5×5-, 7×7- & 9×9-Spannbaum-Gitter\nLeuchtender Live-Stromfluss per BFS\nRechtsklick zum Fixieren gelöster Teile',
+  'game.mastermind.highlights':
+    '4er- oder 5er-Codes · 6 oder 8 Farben\nDuplikate umschaltbar & Ziffern-Labels\nFarbpalette + Tastatur 1–8',
+  'game.hanoi.highlights':
+    '3 bis 8 Scheiben · Optimalziel 2ⁿ−1\nStäbe tippen oder Tasten 1, 2, 3\nVoller Undo-Verlauf & klare Farben',
+  'game.pong.highlights':
+    '1P gegen KI (3 Stufen) & 2P lokal\nAbprallwinkel-Spin & wählbares Tempo\nTastatur + Touch-/Maus-Ziehen',
+  'game.invaders.highlights':
+    'Animierte 5×11-Pixel-Alienwellen\n4 zerstörbare Schilde & Bonus-UFOs\nSteigendes Tempo + Touch-Steuerung',
+  'game.asteroids.highlights':
+    '360°-Schub, Trägheit & Randdurchgang\nGroße → Mittlere → Kleine Brocken\nHyperraum-Sprung + Mobil-Tasten',
+  'game.simon.highlights':
+    'Synthetisierte Web-Audio-Klangfelder\nNormal & Schnell + Strikter Modus\nFelder tippen oder 1–4 / Q-W-A-S',
+  'game.yahtzee.highlights':
+    'Voller 13-Kategorien-Block + Boni\nLive-Vorschau möglicher Punkte\nSolo-Highscore oder 2P lokal',
+  'game.battleship.highlights':
+    'Manuell drehen/setzen oder Auto-Setzen\nJagd-&-Ziel-Paritäts-KI (3 Stufen)\nDesktop nebeneinander & Mobil-Tabs',
+  'game.quoridor.highlights':
+    '9×9-Brett · 10 Wände pro Spieler\nBFS-Pfadschutzprüfung & Überspringen\nKürzester-Pfad-KI + 2P lokal & Undo',
+  'game.xiangqi.highlights':
+    'Volle Regeln: Fluss, Paläste & Kanonen\nTraditionelle Hanzi + Englisch umschaltbar\nAlpha-Beta-KI (3 Stufen) & 2P lokal',
+  'game.shogi.highlights':
+    'Beförderungen & Komadai-Wiedereinsatz\nNifu- & Mattregeln + Kanji/EN\nAlpha-Beta-KI (3 Stufen) & 2P lokal',
 };

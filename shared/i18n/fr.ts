@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': 'Échecs japonais complets en 9×9 avec promotions de pièces et parachutage des pièces capturées.',
   'game.shogi.help':
     'Sente (en bas) commence ; la pointe des pièces indique leur sens d’avancée.\nEntrer, se déplacer ou sortir des 3 dernières rangées adverses permet de promouvoir la plupart des pièces.\nLes pièces ennemies capturées rejoignent votre Main (Komadai) et peuvent être parachutées sur presque toute case libre à votre tour (pas deux pions non promus sur la même colonne).\nMettez le Roi adverse échec et mat pour gagner. Les libellés en anglais sont réglables dans les Paramètres.',
+
+  // 44 Games: Hub Card Highlights (3 bullets separated by \n)
+  'game.2048.highlights':
+    'Grilles 4×4 & 5×5 · Tuile cible réglable\nFlèches clavier, WASD & glissement tactile\nAnnulation 1 coup & mode infini',
+  'game.minesweeper.highlights':
+    'Plateaux 9×9, 12×12 & 16×16\nPremier clic toujours sûr\nDrapeau au toucher & clic simultané',
+  'game.sudoku.highlights':
+    'Générateur Facile, Moyen & Difficile\nEffacement auto des notes & conflits\nPavé numérique clavier & tactile',
+  'game.nonogram.highlights':
+    'Grilles générées 5×5, 8×8 & 10×10\nLignes terminées barrées automatiquement\nMode Remplir / Marquer × + vérification',
+  'game.snake.highlights':
+    'Vitesses Détente, Normale & Rapide\nMurs ou traversée · 3 tailles de grille\nGlissement, croix directionnelle & clavier',
+  'game.blocks.highlights':
+    'Aperçu fantôme & file suivante en option\nNiveau de départ personnalisé (1–8)\nChute directe, wall kicks & barre tactile',
+  'game.breakout.highlights':
+    'Vitesse, raquette & vies personnalisables\nCanvas fluide 60 fps + briques blindées\nGlissement, souris & clavier',
+  'game.connect4.highlights':
+    'IA minimax Facile, Moyen & Difficile\nMode 2 joueurs local + annuler le coup\nClic/toucher colonne ou touches 1–7',
+  'game.reversi.highlights':
+    'IA positionnelle (Facile / Moyen / Difficile)\nMode 2 joueurs local + coups suggérés\nPasse automatique & stratégie de coins',
+  'game.checkers.highlights':
+    'Rafles obligatoires & passage en dame\nIA alpha-bêta Facile, Moyen & Difficile\nMode 2 joueurs local + annuler le coup',
+  'game.mancala.highlights':
+    '3, 4 ou 5 graines par trou\nTours gratuits & captures opposées\nIA minimax + mode 2 joueurs local',
+  'game.dotsboxes.highlights':
+    'Grilles de 4×4, 5×5 & 6×6 cases\nIA experte en chaînes + mode 2 joueurs\nZones tactiles précises & tours bonus',
+  'game.gomoku.highlights':
+    'Plateaux 13×13 & 15×15 avec hoshis\nIA évaluant les menaces + mode 2 joueurs\nLigne gagnante surlignée & annulation',
+  'game.uttt.highlights':
+    'Mise en évidence de la grille active\nIA alpha-bêta + mode 2 joueurs\nDuels tactiques rapides en 2 minutes',
+  'game.chess.highlights':
+    'Jouez Blancs ou Noirs contre IA ou 2J\nRoque, en passant & choix de promotion\nAlertes d’échec, captures & annulation',
+  'game.hex.highlights':
+    'Grilles losanges 7×7, 9×9 & 11×11\nRègle du gâteau en option (échange tour 2)\nIA plus court chemin + chemin gagnant',
+  'game.go.highlights':
+    '9×9, 13×13 & grand 19×19 sur ordinateur\nCaptures, règle du Ko & score chinois\nPierre fantôme, passer & annuler',
+  'game.morris.highlights':
+    'Plateau SVG concentrique à 24 points\nPose, glissement & saut en option\nCaptures par moulin + IA & 2 joueurs',
+  'game.backgammon.highlights':
+    'Plateau complet 24 flèches, barre & sortie\nCompteur de pips & cibles surlignées\nIA heuristique multi-coups + 2 joueurs',
+  'game.hnefatafl.highlights':
+    'Plateaux Brandubh 7×7 & Tablut 9×9\nDéfenseurs ou Attaquants contre l’IA\nCaptures en tenaille & fuite aux coins',
+  'game.wordplay.highlights':
+    'Mot du jour + Jeu libre illimité\nMode Difficile & contraste élevé\nSuivi des séries & mots trouvés',
+  'game.memory.highlights':
+    'Grilles 4×4 Détente & 6×4 Défi\nDurée d’aperçu des cartes réglable\nScore combo en série & chronomètre',
+  'game.klondike.highlights':
+    'Modes pioche 1 carte & pioche 3 cartes\nDéplacement au toucher, annul. & auto-fin\nCompteur de coups & meilleur temps',
+  'game.freecell.highlights':
+    'Super-déplacement de piles multiples\nMontée auto sûre aux fondations & annul.\nLes 52 cartes visibles dès le tour 1',
+  'game.spider.highlights':
+    'Difficultés 1, 2 & 4 couleurs\nRetrait auto des suites Roi→As unies\nHistorique d’annulation complet & score',
+  'game.blackjack.highlights':
+    'Sabot de 6 jeux · Blackjack payé 3:2\nTirer, Rester, Doubler & Séparer\nMises en jetons & recharge gratuite',
+  'game.mahjong.highlights':
+    'Dispositions Tortue, Pyramide & Arène\nDonnes garanties solubles + Indice\nDétection de blocage & Mélange',
+  'game.fifteen.highlights':
+    'Mélanges solubles 3×3, 4×4 & 5×5\nGlissement multi-tuiles + flèches clavier\nCompteur de coups & meilleur temps',
+  'game.lightsout.highlights':
+    'Plateaux solubles 4×4, 5×5 & 6×6\nObjectif Par exact & Indice en direct\nRéinitialiser ou lancer un nouveau défi',
+  'game.kenken.highlights':
+    'Générateur de cages 4×4, 5×5 & 6×6\nNotes crayon, détection conflits & cages\nSaisie clavier, Indice & chronomètre',
+  'game.floodit.highlights':
+    'Grilles couleur 10×10, 14×14 & 18×18\nPalette ou cases au toucher + Annuler\n% inondé en direct & budget de coups',
+  'game.pegsolitaire.highlights':
+    'Plateaux Anglais (33) & Européen (37)\nCibles de saut surlignées & saut auto\nAnnulation complète & victoire au centre',
+  'game.pipes.highlights':
+    'Grilles arbre couvrant 5×5, 7×7 & 9×9\nFlux lumineux en temps réel par BFS\nClic droit pour verrouiller les tuiles',
+  'game.mastermind.highlights':
+    'Codes de 4 ou 5 pions · 6 ou 8 couleurs\nDoublons en option & libellés chiffrés\nPalette au clic + touches clavier 1–8',
+  'game.hanoi.highlights':
+    '3 à 8 disques · Suivi optimal 2ⁿ−1\nTouchez les tiges ou touches 1, 2, 3\nAnnulation complète & couleurs nettes',
+  'game.pong.highlights':
+    '1J contre IA (3 niveaux) & 2J local\nEffets d’angle & vitesse personnalisable\nClavier + glissement tactile/souris',
+  'game.invaders.highlights':
+    'Vagues d’aliens pixelisés animés 5×11\n4 boucliers destructibles & OVNI bonus\nRythme croissant + contrôles tactiles',
+  'game.asteroids.highlights':
+    'Poussée 360°, inertie & traversée d’écran\nDivision Grand → Moyen → Petit rocher\nHyperespace + boutons mobiles',
+  'game.simon.highlights':
+    'Touches musicales synthétisées Web Audio\nVitesses Normale & Rapide + Mode Strict\nToucher ou clavier 1–4 / Q-W-A-S',
+  'game.yahtzee.highlights':
+    'Feuille complète 13 catégories + bonus\nAperçu en direct des points possibles\nMeilleur score solo ou 2J local',
+  'game.battleship.highlights':
+    'Pose/rotation manuelle ou Placement auto\nIA chasse-et-cible à parité (3 niveaux)\nCôte à côte desktop & onglets mobiles',
+  'game.quoridor.highlights':
+    'Plateau 9×9 · 10 murs par joueur\nValidation de chemin BFS & sauts\nIA plus court chemin + 2J local & Annuler',
+  'game.xiangqi.highlights':
+    'Règles complètes : Rivière, Palais & Canons\nHanzi traditionnels + option anglais\nIA alpha-bêta (3 niveaux) & 2J local',
+  'game.shogi.highlights':
+    'Promotions & parachutages du Komadai\nRègles Nifu & mat + Kanji/EN\nIA alpha-bêta (3 niveaux) & 2J local',
 };

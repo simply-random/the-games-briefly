@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': 'Xadrez Japonês 9×9 completo com promoção de peças e captura/reentrada das peças em mão.',
   'game.shogi.help':
     'Sente (embaixo) joga primeiro; as peças pontiagudas apontam na direção em que avançam.\nMover para dentro, dentro ou para fora das 3 últimas fileiras do oponente permite promover a maioria das peças para movimentos mais fortes.\nPeças inimigas capturadas vão para sua Mão (Komadai) e podem ser recolocadas em quase qualquer casa vazia na sua vez (sem dois peões não promovidos na mesma coluna).\nDê xeque-mate no Rei adversário para vencer. Ative rótulos em inglês nas Configurações.',
+
+  // 44 Jogos: Destaques dos cards no hub (3 itens separados por \n)
+  'game.2048.highlights':
+    'Grades 4×4 e 5×5 · Peça-alvo personalizada\nSetas do teclado, WASD e deslizar na tela\nDesfazer 1 passo e modo infinito',
+  'game.minesweeper.highlights':
+    'Tabuleiros 9×9, 12×12 e 16×16\nO primeiro clique é sempre seguro\nToque para bandeira e clique duplo (chord)',
+  'game.sudoku.highlights':
+    'Gerador Fácil, Médio e Difícil\nLimpeza automática de notas e alertas de conflito\nTeclado físico e teclado numérico tátil',
+  'game.nonogram.highlights':
+    'Grades geradas 5×5, 8×8 e 10×10\nMarca × automaticamente em linhas completas\nModo Preencher / Marcar × + verificação de erros',
+  'game.snake.highlights':
+    'Velocidades Lenta, Normal e Rápida\nParedes ou travessia · 3 tamanhos de grade\nDeslizar, D-pad e controle pelo teclado',
+  'game.blocks.highlights':
+    'Prévia fantasma e fila de próximas peças\nNível inicial personalizável (1–8)\nQueda rápida, wall kicks e barra tátil',
+  'game.breakout.highlights':
+    'Velocidade da bola, raquete e vidas ajustáveis\nCanvas fluido a 60fps + blocos blindados\nControle por arraste, mouse e teclado',
+  'game.connect4.highlights':
+    'IA minimax Fácil, Média e Difícil\nModo 2 Jogadores local + desfazer jogada\nClique/toque nas colunas ou pressione 1–7',
+  'game.reversi.highlights':
+    'IA posicional (Fácil / Média / Difícil)\nModo 2 Jogadores local + dicas de jogada\nPassagem automática e estratégia de cantos',
+  'game.checkers.highlights':
+    'Capturas múltiplas obrigatórias e coroação\nIA alfa-beta Fácil, Média e Difícil\nModo 2 Jogadores local + desfazer jogada',
+  'game.mancala.highlights':
+    '3, 4 ou 5 pedras por cavidade\nTurnos extras e capturas na casa oposta\nIA minimax + modo 2 Jogadores local',
+  'game.dotsboxes.highlights':
+    'Grades de 4×4, 5×5 e 6×6 quadrados\nIA ciente de cadeias + modo 2 Jogadores\nÁreas de toque precisas e turnos bônus',
+  'game.gomoku.highlights':
+    'Tabuleiros 13×13 e 15×15 com pontos estrela\nIA por pontuação de ameaças + 2 Jogadores\nDestaque da linha vencedora e desfazer',
+  'game.uttt.highlights':
+    'Destaque do subtabuleiro ativo\nIA alfa-beta + modo 2 Jogadores\nDuelos táticos rápidos de 2 minutos',
+  'game.chess.highlights':
+    'Jogue de Brancas ou Pretas vs. IA ou 2J\nRoque, en passant e escolha de promoção\nAlertas de xeque, peças capturadas e desfazer',
+  'game.hex.highlights':
+    'Grades hexagonais 7×7, 9×9 e 11×11\nRegra da Torta opcional (troca no 2º turno)\nIA de menor caminho + destaque da rota vencedora',
+  'game.go.highlights':
+    '9×9, 13×13 e 19×19 completo no desktop\nCapturas, regra do Ko e pontuação chinesa\nPrévia da pedra ao passar, passar vez e desfazer',
+  'game.morris.highlights':
+    'Tabuleiro SVG concêntrico de 24 pontos\nFases de colocação, deslize e voo opcional\nCaptura por moinho + IA e 2 Jogadores',
+  'game.backgammon.highlights':
+    'Tabuleiro completo de 24 pontas, barra e saída\nContagem de pips ao vivo e alvos destacados\nIA heurística multimovimento + 2 Jogadores',
+  'game.hnefatafl.highlights':
+    'Tabuleiros Brandubh 7×7 e Tablut 9×9\nJogue como Defensores ou Atacantes vs. IA\nCapturas por cerco e fuga pelos cantos',
+  'game.wordplay.highlights':
+    'Palavra do dia + Jogo Livre ilimitado\nModo Difícil e cores de alto contraste\nRegistra sequências e total de vitórias',
+  'game.memory.highlights':
+    'Tabuleiros 4×4 Relaxado e 6×4 Desafio\nTempo personalizável de visualização das cartas\nPontuação por combo de acertos e cronômetro',
+  'game.klondike.highlights':
+    'Modos Comprar 1 e Comprar 3 cartas\nToque para mover, desfazer e autocompletar\nContador de jogadas e melhor tempo',
+  'game.freecell.highlights':
+    'Suporte a supermovimento de pilhas de cartas\nEnvio seguro automático às fundações e desfazer\nTodas as 52 cartas visíveis desde o 1º turno',
+  'game.spider.highlights':
+    'Dificuldades de 1, 2 e 4 naipes\nLimpa automaticamente sequências K→A do mesmo naipe\nDesfazer completo e registro de pontuação',
+  'game.blackjack.highlights':
+    'Sapata de 6 baralhos · Pagamento natural 3:2\nPedir, Parar, Dobrar e Dividir\nApostas com fichas e recarga grátis de saldo',
+  'game.mahjong.highlights':
+    'Layouts Tartaruga, Pirâmide e Arena\nDistribuições sempre solucionáveis + Dica\nDetecção de bloqueio e Embaralhar',
+  'game.fifteen.highlights':
+    'Embaralhamentos solucionáveis 3×3, 4×4 e 5×5\nDeslize múltiplo em linha/coluna + setas\nContador de movimentos e melhor tempo',
+  'game.lightsout.highlights':
+    'Tabuleiros solucionáveis 4×4, 5×5 e 6×6\nMeta exata de Par e Dica em tempo real\nReiniciar tabuleiro ou gerar novo desafio',
+  'game.kenken.highlights':
+    'Gerador de grades 4×4, 5×5 e 6×6 com gaiolas\nNotas a lápis, verificação de conflitos e gaiolas\nEntrada por teclado, Dica e cronômetro',
+  'game.floodit.highlights':
+    'Grades coloridas 10×10, 14×14 e 18×18\nToque nas amostras ou células + Desfazer\nPorcentagem inundada ao vivo e limite de jogadas',
+  'game.pegsolitaire.highlights':
+    'Tabuleiros Inglês (33) e Europeu (37)\nDestaque de saltos válidos e salto automático\nDesfazer completo e vitória no pino central',
+  'game.pipes.highlights':
+    'Grades 5×5, 7×7 e 9×9 por árvore geradora\nFluxo de energia brilhante em tempo real (BFS)\nClique direito para travar peças resolvidas',
+  'game.mastermind.highlights':
+    'Códigos de 4 ou 5 pinos · 6 ou 8 cores\nOpção de cores repetidas e rótulos numéricos\nClique na paleta + suporte às teclas 1–8',
+  'game.hanoi.highlights':
+    '3 a 8 discos · Meta ótima de 2ⁿ−1 jogadas\nToque nos pinos ou pressione as teclas 1, 2, 3\nDesfazer completo e discos em cores nítidas',
+  'game.pong.highlights':
+    '1J vs. IA (3 níveis) e 2J Local\nFísica de efeito angular e velocidade ajustável\nTeclado + arraste por toque ou ponteiro',
+  'game.invaders.highlights':
+    'Ondas de alienígenas pixelados 5×11 animados\n4 escudos destrutíveis e OVNIs bônus\nRitmo crescente + controles táteis',
+  'game.asteroids.highlights':
+    'Propulsão 360°, inércia e travessia de tela\nRochas se dividem: Grande → Média → Pequena\nSalto hiperespacial + botões móveis',
+  'game.simon.highlights':
+    'Botões musicais sintetizados com Web Audio\nVelocidades Normal e Rápida + Modo Estrito\nToque nos pads ou teclas 1–4 / Q-W-A-S',
+  'game.yahtzee.highlights':
+    'Cartela completa de 13 categorias + bônus\nPrévia ao vivo da pontuação potencial\nRecorde solo ou 2J passando o dispositivo',
+  'game.battleship.highlights':
+    'Rotacione/posicione manualmente ou Auto-Posicionar\nIA de busca e caça por paridade (3 níveis)\nLado a lado no desktop e abas no celular',
+  'game.quoridor.highlights':
+    'Tabuleiro 9×9 · 10 paredes por jogador\nValidação de caminho seguro (BFS) e saltos\nIA de menor caminho + 2J Local e Desfazer',
+  'game.xiangqi.highlights':
+    'Regras completas: Rio, Palácios e Canhões\nCaracteres Hanzi tradicionais + rótulos em inglês\nIA alfa-beta (3 níveis) e 2J Local',
+  'game.shogi.highlights':
+    'Promoções e reentrada de peças do Komadai\nRegras de Nifu e xeque-mate + Kanji/EN\nIA alfa-beta (3 níveis) e 2J Local',
 };

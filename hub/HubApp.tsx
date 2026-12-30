@@ -199,6 +199,7 @@ export function HubApp() {
     const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
     const gameBadge = tOptional(`game.${game.id}.badge`) ?? game.badge;
     const gameTagline = tOptional(`game.${game.id}.tagline`) ?? game.tagline;
+    const gameHighlights = tOptional(`game.${game.id}.highlights`)?.split('\n') ?? game.highlights;
     const isFav = favSet.has(game.id);
     const isCompact = viewMode === 'compact';
 
@@ -251,7 +252,7 @@ export function HubApp() {
           <>
             <p>{gameTagline}</p>
             <ul className="hub-highlights">
-              {game.highlights.map((h) => (
+              {gameHighlights.map((h) => (
                 <li key={h}>{h}</li>
               ))}
             </ul>

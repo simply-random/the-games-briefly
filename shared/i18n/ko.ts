@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': '기물 승급과 잡은 말 다시 놓기를 완벽 지원하는 정통 9×9 일본 장기.',
   'game.shogi.help':
     '선수(아래쪽)가 먼저 두며, 뾰족한 기물 끝이 전진 방향을 가리킵니다.\n상대 진영 끝 3줄로 들어가거나 그 안에서 이동·이탈할 때 대부분의 기물을 승급(나리)해 강화할 수 있습니다.\n잡은 상대 기물은 내 보유 말(코마다이)이 되어 내 차례에 거의 모든 빈칸에 다시 놓을 수 있습니다(같은 줄 이보 금지).\n상대 왕을 체크메이트하면 승리합니다. 설정에서 영문 라벨을 켤 수 있습니다.',
+
+  // 44 Games: Hub Card Highlights (3 bullets separated by \n)
+  'game.2048.highlights':
+    '4×4·5×5 보드 · 목표 타일 설정\n방향키·WASD·터치 스와이프 지원\n1수 되돌리기 & 무한 모드',
+  'game.minesweeper.highlights':
+    '9×9·12×12·16×16 보드 지원\n첫 클릭은 항상 안전\n탭 깃발 꽂기 & 코드 클릭 지원',
+  'game.sudoku.highlights':
+    '쉬움·보통·어려움 자동 생성\n메모 자동 지우기 & 충돌 표시 설정\n키보드 & 터치 숫자 패드',
+  'game.nonogram.highlights':
+    '5×5·8×8·10×10 퍼즐 자동 생성\n완성된 줄 자동 × 표시\n채우기 / × 표시 모드 + 실수 체크',
+  'game.snake.highlights':
+    '여유·보통·빠름 3단계 속도\n벽 충돌/반대편 통과 · 3가지 맵 크기\n스와이프·방향패드·키보드 조작',
+  'game.blocks.highlights':
+    '고스트 미리보기 & 다음 블록 표시\n시작 레벨 설정 (1–8)\n하드 드롭·벽 차기 & 터치 바',
+  'game.breakout.highlights':
+    '공 속도·패들 너비·목숨 커스텀\n부드러운 60fps 캔버스 + 강화 벽돌\n드래그·마우스·키보드 조작',
+  'game.connect4.highlights':
+    '쉬움·보통·어려움 미니맥스 AI\n2인 로컬 대전 + 무르기\n열 클릭/탭 또는 1–7 키 입력',
+  'game.reversi.highlights':
+    '위치 평가 AI (쉬움 / 보통 / 어려움)\n2인 로컬 모드 + 착수 힌트\n자동 패스 & 모서리 전략',
+  'game.checkers.highlights':
+    '강제 연속 점프 & 킹 승급\n쉬움·보통·어려움 알파-베타 AI\n2인 로컬 모드 + 무르기',
+  'game.mancala.highlights':
+    '구멍당 돌 3·4·5개 선택\n추가 턴 & 맞은편 돌 포획 규칙\n미니맥스 AI + 2인 로컬 대전',
+  'game.dotsboxes.highlights':
+    '4×4·5×5·6×6 박스 그리드\n연쇄 계산 AI + 2인 모드\n정확한 터치 판정 & 보너스 턴',
+  'game.gomoku.highlights':
+    '화점 포함 13×13·15×15 바둑판\n위협 평가 AI + 2인 모드\n승리 라인 강조 표시 & 무르기',
+  'game.uttt.highlights':
+    '착수 가능한 보드 하이라이트\n알파-베타 AI + 2인 모드\n빠른 2분 전술 대결',
+  'game.chess.highlights':
+    '백/흑 선택 AI 대전 & 2인 모드\n캐슬링·앙파상·프로모션 선택\n체크 알림·잡은 기물 표시 & 무르기',
+  'game.hex.highlights':
+    '7×7·9×9·11×11 마름모 육각 보드\n파이 규칙(2수째 교체) 선택\n최단 경로 AI + 승리 경로 강조',
+  'game.go.highlights':
+    '9×9·13×13 & 데스크톱 19×19 바둑판\n따내기·패 규칙 & 중국식 계가\n착수 미리보기·패스 & 무르기',
+  'game.morris.highlights':
+    '24교점 동심 사각형 SVG 보드\n배치·이동 & 플라잉(선택) 단계\n밀 포획 규칙 + AI & 2인 대전',
+  'game.backgammon.highlights':
+    '24포인트·바·베어오프 완벽 지원\n실시간 핍 카운트 & 이동 위치 표시\n다수 예측 AI + 2인 대전',
+  'game.hnefatafl.highlights':
+    '7×7 브란두브 & 9×9 타블루트 보드\n수비군/공격군 선택 AI 대전\n양쪽 포위 잡기 & 모서리 탈출',
+  'game.wordplay.highlights':
+    '오늘의 단어 + 무제한 자유 플레이\n하드 모드 & 고대비 색상\n연승 기록 & 해결 횟수 추적',
+  'game.memory.highlights':
+    '4×4 여유 & 6×4 챌린지 보드\n카드 확인 시간 커스텀 설정\n연속 콤보 점수 & 타이머',
+  'game.klondike.highlights':
+    '1장 뽑기 & 3장 뽑기 모드\n탭 이동·되돌리기·자동 완성\n이동 횟수 & 최고 기록 추적',
+  'game.freecell.highlights':
+    '여러 장 동시 이동(슈퍼무브) 지원\n안전한 홈 셀 자동 이동 & 되돌리기\n첫 턴부터 52장 전체 공개',
+  'game.spider.highlights':
+    '1무늬·2무늬·4무늬 난이도\n같은 무늬 K→A 완성 시 자동 제거\n전체 되돌리기 & 점수 기록',
+  'game.blackjack.highlights':
+    '6덱 슈 · 내추럴 3:2 배당\n히트·스탠드·더블 다운·스플릿\n칩 베팅 & 무료 잔액 리필',
+  'game.mahjong.highlights':
+    '거북이·피라미드·아레나 배열\n해결 보장 패 분배 + 힌트\n진행 불가 자동 감지 & 섞기',
+  'game.fifteen.highlights':
+    '해결 가능한 3×3·4×4·5×5 셔플\n행/열 다중 슬라이드 + 방향키\n이동 횟수 & 최고 기록 타이머',
+  'game.lightsout.highlights':
+    '해결 가능한 4×4·5×5·6×6 보드\n정확한 기준 수(Par) & 실시간 힌트\n보드 초기화 & 새 퍼즐 생성',
+  'game.kenken.highlights':
+    '4×4·5×5·6×6 케이지 자동 생성\n연필 메모·충돌 및 연산 검사\n키보드 입력·힌트 & 타이머',
+  'game.floodit.highlights':
+    '10×10·14×14·18×18 컬러 보드\n색상 버튼/칸 직접 탭 + 되돌리기\n실시간 점령률(%) & 남은 횟수',
+  'game.pegsolitaire.highlights':
+    '영국식(33) & 유럽식(37) 보드\n점프 위치 하이라이트 & 자동 점프\n전체 되돌리기 & 중앙 1개 승리',
+  'game.pipes.highlights':
+    '5×5·7×7·9×9 신장 트리 그리드\n실시간 전력 흐름 발광 표시\n우클릭으로 완료 타일 고정',
+  'game.mastermind.highlights':
+    '4·5칸 암호 · 6색 또는 8색\n중복 허용 설정 & 숫자 라벨\n팔레트 클릭 + 1–8 키 입력',
+  'game.hanoi.highlights':
+    '원반 3–8개 · 최적 2ⁿ−1 수 표시\n기둥 탭 또는 1·2·3 키 조작\n전체 되돌리기 & 선명한 원반 색상',
+  'game.pong.highlights':
+    '1인 vs AI (3단계) & 2인 로컬\n각도 스핀 물리 & 속도 커스텀\n키보드 + 터치/포인터 드래그',
+  'game.invaders.highlights':
+    '5×11 픽셀 외계인 웨이브\n파괴 가능한 방어막 4개 & 보너스 UFO\n점점 빨라지는 템포 + 터치 조작',
+  'game.asteroids.highlights':
+    '360° 추진·관성 & 화면 끝 연결\n대 → 중 → 소 소행성 분열\n하이퍼스페이스 워프 + 모바일 버튼',
+  'game.simon.highlights':
+    'Web Audio 합성 사운드 패드\n보통·빠름 속도 + 엄격 모드\n패드 탭 또는 1–4 / Q-W-A-S 키',
+  'game.yahtzee.highlights':
+    '전체 13항목 점수표 + 보너스\n예상 점수 실시간 미리보기\n솔로 최고 점수 & 2인 로컬 대전',
+  'game.battleship.highlights':
+    '수동 회전 배치 & 자동 배치 지원\n탐색·추격 AI (3단계 난이도)\n데스크톱 병렬 화면 & 모바일 탭',
+  'game.quoridor.highlights':
+    '9×9 보드 · 플레이어당 벽 10개\nBFS 경로 안전 검증 & 뛰어넘기\n최단 경로 AI + 2인 로컬 & 무르기',
+  'game.xiangqi.highlights':
+    '초하한계·궁성·포 정통 규칙 완벽 구현\n전통 한자 & 영문 표기 전환\n알파-베타 AI (3단계) & 2인 로컬',
+  'game.shogi.highlights':
+    '승급(나리) & 잡은 말 다시 놓기 지원\n이보 금지·체크메이트 + 한자/영문\n알파-베타 AI (3단계) & 2인 로컬',
 };

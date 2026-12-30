@@ -384,6 +384,96 @@ export const messages = {
   'game.shogi.tagline': 'Full 9×9 Japanese Chess with piece promotions and capturing/dropping pieces in hand.',
   'game.shogi.help':
     'Sente (bottom) moves first; pointed pieces face the direction they advance.\nMoving into, within, or out of the opponent’s last 3 ranks allows promoting most pieces for stronger movement.\nCaptured enemy pieces join your Hand (Komadai) and may be dropped back onto almost any empty square on your turn (no two unpromoted pawns on the same file).\nCheckmate the opponent’s King to win. Toggle English labels in Settings.',
+
+  // 44 Games: Hub Card Highlights (3 bullets separated by \n)
+  'game.2048.highlights':
+    '4×4 & 5×5 grids · Custom target tile\nKeyboard arrows, WASD & touch swipe\n1-step undo & endless mode',
+  'game.minesweeper.highlights':
+    '9×9, 12×12 & 16×16 boards\nFirst click is always safe\nTap-to-flag & chord-click support',
+  'game.sudoku.highlights':
+    'Easy, Medium & Hard generator\nAuto-clear notes & conflict toggles\nKeyboard & touch number pad',
+  'game.nonogram.highlights':
+    '5×5, 8×8 & 10×10 generated grids\nAuto-cross completed lines\nFill / Mark × mode + mistake check',
+  'game.snake.highlights':
+    'Chill, Normal & Fast speeds\nWalls or wrap-around · 3 grid sizes\nSwipe, D-pad & keyboard controls',
+  'game.blocks.highlights':
+    'Toggleable ghost preview & next queue\nCustom starting level (1–8)\nHard drop, wall kicks & touch bar',
+  'game.breakout.highlights':
+    'Custom ball speed, paddle width & lives\nSmooth 60fps canvas + armored bricks\nDrag, mouse & keyboard controls',
+  'game.connect4.highlights':
+    'Easy, Medium & Hard minimax AI\n2-Player pass & play + undo move\nClick/tap columns or press 1–7',
+  'game.reversi.highlights':
+    'Positional AI (Easy / Medium / Hard)\n2-Player local mode + move hints\nAutomatic pass & corner strategy',
+  'game.checkers.highlights':
+    'Forced multi-jump chains & kinging\nEasy, Medium & Hard alpha-beta AI\n2-Player local mode + undo move',
+  'game.mancala.highlights':
+    '3, 4, or 5 stones per pit\nFree turns & opposite-pit captures\nMinimax AI + 2-Player pass & play',
+  'game.dotsboxes.highlights':
+    '4×4, 5×5 & 6×6 box grids\nChain-aware AI + 2-Player mode\nCrisp touch hitboxes & bonus turns',
+  'game.gomoku.highlights':
+    '13×13 & 15×15 boards with star points\nThreat-scoring AI + 2-Player mode\nWinning line highlight & undo',
+  'game.uttt.highlights':
+    'Active target board highlights\nAlpha-beta AI + 2-Player mode\nFast 2-minute tactical duels',
+  'game.chess.highlights':
+    'Play White or Black vs. AI or 2P\nCastling, en passant & promotion picker\nCheck alerts, captured pieces & undo',
+  'game.hex.highlights':
+    '7×7, 9×9 & 11×11 rhombic hex grids\nOptional Pie Rule (turn-2 swap)\nShortest-path AI + winning path highlight',
+  'game.go.highlights':
+    '9×9, 13×13 & full 19×19 on desktop\nCaptures, Ko rule & Chinese area scoring\nHover ghost stone, pass & undo',
+  'game.morris.highlights':
+    '24-point concentric SVG board\nPlacing, sliding & optional flying phase\nMill capture rules + AI & 2-Player',
+  'game.backgammon.highlights':
+    'Full 24-point board, bar & bear-off\nLive pip counts & highlighted targets\nMulti-move heuristic AI + 2-Player',
+  'game.hnefatafl.highlights':
+    '7×7 Brandubh & 9×9 Tablut boards\nPlay Defenders or Attackers vs. AI\nCustodial captures & corner escape',
+  'game.wordplay.highlights':
+    'Daily word + unlimited Free Play\nHard Mode & high-contrast colors\nTracks win streaks & solved count',
+  'game.memory.highlights':
+    '4×4 Relaxed & 6×4 Challenge boards\nCustomizable card peek timing\nStreak combo scoring & timer',
+  'game.klondike.highlights':
+    'Draw 1 & Draw 3 stock modes\nTap-to-move, undo & auto-complete\nMove counter & best-time tracking',
+  'game.freecell.highlights':
+    'Supermove multi-card stack support\nAuto-foundation safe moves & undo\nAll 52 cards visible from turn 1',
+  'game.spider.highlights':
+    '1-Suit, 2-Suit & 4-Suit difficulties\nAuto-clear K→A same-suit runs\nFull undo stack & score tracking',
+  'game.blackjack.highlights':
+    '6-deck shoe · Natural 3:2 payout\nHit, Stand, Double Down & Split\nChip betting & free bankroll reload',
+  'game.mahjong.highlights':
+    'Turtle, Pyramid & Arena layouts\nGuaranteed-solvable deals + Hint\nAuto deadlock detection & Shuffle',
+  'game.fifteen.highlights':
+    '3×3, 4×4 & 5×5 solvable shuffles\nMulti-tile row/column slide + arrows\nMove counter & best-time timer',
+  'game.lightsout.highlights':
+    '4×4, 5×5 & 6×6 solvable boards\nExact Par move target & live Hint\nReset board or deal fresh puzzle',
+  'game.kenken.highlights':
+    '4×4, 5×5 & 6×6 cage generator\nPencil notes, conflict & cage checks\nKeyboard input, Hint & timer',
+  'game.floodit.highlights':
+    '10×10, 14×14 & 18×18 color grids\nTap swatches or board cells + Undo\nLive flooded % & move budget',
+  'game.pegsolitaire.highlights':
+    'English (33) & European (37) boards\nHighlighted jump targets & auto-jump\nFull undo stack & center-peg win',
+  'game.pipes.highlights':
+    '5×5, 7×7 & 9×9 spanning-tree grids\nLive glowing power-flow BFS\nRight-click to lock/pin solved tiles',
+  'game.mastermind.highlights':
+    '4 or 5 peg codes · 6 or 8 colors\nDuplicate toggle & number labels\nPalette click + keyboard 1–8 support',
+  'game.hanoi.highlights':
+    '3 to 8 discs · Optimal 2ⁿ−1 tracker\nTap pegs or press keys 1, 2, 3\nFull undo stack & crisp disc colors',
+  'game.pong.highlights':
+    '1P vs. AI (3 levels) & 2P Local\nAngle spin physics & custom speed\nKeyboard + touch/pointer drag',
+  'game.invaders.highlights':
+    '5×11 animated pixel alien waves\n4 destructible shields & bonus UFOs\nEscalating tempo + touch controls',
+  'game.asteroids.highlights':
+    '360° thrust, momentum & screen wrap\nLarge → Medium → Small rock splits\nHyperspace warp + mobile buttons',
+  'game.simon.highlights':
+    'Synthesized Web Audio musical pads\nNormal & Fast speeds + Strict Mode\nTap pads or keys 1–4 / Q-W-A-S',
+  'game.yahtzee.highlights':
+    'Full 13-category scorecard + bonuses\nLive potential score previews\nSolo high score or 2P pass & play',
+  'game.battleship.highlights':
+    'Manual rotate/place or Auto-Place\nHunt-and-target parity AI (3 levels)\nSide-by-side desktop & mobile tabs',
+  'game.quoridor.highlights':
+    '9×9 board · 10 walls per player\nBFS path-safety validation & jumps\nShortest-path AI + 2P Local & Undo',
+  'game.xiangqi.highlights':
+    'Full rules: River, Palaces & Cannons\nTraditional Hanzi + English toggle\nAlpha-beta AI (3 levels) & 2P Local',
+  'game.shogi.highlights':
+    'Promotions & Komadai piece drops\nNifu & checkmate rules + Kanji/EN\nAlpha-beta AI (3 levels) & 2P Local',
 } as const;
 
 export type MessageKey = keyof typeof messages;

@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': 'Scacchi giapponesi completi 9×9 con promozioni e cattura/reinserimento dei pezzi in mano.',
   'game.shogi.help':
     'Sente (in basso) muove per primo; i pezzi appuntiti indicano la direzione in cui avanzano.\nEntrare, muoversi dentro o uscire dalle ultime 3 traverse avversarie permette di promuovere gran parte dei pezzi potenziandone il movimento.\nI pezzi nemici catturati entrano nella tua Mano (Komadai) e possono essere rimessi in gioco su quasi qualsiasi casella vuota nel tuo turno (mai due pedoni non promossi sulla stessa colonna).\nDai scacco matto al Re avversario per vincere. Attiva le etichette inglesi in Impostazioni.',
+
+  // 44 Games: Hub Card Highlights (3 bullets separated by \n)
+  'game.2048.highlights':
+    'Griglie 4×4 e 5×5 · Tessera obiettivo personalizzabile\nFrecce tastiera, WASD e swipe touch\nAnnulla 1 mossa e modalità infinita',
+  'game.minesweeper.highlights':
+    'Griglie 9×9, 12×12 e 16×16\nIl primo clic è sempre sicuro\nBandierine al tocco e apertura rapida',
+  'game.sudoku.highlights':
+    'Generatore Facile, Medio e Difficile\nPulizia auto note e avvisi conflitti\nTastiera e tastierino numerico touch',
+  'game.nonogram.highlights':
+    'Griglie generate 5×5, 8×8 e 10×10\nCrocette automatiche su righe complete\nModalità Riempi / Segna × e controllo errori',
+  'game.snake.highlights':
+    'Velocità Rilassata, Normale e Veloce\nMuri o bordi continui · 3 dimensioni\nSwipe, D-pad e controlli da tastiera',
+  'game.blocks.highlights':
+    'Anteprima fantasma opzionale e coda pezzi\nLivello iniziale personalizzabile (1–8)\nCaduta rapida, wall kick e barra touch',
+  'game.breakout.highlights':
+    'Velocità palla, racchetta e vite su misura\nCanvas fluido a 60 fps + mattoni corazzati\nControlli trascinamento, mouse e tastiera',
+  'game.connect4.highlights':
+    'IA minimax Facile, Media e Difficile\n2 giocatori locale + annulla mossa\nClic/tocco su colonne o tasti 1–7',
+  'game.reversi.highlights':
+    'IA posizionale (Facile / Media / Difficile)\nModalità 2 giocatori locale + suggerimenti\nPasso automatico e strategia d’angolo',
+  'game.checkers.highlights':
+    'Prese multiple obbligatorie e damatura\nIA alfa-beta Facile, Media e Difficile\nModalità 2 giocatori locale + annulla mossa',
+  'game.mancala.highlights':
+    '3, 4 o 5 pietre per buca\nTurni extra e catture dalla buca opposta\nIA minimax + 2 giocatori locale',
+  'game.dotsboxes.highlights':
+    'Griglie da 4×4, 5×5 e 6×6 caselle\nIA esperta di catene + 2 giocatori\nAree touch precise e turni bonus',
+  'game.gomoku.highlights':
+    'Tavole 13×13 e 15×15 con punti stella\nIA valutazione minacce + 2 giocatori\nEvidenziazione linea vincente e annulla',
+  'game.uttt.highlights':
+    'Evidenziazione della griglia attiva\nIA alfa-beta + modalità 2 giocatori\nDuelli tattici rapidi da 2 minuti',
+  'game.chess.highlights':
+    'Gioca con Bianco o Nero vs. IA o 2G\nArrocco, en passant e scelta promozione\nAvvisi scacco, pezzi catturati e annulla',
+  'game.hex.highlights':
+    'Griglie rombiche 7×7, 9×9 e 11×11\nRegola della torta opzionale (scambio al turno 2)\nIA percorso minimo + tracciato vincente',
+  'game.go.highlights':
+    '9×9, 13×13 e 19×19 completo su desktop\nCatture, regola Ko e punteggio cinese\nPietra fantasma, passa e annulla',
+  'game.morris.highlights':
+    'Tavoliere SVG concentrico a 24 punti\nPiazzamento, scorrimento e volo opzionale\nRegole del mulino + IA e 2 giocatori',
+  'game.backgammon.highlights':
+    'Tavola 24 punte, barra e bear-off\nConteggio pip dal vivo e mete evidenziate\nIA euristica multi-mossa + 2 giocatori',
+  'game.hnefatafl.highlights':
+    'Tavole Brandubh 7×7 e Tablut 9×9\nGioca Difensori o Attaccanti vs. IA\nCatture a tenaglia e fuga agli angoli',
+  'game.wordplay.highlights':
+    'Parola del giorno + Gioco libero infinito\nModalità Difficile e alto contrasto\nTraccia serie vincenti e parole risolte',
+  'game.memory.highlights':
+    'Griglie 4×4 Rilassata e 6×4 Sfida\nDurata scoperta carte personalizzabile\nPunteggio a serie e cronometro',
+  'game.klondike.highlights':
+    'Modalità Pesca 1 e Pesca 3 dal mazzo\nTocco per muovere, annulla e autocompleta\nContatore mosse e miglior tempo',
+  'game.freecell.highlights':
+    'Supermossa per pile di più carte\nSpostamento auto sicuro in casa e annulla\nTutte le 52 carte visibili dal turno 1',
+  'game.spider.highlights':
+    'Difficoltà 1, 2 e 4 semi\nRimozione auto scale K→A dello stesso seme\nCronologia annulla completa e punteggio',
+  'game.blackjack.highlights':
+    'Sabot da 6 mazzi · Blackjack pagato 3:2\nCarta, Stai, Raddoppia e Dividi\nPuntate a fiches e ricarica gratis',
+  'game.mahjong.highlights':
+    'Schemi Tartaruga, Piramide e Arena\nMani sempre risolvibili + Suggerimento\nRilevamento stallo auto e Mescola',
+  'game.fifteen.highlights':
+    'Mischia risolvibile 3×3, 4×4 e 5×5\nScorrimento multi-tessera + frecce\nContatore mosse e miglior tempo',
+  'game.lightsout.highlights':
+    'Griglie risolvibili 4×4, 5×5 e 6×6\nObiettivo Par esatto e Suggerimento live\nAzzera griglia o genera nuovo schema',
+  'game.kenken.highlights':
+    'Generatore di gabbie 4×4, 5×5 e 6×6\nAppunti, controllo conflitti e gabbie\nInput da tastiera, Suggerimento e timer',
+  'game.floodit.highlights':
+    'Griglie colore 10×10, 14×14 e 18×18\nTocca i colori o le celle + Annulla\n% inondata dal vivo e limite mosse',
+  'game.pegsolitaire.highlights':
+    'Tavole Inglese (33) ed Europea (37)\nSalti validi evidenziati e salto auto\nAnnulla completo e vittoria al centro',
+  'game.pipes.highlights':
+    'Griglie ad albero 5×5, 7×7 e 9×9\nFlusso energetico luminoso in tempo reale\nClic destro per bloccare tessere risolte',
+  'game.mastermind.highlights':
+    'Codici da 4 o 5 pioli · 6 o 8 colori\nOpzione duplicati ed etichette numeriche\nPalette touch + supporto tastiera 1–8',
+  'game.hanoi.highlights':
+    'Da 3 a 8 dischi · Obiettivo ottimo 2ⁿ−1\nTocca i pioli o premi i tasti 1, 2, 3\nAnnulla illimitato e colori nitidi',
+  'game.pong.highlights':
+    '1G vs. IA (3 livelli) e 2G locale\nEffetto angolare e velocità regolabile\nTastiera + trascinamento touch/mouse',
+  'game.invaders.highlights':
+    'Ondate 5×11 di alieni pixel animati\n4 scudi distruttibili e UFO bonus\nRitmo crescente + controlli touch',
+  'game.asteroids.highlights':
+    'Spinta a 360°, inerzia e bordi continui\nRocce divise: Grande → Media → Piccola\nIperspazio + pulsanti mobile',
+  'game.simon.highlights':
+    'Tasti musicali sintetizzati Web Audio\nVelocità Normale e Veloce + Rigorosa\nTocca i tasti o 1–4 / Q-W-A-S',
+  'game.yahtzee.highlights':
+    'Scheda completa 13 categorie + bonus\nAnteprima live dei punteggi possibili\nRecord in solitaria o 2G locale',
+  'game.battleship.highlights':
+    'Ruota/piazza manuale o Posiziona auto\nIA caccia-e-bersaglio (3 livelli)\nVista affiancata su PC e schede su mobile',
+  'game.quoridor.highlights':
+    'Scacchiera 9×9 · 10 muri a testa\nVerifica BFS percorsi liberi e salti\nIA percorso minimo + 2G locale e Annulla',
+  'game.xiangqi.highlights':
+    'Regole complete: Fiume, Palazzi e Cannoni\nCaratteri Hanzi + opzione in inglese\nIA alfa-beta (3 livelli) e 2G locale',
+  'game.shogi.highlights':
+    'Promozioni e reinserimenti da Komadai\nRegole Nifu e scacco matto + Kanji/EN\nIA alfa-beta (3 livelli) e 2G locale',
 };

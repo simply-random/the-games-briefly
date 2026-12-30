@@ -386,4 +386,94 @@ export const messages: Messages = {
   'game.shogi.tagline': '成り・持ち駒の打ち込みまで完全対応した本格 9×9 本将棋。',
   'game.shogi.help':
     '先手（下側）から指し、尖った駒の向きが進む方向を示します。\n敵陣3段目への進入・内部移動・脱出時に多くの駒が「成り」でパワーアップできます。\n取った相手の駒は持ち駒（駒台）に加わり、手番でほぼ任意の空きマスに打てます（二歩など禁じ手を除く）。\n相手の玉を詰ませれば勝利です。設定から英語ラベル表示も切り替えられます。',
+
+  // 44 Games: Hub Card Highlights (3 bullets separated by \n)
+  'game.2048.highlights':
+    '4×4・5×5盤面 · 目標タイル設定\n矢印キー・WASD・スワイプ操作\n1手戻す & エンドレスモード',
+  'game.minesweeper.highlights':
+    '9×9・12×12・16×16の盤面\n初手クリックは必ず安全\nタップ旗立て & コード開け対応',
+  'game.sudoku.highlights':
+    '初級・中級・上級の自動生成\nメモ自動消去 & 重複チェック切替\nキーボード & タッチ数字パッド',
+  'game.nonogram.highlights':
+    '5×5・8×8・10×10の自動生成\n完成した列に自動で×マーク\n塗り / ×切替 + ミス判定',
+  'game.snake.highlights':
+    'ゆっくり・ふつう・高速の3段階\n壁あり/ワープ切替 · 3種の盤面サイズ\nスワイプ・十字キー・キーボード対応',
+  'game.blocks.highlights':
+    'ゴースト表示 & NEXT予告を切替\n開始レベル設定（1〜8）\nハードドロップ・壁蹴り & タッチバー',
+  'game.breakout.highlights':
+    '球速・パドル幅・残機をカスタマイズ\n滑らか60fps描画 + 耐久ブロック\nドラッグ・マウス・キーボード操作',
+  'game.connect4.highlights':
+    '初級・中級・上級のミニマックスAI\n2人対戦（ローカル）+ 待った機能\n列クリック/タップまたは1〜7キー',
+  'game.reversi.highlights':
+    '局面評価AI（初級・中級・上級）\n2人ローカル対戦 + 着手ヒント\n自動パス & 角取り戦略',
+  'game.checkers.highlights':
+    '強制連続ジャンプ & キング昇格\n初級・中級・上級のαβ探索AI\n2人ローカル対戦 + 待った機能',
+  'game.mancala.highlights':
+    '各ポケットの石数を3・4・5個から選択\n連続手番 & 向かい側の石取りルール\nミニマックスAI + 2人ローカル対戦',
+  'game.dotsboxes.highlights':
+    '4×4・5×5・6×6のマス目サイズ\n連鎖を読むAI + 2人対戦モード\n快適なタッチ判定 & 連続手番',
+  'game.gomoku.highlights':
+    '星付き13×13・15×15の碁盤\n脅威評価AI + 2人対戦モード\n勝利ライン強調表示 & 待った',
+  'game.uttt.highlights':
+    '次に打てる小盤面をハイライト表示\nαβ探索AI + 2人対戦モード\n2分で決着する濃密タクティクス',
+  'game.chess.highlights':
+    '白・黒選択のAI対戦 & 2人対戦\nキャスリング・アンパッサン・昇格選択\nチェック警告・持ち駒表示 & 待った',
+  'game.hex.highlights':
+    '7×7・9×9・11×11のひし形六角盤\nパイ・ルール（2手目交換）切替\n最短経路AI + 勝利ルート強調',
+  'game.go.highlights':
+    '9×9・13×13 & PC向け19×19路盤\nアゲハマ・コウ規則・中国ルール計算\n着手プレビュー・パス & 待った',
+  'game.morris.highlights':
+    '24交点の多重四角SVGボード\n配置・移動・フライイング（任意）\nミル成立の駒取り + AI & 2人対戦',
+  'game.backgammon.highlights':
+    '24ポイント・バー・ベアオフ完全対応\nピップ数表示 & 移動先ハイライト\n多手読みAI + 2人対戦モード',
+  'game.hnefatafl.highlights':
+    '7×7ブランドゥブ & 9×9タブルト盤\n防衛側・攻撃側を選んでAI対戦\n挟み取りルール & 四隅への脱出',
+  'game.wordplay.highlights':
+    'デイリー問題 + 無制限フリープレイ\nハードモード & ハイコントラスト配色\n連勝数・クリア数を自動記録',
+  'game.memory.highlights':
+    '4×4リラックス & 6×4チャレンジ\nカード表示時間を好みに調整\n連続コンボ得点 & タイマー',
+  'game.klondike.highlights':
+    '1枚めくり & 3枚めくりモード\nタップ移動・元に戻す・自動完成\n手数カウント & 最速タイム記録',
+  'game.freecell.highlights':
+    '複数枚のスーパー移動に対応\n安全な組札への自動移動 & 元に戻す\n最初から全52枚が見える完全情報戦',
+  'game.spider.highlights':
+    '1スート・2スート・4スートの難易度\n同柄K→A完成で自動クリア\n無制限の元に戻す & スコア記録',
+  'game.blackjack.highlights':
+    '6デック仕様 · ナチュラル3:2配当\nヒット・スタンド・ダブル・スプリット\nチップ賭け & 無料リロード対応',
+  'game.mahjong.highlights':
+    'タートル・ピラミッド・アリーナ配置\n必ず解ける配牌保証 + ヒント機能\n手詰まり自動検知 & シャッフル',
+  'game.fifteen.highlights':
+    '解ける3×3・4×4・5×5シャッフル\n複数タイル一括スライド + 矢印キー\n手数カウント & 最速タイマー',
+  'game.lightsout.highlights':
+    '必ず解ける4×4・5×5・6×6盤面\n最短パー手数表示 & リアルタイムヒント\n盤面リセット & 新規問題生成',
+  'game.kenken.highlights':
+    '4×4・5×5・6×6ケージ自動生成\nメモ機能・重複＆計算チェック\nキーボード入力・ヒント & タイマー',
+  'game.floodit.highlights':
+    '10×10・14×14・18×18カラー盤面\nパレットorマス直接タップ + 元に戻す\n塗りつぶし率％ & 残り手数表示',
+  'game.pegsolitaire.highlights':
+    '英国式（33穴）& 欧州式（37穴）盤面\n飛び先ハイライト & 自動ジャンプ\n全手順アンドゥ & 中央1本クリア',
+  'game.pipes.highlights':
+    '5×5・7×7・9×9全域木ネットワーク\n通電ルートがリアルタイム発光\n右クリックで確定タイルをロック',
+  'game.mastermind.highlights':
+    '4〜5桁コード · 6色または8色\n重複許可切替 & 数字ラベル表示\nパレット操作 + 1〜8キー対応',
+  'game.hanoi.highlights':
+    '円盤3〜8枚 · 最短2ⁿ−1手を表示\nポールをタップまたは1・2・3キー\n全手順アンドゥ & 鮮明な円盤配色',
+  'game.pong.highlights':
+    '1P対AI（3段階）& 2Pローカル\n角度スピン物理 & ボール速度設定\nキーボード + タッチ/ドラッグ操作',
+  'game.invaders.highlights':
+    '5×11のドット絵エイリアン編隊\n破壊できる4基のシールド & UFO\n加速する行進テンポ + タッチ操作',
+  'game.asteroids.highlights':
+    '360°推進・慣性 & 画面端ワープ\n大→中→小へ分裂する小惑星\nハイパースペース + モバイルボタン',
+  'game.simon.highlights':
+    'Web Audio合成のサウンドパッド\n通常・高速 + ストリクトモード\nタップまたは1〜4 / Q-W-A-Sキー',
+  'game.yahtzee.highlights':
+    '全13項目のスコア表 + ボーナス\n獲得予定点のリアルタイム表示\nソロ記録挑戦 & 2人ローカル対戦',
+  'game.battleship.highlights':
+    '手動回転配置 & ワンタップ自動配置\n探索・追撃AI（3段階の難易度）\nPC並列表示 & モバイルタブ切替',
+  'game.quoridor.highlights':
+    '9×9盤面 · 各プレイヤー壁10枚\nBFS経路チェック & 飛び越し対応\n最短経路AI + 2人対戦 & 待った',
+  'game.xiangqi.highlights':
+    '楚河漢界・九宮・炮など本格ルール\n漢字表記 & 英語ラベル切替\nαβ探索AI（3段階）& 2人ローカル',
+  'game.shogi.highlights':
+    '成り & 駒台からの打ち込み対応\n二歩・詰み判定 + 漢字/英語切替\nαβ探索AI（3段階）& 2人ローカル',
 };

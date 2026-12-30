@@ -44,7 +44,7 @@ import { applyQuoridorAction, chooseQuoridorAI, createQuoridorState, getLegalPaw
 import { applyXiangqiMove, chooseXiangqiAI, createXiangqiState, getAllLegalMoves as getXiangqiMoves } from '../games/xiangqi/engine';
 import { applyShogiMove, chooseShogiAI, createShogiState, getAllLegalMoves as getShogiMoves } from '../games/shogi/engine';
 import { HUB_GAMES } from '../hub/games';
-import { LANGUAGES, resolveLanguage, setLanguage, t, translateHelp, translatePillLabel, translateTitle } from '../shared/i18n';
+import { LANGUAGES, resolveLanguage, setLanguage, t, tOptional, translateHelp, translatePillLabel, translateTitle } from '../shared/i18n';
 import { formatTime } from '../shared/stats';
 
 const seededRng = (seed = 42) => {
@@ -697,6 +697,9 @@ describe('i18n', () => {
       const help = translateHelp(game.name);
       expect(help, `Missing Japanese help for ${game.name}`).toBeTruthy();
       expect(help!.split('\n').length).toBeGreaterThanOrEqual(3);
+      const highlights = tOptional(`game.${game.id}.highlights`);
+      expect(highlights, `Missing Japanese highlights for ${game.id}`).toBeTruthy();
+      expect(highlights!.split('\n')).toHaveLength(3);
     }
 
     await setLanguage('en');
