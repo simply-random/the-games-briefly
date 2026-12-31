@@ -1,6 +1,6 @@
 # The Games, Briefly — Instant Offline PWA Game Suite
 
-Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **44 playable subpath games** under `/<game>/` sharing `localStorage` themes, 9-language localization (including How to Play instructions), sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
+Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **84 playable subpath games** under `/<game>/` sharing `localStorage` themes, 9-language localization (including How to Play instructions), sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
 
 Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 
@@ -53,21 +53,61 @@ Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 | **Memory Match** (`games/memory/`) | Visual Recall | `/memory/` | `npm run dev:memory` (`:5197`) |
 | **Mastermind** (`games/mastermind/`) | Codebreaker | `/mastermind/` | `npm run dev:mastermind` (`:5218`) |
 | **Towers of Hanoi** (`games/hanoi/`) | Classic Logic | `/hanoi/` | `npm run dev:hanoi` (`:5225`) |
+| **Sokoban** (`games/sokoban/`) | Box Pusher | `/sokoban/` | `npm run dev:sokoban` (`:5235`) |
+| **Slitherlink** (`games/slitherlink/`) | Loop Puzzle | `/slitherlink/` | `npm run dev:slitherlink` (`:5236`) |
+| **Kakuro** (`games/kakuro/`) | Number Crossword | `/kakuro/` | `npm run dev:kakuro` (`:5237`) |
+| **Hashi** (`games/hashi/`) | Bridge Builder | `/hashi/` | `npm run dev:hashi` (`:5238`) |
+| **Futoshiki** (`games/futoshiki/`) | Inequality Grid | `/futoshiki/` | `npm run dev:futoshiki` (`:5239`) |
+| **Nurikabe** (`games/nurikabe/`) | Islands & Sea | `/nurikabe/` | `npm run dev:nurikabe` (`:5240`) |
+| **Hitori** (`games/hitori/`) | Shade Duplicates | `/hitori/` | `npm run dev:hitori` (`:5241`) |
+| **Star Battle** (`games/starbattle/`) | One Star Each | `/starbattle/` | `npm run dev:starbattle` (`:5242`) |
+| **Binairo** (`games/binairo/`) | Zeros & Ones | `/binairo/` | `npm run dev:binairo` (`:5243`) |
+| **Killer Sudoku** (`games/killersudoku/`) | Sudoku with Sums | `/killersudoku/` | `npm run dev:killersudoku` (`:5244`) |
+| **Water Sort** (`games/watersort/`) | Colour Pouring | `/watersort/` | `npm run dev:watersort` (`:5245`) |
+| **Block Fit** (`games/blockfit/`) | 10×10 Blocks | `/blockfit/` | `npm run dev:blockfit` (`:5246`) |
+| **Tangram** (`games/tangram/`) | Seven Pieces | `/tangram/` | `npm run dev:tangram` (`:5247`) |
+| **Hearts** (`games/hearts/`) | Avoid the Tricks | `/hearts/` | `npm run dev:hearts` (`:5248`) |
+| **Spades** (`games/spades/`) | Bid & Trump | `/spades/` | `npm run dev:spades` (`:5249`) |
+| **Gin Rummy** (`games/ginrummy/`) | Sets & Runs | `/ginrummy/` | `npm run dev:ginrummy` (`:5250`) |
+| **Crazy Eights** (`games/crazyeights/`) | Shedding Game | `/crazyeights/` | `npm run dev:crazyeights` (`:5251`) |
+| **Cribbage** (`games/cribbage/`) | Fifteens & Pegs | `/cribbage/` | `npm run dev:cribbage` (`:5252`) |
+| **Pyramid** (`games/pyramid/`) | Pairs of 13 | `/pyramid/` | `npm run dev:pyramid` (`:5253`) |
+| **TriPeaks** (`games/tripeaks/`) | Three Peaks | `/tripeaks/` | `npm run dev:tripeaks` (`:5254`) |
+| **Golf Solitaire** (`games/golf/`) | Seven Columns | `/golf/` | `npm run dev:golf` (`:5255`) |
+| **Video Poker** (`games/videopoker/`) | Jacks or Better | `/videopoker/` | `npm run dev:videopoker` (`:5256`) |
+| **Gem Match** (`games/match3/`) | Match Three | `/match3/` | `npm run dev:match3` (`:5257`) |
+| **Bubble Shooter** (`games/bubbles/`) | Aim & Pop | `/bubbles/` | `npm run dev:bubbles` (`:5258`) |
+| **Maze Chase** (`games/mazechase/`) | Cat & Mouse | `/mazechase/` | `npm run dev:mazechase` (`:5259`) |
+| **Road Hopper** (`games/roadhop/`) | Cross the Road | `/roadhop/` | `npm run dev:roadhop` (`:5260`) |
+| **Meteor Defense** (`games/missiles/`) | Defend the City | `/missiles/` | `npm run dev:missiles` (`:5261`) |
+| **Mole Bop** (`games/moles/`) | 45-Second Rush | `/moles/` | `npm run dev:moles` (`:5262`) |
+| **Dominoes** (`games/dominoes/`) | Draw Game | `/dominoes/` | `npm run dev:dominoes` (`:5263`) |
+| **Chinese Checkers** (`games/chinesecheckers/`) | Star Race | `/chinesecheckers/` | `npm run dev:chinesecheckers` (`:5264`) |
+| **Pentago** (`games/pentago/`) | Five with a Twist | `/pentago/` | `npm run dev:pentago` (`:5265`) |
+| **Fox & Geese** (`games/foxgeese/`) | Uneven Hunt | `/foxgeese/` | `npm run dev:foxgeese` (`:5266`) |
+| **Ludo** (`games/ludo/`) | Race Home | `/ludo/` | `npm run dev:ludo` (`:5267`) |
+| **Pig** (`games/pig/`) | Push Your Luck | `/pig/` | `npm run dev:pig` (`:5268`) |
+| **Liar’s Dice** (`games/liarsdice/`) | Bluffing Dice | `/liarsdice/` | `npm run dev:liarsdice` (`:5269`) |
+| **Word Search** (`games/wordsearch/`) | Hidden Words | `/wordsearch/` | `npm run dev:wordsearch` (`:5270`) |
+| **Hangman** (`games/hangman/`) | Guess the Word | `/hangman/` | `npm run dev:hangman` (`:5271`) |
+| **Anagrams** (`games/anagrams/`) | Unscramble | `/anagrams/` | `npm run dev:anagrams` (`:5272`) |
+| **Letter Grid** (`games/lettergrid/`) | Connected Letters | `/lettergrid/` | `npm run dev:lettergrid` (`:5273`) |
+| **Reaction Test** (`games/reaction/`) | Reflex Check | `/reaction/` | `npm run dev:reaction` (`:5274`) |
 
 ## 2. Run & Build Locally
 
 ```bash
 npm install
-npm test                    # Run Vitest unit tests across all 44 game engines + i18n
-npm run build:hub:all       # Build unified Hub + all 44 games + offline sw.js into dist-hub/
+npm test                    # Run Vitest unit tests across all 84 game engines + i18n
+npm run build:hub:all       # Build unified Hub + all 84 games + offline sw.js into dist-hub/
 npm run preview:hub         # Preview the unified dist-hub/ bundle locally
 ```
 
 ## 3. Architecture Highlights
 
-- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 44 games so the entire suite works offline on flights or subways.
+- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 84 games so the entire suite works offline on flights or subways. The hub and all games come out of one build (`vite.suite.config.ts`), so they share a single copy of React, the shell, and the translations (about 3 MB in total).
 - **Per-Game & Global Settings:** Every game includes a Settings dialog (theme, 9 languages with device auto-detection, sound, mobile haptics, high-contrast palette, plus game-specific options like grid sizes, AI difficulty, speeds, ghost piece, hard mode, and mistake checks).
-- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub, all 44 games, and every game's How to Play instructions.
+- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub, all 84 games, and every game's How to Play instructions.
 - **Zero Backend & Zero Ads:** Pure React 19 + TypeScript + Vite 6 + Web Audio API synthesized sound effects. Deploys automatically to GitHub Pages via `.github/workflows/deploy-pages.yml` (and also supports root-domain Cloudflare Pages builds via `VITE_HUB_BASE_PATH=/`).
 
 ## 4. License

@@ -1,0 +1,38 @@
+.cc-panel {
+  max-width: 540px;
+}
+.hole {
+  fill: var(--surface-2);
+  stroke: var(--muted);
+  stroke-width: 0.04;
+}
+.hole.z1 {
+  fill: light-dark(#bfdbfe, #1e3a8a);
+}
+.hole.z2 {
+  fill: light-dark(#fecaca, #7f1d1d);
+}
+.hole.target {
+  fill: #fde047;
+}
+.marble.p1 {
+  fill: #2563eb;
+}
+.marble.p2 {
+  fill: #dc2626;
+}
+.marble.sel {
+  stroke: #fde047;
+  stroke-width: 0.14;
+}
+.trail {
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 0.08;
+  stroke-dasharray: 0.2 0.15;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.k-panel svg [role='button']:focus-visible {
+  stroke-width: 0.12px;
+}

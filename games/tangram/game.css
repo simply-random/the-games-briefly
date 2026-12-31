@@ -1,0 +1,21 @@
+.tg-panel {
+  max-width: 500px;
+}
+.tg-panel svg {
+  touch-action: none;
+}
+.tg-target {
+  fill: light-dark(#475569, #475569);
+  stroke: #475569;
+  stroke-width: 0.04;
+}
+.tg-piece {
+  stroke: #fff;
+  stroke-width: 0.05;
+  cursor: grab;
+  opacity: 0.92;
+}
+.k-panel svg .tg-piece.sel {
+  stroke: #fde047;
+  stroke-width: 0.12;
+}

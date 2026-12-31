@@ -1,0 +1,40 @@
+.lu-panel {
+  max-width: 520px;
+}
+.lu-panel svg {
+  background: #fff;
+}
+.yard {
+  fill: #fff;
+}
+.square {
+  fill: #fff;
+  stroke: #64748b;
+  stroke-width: 0.04;
+}
+.star {
+  font-size: 0.8px;
+  text-anchor: middle;
+  fill: #94a3b8;
+}
+.token {
+  transition: transform 0.25s ease;
+}
+.token circle:first-child {
+  stroke: #0f172a;
+  stroke-width: 0.07;
+}
+.token.ready circle:first-child {
+  stroke: #fff;
+  stroke-width: 0.12;
+  animation: lu-pulse 0.6s ease-in-out infinite alternate;
+}
+.k-panel svg .token[role='button']:focus-visible {
+  stroke-width: 0;
+}
+@keyframes lu-pulse {
+  to {
+    stroke: #0f172a;
+    r: 0.48px;
+  }
+}

@@ -1,0 +1,63 @@
+.cr-track {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.cr-lane {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.cr-lane span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: #0ea5e9;
+  transition: width 0.4s ease;
+}
+.cr-lane.p1 span {
+  background: #ef4444;
+}
+.cr-ai {
+  --cw: 38px;
+  --overlap: 4px;
+  min-height: 54px;
+  padding-top: 0;
+}
+.cr-mid {
+  --cw: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 82px;
+  margin: 12px 0;
+}
+.cr-pile {
+  display: flex;
+  min-width: 56px;
+}
+.cr-pile .pc + .pc {
+  margin-left: -30px;
+}
+.cr-count {
+  min-width: 34px;
+  font-size: 26px;
+}
+.cr-show {
+  --cw: 46px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.cr-cards {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 6px 0 4px;
+}
+.cr-cards .pc:last-child {
+  margin-left: 10px;
+}

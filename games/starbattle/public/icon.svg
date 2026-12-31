@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#78350f"/>
+  <rect x="21.5" y="21.5" width="19.0" height="19.0" rx="4" fill="#fca5a5"/>
+  <rect x="43.5" y="21.5" width="19.0" height="19.0" rx="4" fill="#fca5a5"/>
+  <text x="53.0" y="35.8" font-family="Arial,sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="#0f172a">★</text><rect x="65.5" y="21.5" width="19.0" height="19.0" rx="4" fill="#93c5fd"/>
+  <rect x="87.5" y="21.5" width="19.0" height="19.0" rx="4" fill="#93c5fd"/>
+  <rect x="21.5" y="43.5" width="19.0" height="19.0" rx="4" fill="#fca5a5"/>
+  <rect x="43.5" y="43.5" width="19.0" height="19.0" rx="4" fill="#86efac"/>
+  <rect x="65.5" y="43.5" width="19.0" height="19.0" rx="4" fill="#93c5fd"/>
+  <rect x="87.5" y="43.5" width="19.0" height="19.0" rx="4" fill="#93c5fd"/>
+  <text x="97.0" y="57.8" font-family="Arial,sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="#0f172a">★</text><rect x="21.5" y="65.5" width="19.0" height="19.0" rx="4" fill="#86efac"/>
+  <text x="31.0" y="79.8" font-family="Arial,sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="#0f172a">★</text><rect x="43.5" y="65.5" width="19.0" height="19.0" rx="4" fill="#86efac"/>
+  <rect x="65.5" y="65.5" width="19.0" height="19.0" rx="4" fill="#86efac"/>
+  <rect x="87.5" y="65.5" width="19.0" height="19.0" rx="4" fill="#fde047"/>
+  <rect x="21.5" y="87.5" width="19.0" height="19.0" rx="4" fill="#86efac"/>
+  <rect x="43.5" y="87.5" width="19.0" height="19.0" rx="4" fill="#fde047"/>
+  <rect x="65.5" y="87.5" width="19.0" height="19.0" rx="4" fill="#fde047"/>
+  <text x="75.0" y="101.8" font-family="Arial,sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="#0f172a">★</text><rect x="87.5" y="87.5" width="19.0" height="19.0" rx="4" fill="#fde047"/>
+</svg>

@@ -1,0 +1,40 @@
+.so-panel {
+  max-width: 520px;
+  touch-action: none;
+}
+.wall {
+  fill: light-dark(#94a3b8, #0f172a);
+}
+.floor {
+  fill: light-dark(#fef3c7, #44403c);
+}
+.goal {
+  fill: none;
+  stroke: #dc2626;
+  stroke-width: 1;
+}
+.box,
+.man {
+  transition: transform 0.09s linear;
+}
+.box rect {
+  fill: #d97706;
+  stroke: #78350f;
+  stroke-width: 0.8;
+}
+.box path {
+  stroke: #78350f;
+  stroke-width: 0.8;
+}
+.box.home rect {
+  fill: #22c55e;
+}
+.man circle {
+  fill: #2563eb;
+  stroke: #fff;
+  stroke-width: 0.6;
+}
+.man .eye {
+  fill: #fff;
+  stroke: none;
+}

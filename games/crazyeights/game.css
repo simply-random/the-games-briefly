@@ -1,0 +1,43 @@
+.ce-foes {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.ce-foe {
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+.ce-foe.on {
+  background: color-mix(in srgb, var(--game-accent) 24%, transparent);
+}
+.ce-backs {
+  --cw: 24px;
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+.ce-backs .pc + .pc {
+  margin-left: -15px;
+}
+.ce-piles {
+  --cw: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+.ce-suit {
+  width: 40px;
+  font-size: 40px;
+}
+.ce-suit.red,
+.ce-pick.red {
+  color: var(--danger);
+}
+.ce-pick {
+  font-size: 22px;
+}

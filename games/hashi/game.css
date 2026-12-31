@@ -1,0 +1,44 @@
+.ha-board {
+  background: light-dark(#e0f2fe, #0c2238);
+  touch-action: manipulation;
+}
+.ha-board .hit {
+  stroke: transparent;
+  stroke-width: 30;
+}
+.ha-board .guide {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.6;
+}
+.ha-board [role='button']:hover .guide,
+.ha-board [role='button']:focus-visible .guide {
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 1;
+}
+.ha-board .bridge {
+  stroke: var(--strong);
+  stroke-width: 3;
+}
+.island {
+  pointer-events: none;
+}
+.island circle {
+  fill: var(--surface);
+  stroke: var(--strong);
+  stroke-width: 2;
+}
+.island text {
+  fill: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.island.full circle {
+  fill: light-dark(#86efac, #166534);
+}
+.island.over circle {
+  fill: light-dark(#fca5a5, #991b1b);
+}

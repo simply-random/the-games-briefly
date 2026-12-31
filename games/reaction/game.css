@@ -1,0 +1,46 @@
+.re-pad {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: min(56vh, 420px);
+  border: 0;
+  border-radius: 24px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.re-pad strong {
+  padding: 0 16px;
+  font-size: clamp(26px, 8vw, 46px);
+}
+.re-pad.wait {
+  background: #b91c1c;
+}
+.re-pad.go {
+  background: #16a34a;
+}
+.re-pad.early {
+  background: #b45309;
+}
+.re-times {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+.re-times li {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--glass-bg);
+}

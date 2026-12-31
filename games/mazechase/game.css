@@ -1,0 +1,30 @@
+.mc-board {
+  background: light-dark(#fef9c3, #1c1917);
+  touch-action: none;
+}
+.mc-wall {
+  fill: light-dark(#a16207, #57534e);
+}
+.mc-crumb {
+  fill: light-dark(#92400e, #fcd34d);
+}
+.mc-cheese {
+  fill: #facc15;
+  stroke: #a16207;
+  stroke-width: 0.05;
+}
+.mc-mouse {
+  fill: #94a3b8;
+  stroke: #0f172a;
+  stroke-width: 0.03;
+}
+.mc-ear {
+  fill: #f9a8d4;
+  stroke: #475569;
+  stroke-width: 0.04;
+}
+.mc-tail {
+  fill: none;
+  stroke: #f9a8d4;
+  stroke-width: 0.07;
+}

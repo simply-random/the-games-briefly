@@ -1,0 +1,12 @@
+.vp-hand {
+  --cw: clamp(52px, 16vw, 92px);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 22px 0 6px;
+  text-align: center;
+}
+.vp-hand small {
+  color: var(--game-accent);
+  font-weight: 800;
+}

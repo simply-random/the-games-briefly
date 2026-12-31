@@ -1,0 +1,63 @@
+.bf-panel {
+  max-width: 440px;
+}
+.bf-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+}
+.bf-cell {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 1;
+  border-radius: 15%;
+  background: var(--surface-2);
+}
+.bf-cell.on {
+  background: var(--c);
+  box-shadow: inset 0 -3px 4px rgba(0, 0, 0, 0.2);
+}
+.bf-cell.ghost {
+  background: color-mix(in srgb, var(--c) 55%, transparent);
+}
+.bf-cell.flash {
+  animation: bf-flash 0.4s ease;
+}
+@keyframes bf-flash {
+  from {
+    background: #fff;
+    transform: scale(1.1);
+  }
+}
+.bf-tray {
+  --u: clamp(15px, 5vw, 22px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(100%, 440px);
+}
+.bf-slot {
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 5 + 16px);
+  border: 2px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--glass-bg);
+  cursor: grab;
+  touch-action: none;
+}
+.bf-slot.sel {
+  border-color: var(--game-accent);
+}
+.bf-slot.blocked {
+  opacity: 0.35;
+}
+.bf-drag {
+  --u: min(calc((100vw - 48px) / 10), 41px);
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0.85;
+  transform: translate(-50%, -100%);
+}

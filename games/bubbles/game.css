@@ -1,0 +1,20 @@
+.bu-board {
+  background: light-dark(#e2e8f0, #0f172a);
+  touch-action: none;
+  cursor: crosshair;
+}
+.bu-sign {
+  font-size: 0.46px;
+  text-anchor: middle;
+  fill: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+.bu-guide {
+  fill: var(--strong);
+  opacity: 0.6;
+}
+.bu-limit {
+  stroke: var(--danger);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.2 0.2;
+}

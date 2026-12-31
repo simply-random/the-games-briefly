@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#1e3a8a"/>
+  <rect x="16" y="26" width="96" height="64" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="4"/>
+  <rect x="23" y="40" width="14" height="32" rx="3" fill="#fff"/>
+  <text x="30" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#dc2626">T</text><rect x="40" y="40" width="14" height="32" rx="3" fill="#fff"/>
+  <text x="47" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#dc2626">J</text><rect x="57" y="40" width="14" height="32" rx="3" fill="#fff"/>
+  <text x="64" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#dc2626">Q</text><rect x="74" y="40" width="14" height="32" rx="3" fill="#fff"/>
+  <text x="81" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#dc2626">K</text><rect x="91" y="40" width="14" height="32" rx="3" fill="#fff"/>
+  <text x="98" y="62" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#dc2626">A</text><circle cx="30" cy="102" r="5" fill="#facc15"/>
+  <circle cx="47" cy="102" r="5" fill="#facc15"/>
+  <circle cx="64" cy="102" r="5" fill="#facc15"/>
+  <circle cx="81" cy="102" r="5" fill="#facc15"/>
+  <circle cx="98" cy="102" r="5" fill="#facc15"/>
+</svg>

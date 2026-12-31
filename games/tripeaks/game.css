@@ -1,0 +1,18 @@
+.tp-board {
+  --cw: clamp(29px, 8.4vw, 60px);
+  position: relative;
+  height: calc(var(--cw) * 3.7);
+}
+.tp-board .pc {
+  position: absolute;
+}
+.tp-piles {
+  --cw: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-weight: 700;
+}

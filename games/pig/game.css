@@ -1,0 +1,40 @@
+.pi-panel {
+  max-width: 440px;
+  display: grid;
+  gap: 16px;
+}
+.pi-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: center;
+  font-weight: 700;
+}
+.pi-scores > div {
+  padding: 10px;
+  border: 2px solid var(--glass-border);
+  border-radius: 14px;
+}
+.pi-scores .on {
+  border-color: var(--game-accent);
+}
+.pi-scores strong {
+  display: block;
+  font-size: 36px;
+}
+.pi-scores progress {
+  width: 100%;
+  accent-color: var(--game-accent);
+}
+.pi-die {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 32px;
+  font-weight: 800;
+}
+.pi-die .k-die {
+  width: 96px;
+  height: 96px;
+}

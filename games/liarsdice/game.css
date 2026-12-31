@@ -1,0 +1,62 @@
+.ld-panel {
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.ld-player {
+  display: grid;
+  grid-template-columns: minmax(40px, auto) minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--glass-border);
+  border-radius: 14px;
+  min-height: 58px;
+}
+.ld-player.on {
+  border-color: var(--game-accent);
+}
+.ld-player.out {
+  opacity: 0.4;
+}
+.ld-dice {
+  display: flex;
+  gap: 4px;
+}
+.ld-dice .k-die {
+  flex: 0 1 40px;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+}
+.ld-bid {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-weight: 800;
+}
+.ld-bid .k-die {
+  width: 26px;
+  height: 26px;
+}
+.ld-draft {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 24px;
+}
+.ld-face {
+  padding: 3px;
+  border: 3px solid transparent;
+  border-radius: 13px;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+.ld-face.sel {
+  border-color: var(--game-accent);
+}

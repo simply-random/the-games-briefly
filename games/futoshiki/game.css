@@ -1,0 +1,30 @@
+.k-grid {
+  gap: 20px;
+  padding: 10px;
+  background: var(--tile-bg);
+  overflow: visible;
+}
+.k-cell {
+  border: 1.5px solid var(--muted);
+  border-radius: 8px;
+}
+.fu-sign {
+  position: absolute;
+  z-index: 1;
+  color: var(--strong);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 20px;
+  pointer-events: none;
+}
+.fu-sign.across {
+  left: calc(100% + 1px);
+  width: 20px;
+  text-align: center;
+}
+.fu-sign.down {
+  top: calc(100% + 1px);
+  left: 0;
+  right: 0;
+  text-align: center;
+}

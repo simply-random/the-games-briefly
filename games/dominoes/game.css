@@ -1,0 +1,78 @@
+.do-foes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.do-foes span {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--tile-bg);
+}
+.do-foes .on {
+  background: color-mix(in srgb, var(--game-accent) 40%, transparent);
+}
+.do-table {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 8px 2px;
+  min-height: 190px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: radial-gradient(circle, #15803d, #14532d);
+}
+.do-tile {
+  width: 60px;
+  height: 30px;
+  flex: none;
+}
+.do-tile.up {
+  width: 30px;
+  height: 60px;
+}
+.do-tile rect {
+  fill: #fffbeb;
+  stroke: #334155;
+}
+.do-tile path {
+  stroke: #94a3b8;
+}
+.do-tile circle {
+  fill: #0f172a;
+}
+.do-hand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.do-pick {
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+.do-pick .do-tile {
+  width: 38px;
+  height: 76px;
+}
+.do-pick.sel {
+  border-color: var(--accent);
+  transform: translateY(-6px);
+}
+.do-pick.dim {
+  opacity: 0.45;
+}
+.do-pick:disabled {
+  cursor: default;
+}

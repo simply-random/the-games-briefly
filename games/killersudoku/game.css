@@ -1,0 +1,45 @@
+.box-r {
+  box-shadow: 2px 0 0 var(--strong);
+  z-index: 1;
+}
+.box-b {
+  box-shadow: 0 2px 0 var(--strong);
+  z-index: 1;
+}
+.box-r.box-b {
+  box-shadow:
+    2px 0 0 var(--strong),
+    0 2px 0 var(--strong),
+    2px 2px 0 var(--strong);
+}
+.ks-cage {
+  position: absolute;
+  inset: 2px;
+  border: 0 dashed var(--muted);
+  pointer-events: none;
+}
+.ks-cage.t {
+  border-top-width: 1.5px;
+}
+.ks-cage.b {
+  border-bottom-width: 1.5px;
+}
+.ks-cage.l {
+  border-left-width: 1.5px;
+}
+.ks-cage.r {
+  border-right-width: 1.5px;
+}
+.ks-sum {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  padding: 0 2px 1px 1px;
+  background: var(--surface);
+  color: var(--strong);
+  font-size: clamp(9px, 2.5vw, 12px);
+  font-weight: 800;
+}
+.k-notes {
+  margin-top: 22%;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#134e4a"/>
+  <rect x="21.5" y="21.5" width="26.3" height="26.3" rx="4" fill="#14b8a6"/>
+  <text x="34.7" y="41.1" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#fff">L</text><rect x="50.8" y="21.5" width="26.3" height="26.3" rx="4" fill="#ccfbf1"/>
+  <text x="64.0" y="41.1" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f766e">E</text><rect x="80.2" y="21.5" width="26.3" height="26.3" rx="4" fill="#ccfbf1"/>
+  <text x="93.3" y="41.1" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f766e">T</text><rect x="21.5" y="50.8" width="26.3" height="26.3" rx="4" fill="#ccfbf1"/>
+  <text x="34.7" y="70.5" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f766e">I</text><rect x="50.8" y="50.8" width="26.3" height="26.3" rx="4" fill="#14b8a6"/>
+  <text x="64.0" y="70.5" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#fff">T</text><rect x="80.2" y="50.8" width="26.3" height="26.3" rx="4" fill="#14b8a6"/>
+  <text x="93.3" y="70.5" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#fff">E</text><rect x="21.5" y="80.2" width="26.3" height="26.3" rx="4" fill="#ccfbf1"/>
+  <text x="34.7" y="99.8" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f766e">G</text><rect x="50.8" y="80.2" width="26.3" height="26.3" rx="4" fill="#ccfbf1"/>
+  <text x="64.0" y="99.8" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f766e">R</text><rect x="80.2" y="80.2" width="26.3" height="26.3" rx="4" fill="#ccfbf1"/>
+  <text x="93.3" y="99.8" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f766e">D</text>
+</svg>

@@ -1,0 +1,41 @@
+.gr-ai {
+  --cw: 34px;
+  --overlap: -14px;
+  padding-top: 0;
+}
+.gr-piles {
+  --cw: 66px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 14px 0;
+}
+.pc.gr-meld {
+  background: #dcfce7;
+}
+.gr-show {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.gr-show h2 {
+  margin: 4px 0 0;
+}
+.gr-groups {
+  --cw: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.gr-group {
+  display: flex;
+}
+.gr-group .pc + .pc {
+  margin-left: -16px;
+}
+.gr-group.loose .pc {
+  background: #fee2e2;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#1e3a8a"/>
+  <path d="M10 100L34 48L50 82L66 34L84 80L98 52L118 100Z" fill="#60a5fa"/>
+  <path d="M66 34L58 58L66 52L74 58Z" fill="#fff"/>
+  <g transform="rotate(0 64 86)"><rect x="44" y="58" width="40" height="56" rx="6" fill="#fff"/>
+  <text x="64" y="96" font-family="Arial,sans-serif" font-size="26" font-weight="800" text-anchor="middle" fill="#1d4ed8">A</text></g>
+</svg>

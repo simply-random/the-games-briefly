@@ -1,0 +1,56 @@
+.k-cell {
+  color: #0f172a;
+}
+.k-cell.m1 {
+  color: #64748b;
+}
+.k-cell.err {
+  color: #b91c1c;
+  box-shadow: inset 0 0 0 3px #dc2626;
+}
+.er::after,
+.eb::before {
+  content: '';
+  position: absolute;
+  background: #0f172a;
+  z-index: 1;
+}
+.er::after {
+  top: -1px;
+  bottom: -1px;
+  right: -2px;
+  width: 3px;
+}
+.eb::before {
+  left: -1px;
+  right: -1px;
+  bottom: -2px;
+  height: 3px;
+}
+.k-cell.g0 {
+  background: #fca5a5;
+}
+.k-cell.g1 {
+  background: #93c5fd;
+}
+.k-cell.g2 {
+  background: #86efac;
+}
+.k-cell.g3 {
+  background: #fde047;
+}
+.k-cell.g4 {
+  background: #d8b4fe;
+}
+.k-cell.g5 {
+  background: #fdba74;
+}
+.k-cell.g6 {
+  background: #67e8f9;
+}
+.k-cell.g7 {
+  background: #f9a8d4;
+}
+.k-cell.g8 {
+  background: #cbd5e1;
+}

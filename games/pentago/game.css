@@ -1,0 +1,64 @@
+.pe-panel {
+  max-width: 460px;
+}
+.pe-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pe-quad {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8%;
+  padding: 7%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: #991b1b;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+.pe-hole {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #7f1d1d;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+.pe-hole:not(:disabled) {
+  cursor: pointer;
+}
+.pe-hole.p1 {
+  background: radial-gradient(circle at 35% 30%, #64748b, #020617);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.pe-hole.p2 {
+  background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.pe-hole.last {
+  outline: 3px solid #fde047;
+}
+.pe-twist {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  pointer-events: none;
+}
+.pe-twist button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fde047;
+  color: #0f172a;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}

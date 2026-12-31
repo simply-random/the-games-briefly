@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#14532d"/>
+  <circle cx="28" cy="28" r="4" fill="#bbf7d0"/>
+  <circle cx="28" cy="52" r="4" fill="#bbf7d0"/>
+  <circle cx="28" cy="76" r="4" fill="#bbf7d0"/>
+  <circle cx="28" cy="100" r="4" fill="#bbf7d0"/>
+  <circle cx="52" cy="28" r="4" fill="#bbf7d0"/>
+  <circle cx="52" cy="52" r="4" fill="#bbf7d0"/>
+  <circle cx="52" cy="76" r="4" fill="#bbf7d0"/>
+  <circle cx="52" cy="100" r="4" fill="#bbf7d0"/>
+  <circle cx="76" cy="28" r="4" fill="#bbf7d0"/>
+  <circle cx="76" cy="52" r="4" fill="#bbf7d0"/>
+  <circle cx="76" cy="76" r="4" fill="#bbf7d0"/>
+  <circle cx="76" cy="100" r="4" fill="#bbf7d0"/>
+  <circle cx="100" cy="28" r="4" fill="#bbf7d0"/>
+  <circle cx="100" cy="52" r="4" fill="#bbf7d0"/>
+  <circle cx="100" cy="76" r="4" fill="#bbf7d0"/>
+  <circle cx="100" cy="100" r="4" fill="#bbf7d0"/>
+  <path d="M28 28H76V52H100V100H52V76H28Z" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="72" font-family="Arial,sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">3</text>
+</svg>

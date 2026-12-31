@@ -1,0 +1,37 @@
+.mo-field {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: light-dark(#86efac, #14532d);
+  touch-action: none;
+}
+.mo-hole {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+.mo-hole svg {
+  width: 100%;
+  overflow: hidden;
+}
+.mo-front {
+  fill: light-dark(#86efac, #14532d);
+}
+.mo-pop {
+  animation: mo-up 0.12s ease-out;
+}
+.mo-pop.hit {
+  transform: translateY(18px) scaleY(0.8);
+  opacity: 0.7;
+}
+@keyframes mo-up {
+  from {
+    transform: translateY(50px);
+  }
+}

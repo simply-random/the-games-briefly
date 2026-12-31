@@ -1,0 +1,32 @@
+.fg-panel {
+  max-width: 480px;
+}
+.fg-panel svg {
+  background: light-dark(#dcfce7, #14291c);
+}
+.fg-line path {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.hit {
+  fill: transparent;
+}
+.dot {
+  fill: var(--muted);
+}
+.target .dot {
+  fill: var(--game-accent);
+}
+.goose {
+  fill: #fff;
+  stroke: #475569;
+  stroke-width: 2;
+}
+.fox {
+  fill: #ea580c;
+  stroke: #7c2d12;
+  stroke-width: 1.5;
+}
+.sel .hit {
+  fill: color-mix(in srgb, var(--game-accent) 45%, transparent);
+}

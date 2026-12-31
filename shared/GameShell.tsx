@@ -71,8 +71,8 @@ export function GameShell({
     }
   }, [displayTitle, langSetting]);
 
-  const isSubpath = import.meta.env.BASE_URL !== '/';
-  const hubHref = isSubpath ? '../' : import.meta.env.DEV ? 'http://localhost:5190/' : null;
+  const besideHub = import.meta.env.VITE_IN_SUITE || import.meta.env.BASE_URL !== '/';
+  const hubHref = besideHub ? '../' : import.meta.env.DEV ? 'http://localhost:5190/' : null;
 
   const changeSoundVolume = (next: SoundVolume) => {
     setSoundVolumeState(next);

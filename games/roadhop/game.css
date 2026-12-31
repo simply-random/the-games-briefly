@@ -1,0 +1,22 @@
+.rh-board {
+  touch-action: none;
+}
+.rh-grass {
+  fill: light-dark(#86efac, #166534);
+}
+.rh-water {
+  fill: light-dark(#38bdf8, #0c4a6e);
+}
+.rh-road {
+  fill: #334155;
+}
+.rh-mark {
+  stroke: #cbd5e1;
+  stroke-width: 0.04;
+  stroke-dasharray: 0.4 0.4;
+}
+.rh-log {
+  fill: #92400e;
+  stroke: #451a03;
+  stroke-width: 0.05;
+}

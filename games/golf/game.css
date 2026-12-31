@@ -1,0 +1,21 @@
+.go-columns {
+  --cw: clamp(38px, 11.6vw, 76px);
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  height: calc(var(--cw) * 3.25);
+}
+.go-column {
+  position: relative;
+  width: var(--cw);
+}
+.go-column .pc {
+  position: absolute;
+}
+.go-piles {
+  --cw: 66px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+}

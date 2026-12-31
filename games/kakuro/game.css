@@ -1,0 +1,22 @@
+.k-cell.ka-black {
+  background: light-dark(#334155, #020617);
+  cursor: default;
+}
+.ka-clue {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom left, transparent calc(50% - 0.5px), #94a3b8 50%, transparent calc(50% + 0.5px));
+  color: #f8fafc;
+  font-size: calc(min(100vw - 48px, 460px) / var(--n) * 0.29);
+}
+.ka-clue b {
+  position: absolute;
+}
+.ka-clue .across {
+  top: 10%;
+  right: 8%;
+}
+.ka-clue .down {
+  bottom: 10%;
+  left: 8%;
+}
