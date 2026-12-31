@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getTodayKey, isDailyCompleted, recordDailyCompletion } from '../../shared/daily';
+import { getDailyDate, dateOf, isDailyUrl, isDailyCompleted, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   evaluateGuess,
   getDailyWord,
@@ -32,13 +33,16 @@ export function AppWord() {
   const [prefs, setPrefs] = useState<WordPrefs>(() =>
     loadGamePrefs<WordPrefs>('wordplay', { hardMode: false }),
   );
-  const [mode, setMode] = useState<WordMode>('daily');
-  const [target, setTarget] = useState<string>(() => getDailyWord());
-  const [guesses, setGuesses] = useState<string[]>([]);
+  const todayKey = useMemo(() => getDailyDate(), []);
+  const daily = useSaved('wordplay', todayKey);
+  const free = useSaved('wordplay');
+  const saved = daily.found || isDailyUrl() ? daily : free;
+  const [mode, setMode] = useState<WordMode>(() => saved.get<WordMode>('mode', () => 'daily'));
+  const [target, setTarget] = useState<string>(() => saved.get<string>('target', () => getDailyWord(dateOf(todayKey))));
+  const [guesses, setGuesses] = useState<string[]>(() => saved.get<string[]>('guesses', () => []));
   const [current, setCurrent] = useState('');
   const [status, setStatus] = useState<'playing' | 'won' | 'lost'>('playing');
   const [toast, setToast] = useState('');
-  const todayKey = useMemo(() => getTodayKey(), []);
   const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('wordplay', todayKey));
   const [stat, setStat] = useState(() => loadGameStat('wordplay'));
 
@@ -50,13 +54,13 @@ export function AppWord() {
 
   const startMode = useCallback((nextMode: WordMode) => {
     setMode(nextMode);
-    setTarget(nextMode === 'daily' ? getDailyWord() : getRandomWord());
+    setTarget(nextMode === 'daily' ? getDailyWord(dateOf(todayKey)) : getRandomWord());
     setGuesses([]);
     setCurrent('');
     setStatus('playing');
     setToast('');
     sfx.tap();
-  }, []);
+  }, [todayKey]);
 
   const submit = useCallback(() => {
     if (status !== 'playing') return;
@@ -126,6 +130,7 @@ export function AppWord() {
 
   const kbStatuses = useMemo(() => getKeyboardStatuses(guesses, target), [guesses, target]);
 
+  useSave('wordplay', guesses.length > 0 && status === 'playing', { mode, target, guesses }, mode === 'daily' ? todayKey : undefined);
   return (
     <GameShell
       title="Wordplay"

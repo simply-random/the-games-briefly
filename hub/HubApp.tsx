@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSPropert
 import { downloadSaveBackup, importSaveData, resetAllStats } from '../shared/backup';
 import {
   DAILY_GAME_IDS,
+  dateOf,
   getDailyStreak,
   getTodayKey,
   isDailyCompleted,
@@ -15,18 +16,30 @@ import {
   isLanguageSetting,
   t,
   tOptional,
+  useLanguage,
   useLanguageSetting,
   type MessageKey,
 } from '../shared/i18n';
 import { Modal } from '../shared/Modal';
+import { loadUnlocked, unlockNew, ACHIEVEMENTS } from '../shared/achievements';
 import { registerOfflineSW } from '../shared/pwa';
 import { loadOpened, type OpenedStore } from '../shared/recent';
 import { formatTime, loadAllStats, type GameId, type GameStat, type StatsStore } from '../shared/stats';
 import { useTheme, type ThemeSetting } from '../shared/theme';
+import { dropSave, listSaves, type SavedGame } from '../shared/save';
+import { AchievementList } from './AchievementList';
+import { DailyCalendar } from './DailyCalendar';
 import { HUB_GAMES, type GameEntry } from './games';
 
 const FAVORITES_KEY = 'the-games-briefly-favorites';
 const VIEW_KEY = 'the-games-briefly-hub-view';
+
+const GAME_BY_ID = new Map<string, GameEntry>(HUB_GAMES.map((g) => [g.id, g]));
+const knownSaves = () => listSaves().filter((s) => GAME_BY_ID.has(s.id));
+function currentUnlocked(): Record<string, number> {
+  unlockNew();
+  return loadUnlocked();
+}
 
 /** Days a game counts as new after its release. */
 const NEW_DAYS = 60;
@@ -104,9 +117,14 @@ function formatStatBadge(game: GameEntry, stat?: GameStat): string | null {
 export function HubApp() {
   const [theme, setTheme] = useTheme();
   const [langSetting, setLangSetting] = useLanguageSetting();
+  const lang = useLanguage();
   const [stats, setStats] = useState<StatsStore>(() => loadAllStats());
   const [dailyStore, setDailyStore] = useState<DailyStore>(() => loadDailyStore());
   const [opened, setOpened] = useState<OpenedStore>(() => loadOpened());
+  const [saves, setSaves] = useState<SavedGame[]>(knownSaves);
+  const [unlocked, setUnlocked] = useState(currentUnlocked);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [achOpen, setAchOpen] = useState(false);
   const [favorites, setFavorites] = useState<GameId[]>(() => loadFavorites());
   const [viewMode, setViewMode] = useState<ViewMode>(() => loadInitialView());
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
@@ -124,6 +142,8 @@ export function HubApp() {
     const refresh = () => {
       setStats(loadAllStats());
       setOpened(loadOpened());
+      setSaves(knownSaves());
+      setUnlocked(currentUnlocked());
       setDailyStore(loadDailyStore());
       setFavorites(loadFavorites());
     };
@@ -206,6 +226,8 @@ export function HubApp() {
       const res = importSaveData(text);
       if (res.ok) {
         setStats(loadAllStats());
+        setSaves(knownSaves());
+        setUnlocked(currentUnlocked());
         setDailyStore(loadDailyStore());
         setFavorites(loadFavorites());
         setBackupMsg({
@@ -223,6 +245,7 @@ export function HubApp() {
     resetAllStats();
     setStats(loadAllStats());
     setOpened(loadOpened());
+    setUnlocked(currentUnlocked());
     setDailyStore(loadDailyStore());
     setConfirmReset(false);
     setBackupMsg({ kind: 'ok', text: t('stats.resetDone') });
@@ -231,6 +254,8 @@ export function HubApp() {
   const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL
     : `${import.meta.env.BASE_URL}/`;
+  const reached = ACHIEVEMENTS.filter((a) => unlocked[a.id]).length;
+  const dailyHref = (game: GameEntry, date: string) => `${getHref(game)}?daily=1${date === todayKey ? '' : `&date=${date}`}`;
   const getHref = (game: GameEntry) =>
     import.meta.env.DEV ? `http://localhost:${game.devPort}/` : `${baseUrl}${game.id}/`;
 
@@ -411,6 +436,16 @@ export function HubApp() {
               <Icon name="chart" size={16} />
               <span>{t('stats.button')}</span>
             </button>
+            <button
+              type="button"
+              className="hub-tool-btn"
+              onClick={() => setAchOpen(true)}
+              title={t('ach.title')}
+              aria-label={`${t('ach.title')} ${reached}/${ACHIEVEMENTS.length}`}
+            >
+              <Icon name="trophy" size={16} />
+              <span>{`${reached}/${ACHIEVEMENTS.length}`}</span>
+            </button>
 
             <select
               className="lang-select"
@@ -516,6 +551,48 @@ export function HubApp() {
           </div>
         </nav>
 
+        {showShelves && saves.length > 0 && (
+          <section className="hub-shelf-section" aria-label={t('ui.continue')}>
+            <h2 className="hub-section-title">{t('ui.continue')}</h2>
+            <div className="hub-recent-strip">
+              {saves.map((save) => {
+                const game = GAME_BY_ID.get(save.id)!;
+                const gameName = tOptional(`game.${game.id}.name`) ?? game.name;
+                return (
+                  <div
+                    key={`${save.id}${save.date ?? ''}`}
+                    className="hub-recent-chip hub-save-chip"
+                    style={{ '--card-accent': game.accent } as CSSProperties}
+                  >
+                    <a href={save.date ? dailyHref(game, save.date) : getHref(game)}>
+                      <img src={game.icon} alt="" width={32} height={32} className="hub-recent-icon" />
+                      <div className="hub-recent-meta">
+                        <span className="hub-recent-name">{gameName}</span>
+                        {save.date && (
+                          <span className="hub-recent-stat">
+                            {t('ui.daily')} · {dateOf(save.date).toLocaleDateString(lang, { day: 'numeric', month: 'short' })}
+                          </span>
+                        )}
+                      </div>
+                    </a>
+                    <button
+                      type="button"
+                      aria-label={`${t('hub.discard')}: ${gameName}`}
+                      title={t('hub.discard')}
+                      onClick={() => {
+                        dropSave(save.id, save.date);
+                        setSaves(knownSaves());
+                      }}
+                    >
+                      <Icon name="close" size={13} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {showShelves && (
           <section className="hub-daily-section" aria-label={t('daily.hubTitle')}>
             <div className="hub-daily-head">
@@ -526,12 +603,17 @@ export function HubApp() {
                   {dailyStreak.todayCount}/{dailyGames.length}
                 </span>
               </div>
-              {dailyStreak.current > 0 && (
-                <span className="hub-daily-streak">
-                  <Icon name="flame" size={13} />
-                  {t('daily.streakBadge', { count: dailyStreak.current })}
-                </span>
-              )}
+              <div className="hub-daily-side">
+                {dailyStreak.current > 0 && (
+                  <span className="hub-daily-streak">
+                    <Icon name="flame" size={13} />
+                    {t('daily.streakBadge', { count: dailyStreak.current })}
+                  </span>
+                )}
+                <button type="button" className="hub-past-btn" onClick={() => setCalendarOpen(true)}>
+                  {t('daily.past')}
+                </button>
+              </div>
             </div>
             <div className="hub-daily-strip">
               {dailyGames.map(({ id, game }) => {
@@ -540,7 +622,7 @@ export function HubApp() {
                 return (
                   <a
                     key={game.id}
-                    href={`${getHref(game)}?daily=1`}
+                    href={dailyHref(game, todayKey)}
                     className={`hub-daily-chip${done ? ' is-done' : ''}`}
                     style={{ '--card-accent': game.accent } as CSSProperties}
                   >
@@ -554,7 +636,7 @@ export function HubApp() {
                             {t('daily.done')}
                           </>
                         ) : (
-                          t('daily.play')
+                          t(saves.some((s) => s.id === id && s.date === todayKey) ? 'ui.continue' : 'daily.play')
                         )}
                       </span>
                     </div>
@@ -638,6 +720,13 @@ export function HubApp() {
 
         <footer className="hub-footer">{t('hub.footer')}</footer>
       </div>
+
+      <Modal open={calendarOpen} title={t('daily.past')} onClose={() => setCalendarOpen(false)}>
+        <DailyCalendar store={dailyStore} games={GAME_BY_ID} href={dailyHref} />
+      </Modal>
+      <Modal open={achOpen} title={`${t('ach.title')} · ${reached}/${ACHIEVEMENTS.length}`} onClose={() => setAchOpen(false)}>
+        <AchievementList stats={stats} daily={dailyStore} unlocked={unlocked} />
+      </Modal>
 
       <Modal open={statsOpen} title={t('stats.modalTitle')} onClose={() => setStatsOpen(false)}>
         <div className="stats-modal-body">

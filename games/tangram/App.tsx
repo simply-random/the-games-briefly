@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Row, useKeys, usePrefs, useResult } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
 import { withAt } from '../../shared/util';
+import { useSave, useSaved } from '../../shared/save';
 import { createTangram, polygonOf, snapPose, tangramSolved, TRAY, VIEW_H, VIEW_W, type Pose } from './engine';
 
 const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#06b6d4', '#ec4899'];
@@ -13,11 +14,12 @@ export function AppTangram() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('tangram', { level: 1, reached: 1 });
   const puzzle = useMemo(() => createTangram(prefs.level), [prefs.level]);
-  const [poses, setPoses] = useState<readonly Pose[]>(TRAY);
-  const [order, setOrder] = useState([0, 1, 2, 3, 4, 5, 6]);
+  const saved = useSaved('tangram');
+  const [poses, setPoses] = useState<readonly Pose[]>(() => saved.get<readonly Pose[]>('poses', () => TRAY));
+  const [order, setOrder] = useState(() => saved.get('order', () => [0, 1, 2, 3, 4, 5, 6]));
   const [sel, setSel] = useState(-1);
   const [held, setHeld] = useState(false);
-  const [hints, setHints] = useState(0);
+  const [hints, setHints] = useState(() => saved.get('hints', () => 0));
   const svg = useRef<SVGSVGElement>(null);
   const grab = useRef<{ dx: number; dy: number; startX: number; startY: number } | null>(null);
   const done = useMemo(() => !held && tangramSolved(puzzle, poses), [held, puzzle, poses]);
@@ -65,6 +67,7 @@ export function AppTangram() {
     return true;
   });
 
+  useSave('tangram', !done && poses.some((p, i) => p.x !== TRAY[i].x || p.y !== TRAY[i].y || p.rot !== TRAY[i].rot || p.flip !== TRAY[i].flip), { poses, order, hints });
   return (
     <GameShell
       title="Tangram"

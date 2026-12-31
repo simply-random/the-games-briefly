@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   HAND_ORDER,
   SHOGI_ENGLISH,
@@ -117,7 +118,8 @@ export function AppShogi() {
     }),
   );
 
-  const [history, setHistory] = useState<ShogiState[]>(() => [createShogiState()]);
+  const saved = useSaved('shogi');
+  const [history, setHistory] = useState<ShogiState[]>(() => saved.get<ShogiState[]>('history', () => [createShogiState()]));
   const [selection, setSelection] = useState<Selection | null>(null);
   const [pendingPromo, setPendingPromo] = useState<ShogiMove[] | null>(null);
 
@@ -389,6 +391,7 @@ export function AppShogi() {
       ? state.board[pendingPromo[0].from[0]][pendingPromo[0].from[1]]
       : null;
 
+  useSave('shogi', history.length > 1 && state.status === 'playing', { history: history });
   return (
     <GameShell
       title="Shogi"

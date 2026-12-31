@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Die, Seg, Status, svgButton, useDelayed, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
 import { range } from '../../shared/util';
+import { useSave, useSaved } from '../../shared/save';
 import {
   chooseLudo, HOME, movable, moveLudo, mustPass, newLudo, passLudo, rollLudo, SAFE, squareOf, TRACK, trackIndex, YARD,
 } from './engine';
@@ -19,7 +20,8 @@ const YARDS = [
 export function AppLudo() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('ludo', { players: 4, tokens: 2 });
-  const [s, setS] = useState(() => newLudo(prefs.players, prefs.tokens));
+  const saved = useSaved('ludo');
+  const [s, setS] = useState(() => saved.get('s', () => newLudo(prefs.players, prefs.tokens)));
   const over = s.winner >= 0;
   useResult('ludo', over, () => ({ won: s.winner === 0 }));
   const restart = (players = prefs.players, tokens = prefs.tokens) => {
@@ -65,6 +67,7 @@ export function AppLudo() {
     return [r + 0.5 + spread * 0.5, c + 0.5 + spread];
   };
 
+  useSave('ludo', !over && (s.die !== null || s.turn > 0 || s.tokens.some((own) => own.some((x) => x >= 0))), { s });
   return (
     <GameShell
       title="Ludo"

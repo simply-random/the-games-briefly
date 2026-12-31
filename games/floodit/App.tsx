@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyFloodColor,
   createFloodState,
@@ -27,8 +28,9 @@ export function AppFloodIt() {
       showSymbols: false,
     }),
   );
-  const [state, setState] = useState<FloodState>(() => createFloodState(prefs.size, 6));
-  const [history, setHistory] = useState<FloodState[]>([]);
+  const saved = useSaved('floodit');
+  const [state, setState] = useState<FloodState>(() => saved.get<FloodState>('state', () => createFloodState(prefs.size, 6)));
+  const [history, setHistory] = useState<FloodState[]>(() => saved.get<FloodState[]>('history', () => []));
 
   const startNew = useCallback((size: FloodSize) => {
     setState(createFloodState(size, 6));
@@ -109,6 +111,7 @@ export function AppFloodIt() {
   const currentColor = state.grid[0][0];
   const wins = loadGameStat('floodit').wins;
 
+  useSave('floodit', state.moves > 0 && state.status === 'playing', { state, history: history });
   return (
     <GameShell
       title="Flood-It"

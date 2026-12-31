@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyGomokuMove,
   chooseGomokuAI,
@@ -26,7 +27,8 @@ export function AppGomoku() {
   const [prefs, setPrefs] = useState<GomokuPrefs>(() =>
     loadGamePrefs<GomokuPrefs>('gomoku', { mode: 'ai', difficulty: 'medium', size: 13 }),
   );
-  const [state, setState] = useState<GomokuState>(() => createGomokuState(prefs.size));
+  const saved = useSaved('gomoku');
+  const [state, setState] = useState<GomokuState>(() => saved.get<GomokuState>('state', () => createGomokuState(prefs.size)));
 
   const updatePrefs = (patch: Partial<GomokuPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -119,6 +121,7 @@ export function AppGomoku() {
     state.history.length > 0 && !(prefs.mode === 'ai' && state.turn === 2 && !state.over);
   const humanTurn = !state.over && !(prefs.mode === 'ai' && state.turn === 2);
 
+  useSave('gomoku', state.moveCount > 0 && !state.over, { state });
   return (
     <GameShell
       title="Gomoku"

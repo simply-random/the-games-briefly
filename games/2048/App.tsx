@@ -5,6 +5,7 @@ import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import { createInitialState, move, type Direction, type State2048 } from './engine';
 
 interface Prefs2048 {
@@ -17,10 +18,10 @@ export function App2048() {
   const [prefs, setPrefs] = useState<Prefs2048>(() =>
     loadGamePrefs<Prefs2048>('2048', { size: 4, target: 2048 }),
   );
-  const [state, setState] = useState<State2048>(() =>
-    createInitialState(Math.random, prefs.size, prefs.target),
-  );
-  const [prevState, setPrevState] = useState<State2048 | null>(null);
+  const saved = useSaved('2048');
+  const [state, setState] = useState<State2048>(() => saved.get<State2048>('state', () =>
+    createInitialState(Math.random, prefs.size, prefs.target)));
+  const [prevState, setPrevState] = useState<State2048 | null>(() => saved.get<State2048 | null>('prevState', () => null));
   const [best, setBest] = useState(() => loadGameStat('2048').bestScore ?? 0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -102,6 +103,7 @@ export function App2048() {
     return () => window.removeEventListener('keydown', onKey);
   }, [handleMove]);
 
+  useSave('2048', state.score > 0 && !state.over, { state, prevState });
   return (
     <GameShell
       title="2048"

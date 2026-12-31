@@ -5,6 +5,7 @@ import {
   Banner, Btn, Die, Row, Seg, Status, useDelayed, useKeys, usePrefs, useResult, VersusSettings, winsPill, type VersusPrefs,
 } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { holdPig, newPig, pigRolls, rollPig } from './engine';
 
 interface Prefs extends VersusPrefs {
@@ -14,7 +15,8 @@ interface Prefs extends VersusPrefs {
 export function AppPig() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs<Prefs>('pig', { mode: 'ai', level: 2, target: 100 });
-  const [s, setS] = useState(() => newPig(prefs.target));
+  const saved = useSaved('pig');
+  const [s, setS] = useState(() => saved.get('s', () => newPig(prefs.target)));
   const ai = prefs.mode === 'ai';
   const over = s.winner >= 0;
   const aiTurn = ai && s.turn === 1 && !over;
@@ -45,6 +47,7 @@ export function AppPig() {
   });
   const names = ai ? [t('ui.you'), t('ui.ai')] : [t('ui.player1'), t('ui.player2')];
 
+  useSave('pig', !over && (s.pot > 0 || s.turn > 0 || s.scores.some((x) => x > 0)), { s });
   return (
     <GameShell
       title="Pig"

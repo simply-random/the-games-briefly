@@ -5,12 +5,14 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Seg, Status, useDelayed, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { CardView, handStyle, TrickTable } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { chooseHearts, collectHearts, legalHearts, newHearts, nextHeartsHand, passCards, playHearts, pointsIn } from './engine';
 
 export function AppHearts() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('hearts', { target: 50 });
-  const [s, setS] = useState(() => newHearts(prefs.target));
+  const saved = useSaved('hearts');
+  const [s, setS] = useState(() => saved.get('s', () => newHearts(prefs.target)));
   const [picked, setPicked] = useState<Card[]>([]);
   const names = [t('ui.you'), t('ui.west'), t('ui.north'), t('ui.east')];
   const best = Math.min(...s.scores);
@@ -41,6 +43,7 @@ export function AppHearts() {
   };
   const receiver = names[s.passBy];
 
+  useSave('hearts', s.phase !== 'over' && (s.phase !== 'pass' || s.handNo > 1 || s.scores.some((x) => x > 0)), { s });
   return (
     <GameShell
       title="Hearts"

@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyMancalaMove,
   chooseMancalaAI,
@@ -49,10 +50,10 @@ export function AppMancala() {
       stonesPerPit: 4,
     }),
   );
-  const [state, setState] = useState<MancalaState>(() =>
-    createMancalaState(prefs.stonesPerPit),
-  );
-  const [history, setHistory] = useState<MancalaState[]>([]);
+  const saved = useSaved('mancala');
+  const [state, setState] = useState<MancalaState>(() => saved.get<MancalaState>('state', () =>
+    createMancalaState(prefs.stonesPerPit)));
+  const [history, setHistory] = useState<MancalaState[]>(() => saved.get<MancalaState[]>('history', () => []));
 
   const updatePrefs = (patch: Partial<MancalaPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -170,6 +171,7 @@ export function AppMancala() {
   // Bottom row displays P1 pits left-to-right: 0, 1, 2, 3, 4, 5
   const bottomPits = [0, 1, 2, 3, 4, 5];
 
+  useSave('mancala', state.lastPit !== null && !state.over, { state, history: history });
   return (
     <GameShell
       title="Mancala"

@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   createMahjongState,
   getAvailableMoves,
@@ -94,10 +95,11 @@ export function AppMahjong() {
     }),
   );
 
-  const [state, setState] = useState<MahjongState>(() => createMahjongState(prefs.layout));
+  const saved = useSaved('mahjong');
+  const [state, setState] = useState<MahjongState>(() => saved.get<MahjongState>('state', () => createMahjongState(prefs.layout)));
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [hintPair, setHintPair] = useState<[number, number] | null>(null);
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(() => saved.get('sec', () => 0));
   const recordedRef = useRef(false);
 
   const activeTiles = useMemo(() => state.tiles.filter((t) => !t.removed), [state.tiles]);
@@ -228,6 +230,7 @@ export function AppMahjong() {
   // Standard Mahjong tile aspect ratio is roughly 3:4 (width:height)
   const boardAspect = (bounds.width * 0.78) / bounds.height;
 
+  useSave('mahjong', state.moves > 0 && !state.won, { state, sec: elapsedSec });
   return (
     <GameShell
       title="Mahjong Solitaire"

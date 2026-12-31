@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
+import { getDailyRng, getDailyDate, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   generateSudoku,
   getConflicts,
@@ -31,17 +32,17 @@ export function AppSudoku() {
       autoClearNotes: true,
     }),
   );
-  const todayKey = useMemo(() => getTodayKey(), []);
+  const todayKey = useMemo(() => getDailyDate(), []);
   const [isDaily, setIsDaily] = useState(() => isDailyUrl());
   const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('sudoku', todayKey));
   const difficulty = prefs.difficulty;
-  const [puzzle, setPuzzle] = useState<SudokuPuzzle>(() =>
-    isDailyUrl() ? generateSudoku('medium', getDailyRng('sudoku', getTodayKey())) : generateSudoku(prefs.difficulty),
-  );
+  const saved = useSaved('sudoku', isDailyUrl() ? getDailyDate() : undefined);
+  const [puzzle, setPuzzle] = useState<SudokuPuzzle>(() => saved.get<SudokuPuzzle>('puzzle', () =>
+    isDailyUrl() ? generateSudoku('medium', getDailyRng('sudoku', getDailyDate())) : generateSudoku(prefs.difficulty)));
   const [selected, setSelected] = useState<[number, number] | null>([0, 0]);
   const [noteMode, setNoteMode] = useState(false);
   const [won, setWon] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
   const [bestTime, setBestTime] = useState(() => loadGameStat('sudoku').bestTimeSec);
 
   const updatePrefs = (patch: Partial<SudokuPrefs>) => {
@@ -199,6 +200,7 @@ export function AppSudoku() {
 
   const selVal = selected ? puzzle.board[selected[0]][selected[1]] : 0;
 
+  useSave('sudoku', !won && puzzle.board.some((r, i) => r.some((d, j) => (d > 0 && !puzzle.given[i][j]) || puzzle.notes[i][j].length > 0)), { puzzle, sec: elapsed }, isDaily ? todayKey : undefined);
   return (
     <GameShell
       title="Sudoku"

@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   BOARD_SIZE,
   WALL_GRID_SIZE,
@@ -32,8 +33,9 @@ export function AppQuoridor() {
   const [prefs, setPrefs] = useState<QuoridorPrefs>(() =>
     loadGamePrefs<QuoridorPrefs>('quoridor', { mode: 'ai', difficulty: 'medium' }),
   );
-  const [state, setState] = useState<QuoridorState>(() => createQuoridorState());
-  const [history, setHistory] = useState<QuoridorState[]>([]);
+  const saved = useSaved('quoridor');
+  const [state, setState] = useState<QuoridorState>(() => saved.get<QuoridorState>('state', () => createQuoridorState()));
+  const [history, setHistory] = useState<QuoridorState[]>(() => saved.get<QuoridorState[]>('history', () => []));
   const [tool, setTool] = useState<ToolMode>('move');
   const [hoverWall, setHoverWall] = useState<{ r: number; c: number } | null>(null);
 
@@ -213,6 +215,7 @@ export function AppQuoridor() {
           gridColumn: `${w.c * 2 + 2} / span 1`,
         };
 
+  useSave('quoridor', state.moveCount > 0 && !state.over, { state, history: history });
   return (
     <GameShell
       title="Quoridor"

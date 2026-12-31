@@ -609,6 +609,197 @@
   color: var(--success);
 }
 
+.hub-daily-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.hub-past-btn {
+  appearance: none;
+  border: 0;
+  padding: 4px 2px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hub-save-chip {
+  padding: 0;
+  gap: 0;
+}
+.hub-save-chip a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px 9px 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.hub-save-chip button {
+  appearance: none;
+  align-self: stretch;
+  padding: 0 11px 0 7px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Calendar of past challenges */
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cal-head button:disabled {
+  opacity: 0.35;
+}
+.cal-prev {
+  transform: rotate(180deg);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 14px;
+}
+.cal-weekday {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.cal-day {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 0 3px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--tile-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cal-day small {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.cal-day:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cal-day.some {
+  background: color-mix(in srgb, var(--success) 16%, var(--tile-bg));
+}
+.cal-day.full {
+  background: color-mix(in srgb, var(--success) 42%, var(--tile-bg));
+}
+.cal-day.today {
+  color: var(--accent);
+}
+.cal-day[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.cal-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+.cal-game {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  border: 1px solid var(--glass-border);
+  background: var(--tile-bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cal-game span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cal-game img {
+  border-radius: 7px;
+}
+.cal-game.is-done svg {
+  flex-shrink: 0;
+  color: var(--success);
+}
+.cal-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Achievements */
+ul.ach-list.ach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ach-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--tile-bg);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ach-list li > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.ach-list li.is-done > svg {
+  color: #f59e0b;
+}
+.ach-list li > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ach-list small {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ach-bar {
+  height: 5px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.ach-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--accent);
+}
+
 /* Stats & Backup Modal */
 .stats-modal-body {
   display: flex;

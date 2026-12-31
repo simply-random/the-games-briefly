@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   DIR_E,
   DIR_N,
@@ -84,9 +85,10 @@ export function AppPipes() {
   const [prefs, setPrefs] = useState<PipesPrefs>(() =>
     loadGamePrefs<PipesPrefs>('pipes', { size: 7 }),
   );
-  const [state, setState] = useState<PipesState>(() => generatePipesPuzzle(prefs.size));
+  const saved = useSaved('pipes');
+  const [state, setState] = useState<PipesState>(() => saved.get<PipesState>('state', () => generatePipesPuzzle(prefs.size)));
   const [lockMode, setLockMode] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
 
   const startNew = useCallback((size: PipesSize) => {
     setState(generatePipesPuzzle(size));
@@ -154,6 +156,7 @@ export function AppPipes() {
 
   const wins = loadGameStat('pipes').wins;
 
+  useSave('pipes', state.moves > 0 && !state.solved, { state, sec: elapsed });
   return (
     <GameShell
       title="Pipes"

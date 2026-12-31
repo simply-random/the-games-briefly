@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   CATEGORY_LABELS,
   LOWER_CATEGORIES,
@@ -77,7 +78,8 @@ export function AppYahtzee() {
   const [prefs, setPrefs] = useState<YahtzeePrefs>(() =>
     loadGamePrefs<YahtzeePrefs>('yahtzee', { mode: 'solo' }),
   );
-  const [state, setState] = useState<YahtzeeState>(() => createYahtzeeState(prefs.mode));
+  const saved = useSaved('yahtzee');
+  const [state, setState] = useState<YahtzeeState>(() => saved.get<YahtzeeState>('state', () => createYahtzeeState(prefs.mode)));
   const [rolling, setRolling] = useState(false);
 
   const updatePrefs = (patch: Partial<YahtzeePrefs>) => {
@@ -268,6 +270,7 @@ export function AppYahtzee() {
         { label: 'Best', value: Math.max(bestScore, p1Totals.grandTotal) },
       ];
 
+  useSave('yahtzee', !state.over && (state.rollsLeft < 3 || state.lastScored !== undefined), { state });
   return (
     <GameShell
       title="Yahtzee"

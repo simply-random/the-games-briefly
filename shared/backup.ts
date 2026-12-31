@@ -1,3 +1,4 @@
+import { ACHIEVEMENTS_KEY } from './achievements';
 import { DAILY_KEY, loadDailyStore, saveDailyStore, type DailyStore } from './daily';
 import { getTodayKey } from './daily';
 import { OPENED_KEY } from './recent';
@@ -92,7 +93,7 @@ export function importSaveData(jsonText: string): ImportResult {
       gamesImported = Object.keys(obj.stats).length;
     }
     if (obj.daily && typeof obj.daily === 'object' && obj.daily.completed && typeof obj.daily.completed === 'object') {
-      saveDailyStore({ completed: obj.daily.completed });
+      saveDailyStore({ completed: obj.daily.completed, late: obj.daily.late ?? {} });
       dailyDays = Object.keys(obj.daily.completed).length;
     }
     if (Array.isArray(obj.favorites)) {
@@ -120,6 +121,7 @@ export function resetAllStats(): void {
     localStorage.removeItem(STATS_KEY);
     localStorage.removeItem(DAILY_KEY);
     localStorage.removeItem(OPENED_KEY);
+    localStorage.removeItem(ACHIEVEMENTS_KEY);
   } catch {
     // ignore
   }

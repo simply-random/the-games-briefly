@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
+import { getDailyRng, getDailyDate, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   countFlags,
   createBoard,
@@ -25,15 +26,15 @@ export function AppMinesweeper() {
   const [prefs, setPrefs] = useState<MinePrefs>(() =>
     loadGamePrefs<MinePrefs>('minesweeper', { difficulty: 'easy', chordClick: true }),
   );
-  const todayKey = useMemo(() => getTodayKey(), []);
+  const todayKey = useMemo(() => getDailyDate(), []);
   const [isDaily, setIsDaily] = useState(() => isDailyUrl());
   const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('minesweeper', todayKey));
   const difficulty = prefs.difficulty;
-  const [state, setState] = useState<MineState>(() =>
-    createBoard(isDailyUrl() ? 'medium' : prefs.difficulty),
-  );
+  const saved = useSaved('minesweeper', isDailyUrl() ? getDailyDate() : undefined);
+  const [state, setState] = useState<MineState>(() => saved.get<MineState>('state', () =>
+    createBoard(isDailyUrl() ? 'medium' : prefs.difficulty)));
   const [flagMode, setFlagMode] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
   const [bestTime, setBestTime] = useState(() => loadGameStat('minesweeper').bestTimeSec);
 
   const updatePrefs = (patch: Partial<MinePrefs>) => {
@@ -118,6 +119,7 @@ export function AppMinesweeper() {
 
   const minesLeft = state.mines - countFlags(state);
 
+  useSave('minesweeper', state.status === 'playing', { state, sec: elapsed }, isDaily ? todayKey : undefined);
   return (
     <GameShell
       title="Minesweeper"

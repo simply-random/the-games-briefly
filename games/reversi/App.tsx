@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyReversiMove,
   chooseReversiAI,
@@ -25,7 +26,8 @@ export function AppReversi() {
   const [prefs, setPrefs] = useState<ReversiPrefs>(() =>
     loadGamePrefs<ReversiPrefs>('reversi', { mode: 'ai', difficulty: 'medium', showHints: true }),
   );
-  const [state, setState] = useState<ReversiState>(() => createReversiState());
+  const saved = useSaved('reversi');
+  const [state, setState] = useState<ReversiState>(() => saved.get<ReversiState>('state', () => createReversiState()));
 
   const updatePrefs = (patch: Partial<ReversiPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -104,6 +106,7 @@ export function AppReversi() {
           : t('ui.winnerWins', { winner: t('ui.light') })
         : t('ui.draw');
 
+  useSave('reversi', state.lastMove !== null && !state.over, { state });
   return (
     <GameShell
       title="Reversi"

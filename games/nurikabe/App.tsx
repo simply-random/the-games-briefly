@@ -1,5 +1,6 @@
-import { LogicGame, type BoardProps, type LogicSpec } from '../../shared/logic';
+import { LogicGame, logicTutorial, markCell, type BoardProps, type LogicSpec } from '../../shared/logic';
 import { generateNurikabe, nurikabeErrors, nurikabeSolved, type Nurikabe } from './engine';
+import { PUZZLE, START, STEPS } from './tutorial';
 
 function Board({ p, s, set, done, showErrors }: BoardProps<Nurikabe, number[]>) {
   const bad = showErrors && !done ? nurikabeErrors(p, s) : new Set<number>();
@@ -40,6 +41,7 @@ const spec: LogicSpec<Nurikabe, number[]> = {
     return i < 0 ? null : s.map((m, k) => (k === i ? (p.sea[i] ? 1 : 2) : m));
   },
   Board,
+  tutorial: logicTutorial(PUZZLE, START, STEPS, Board, markCell),
 };
 
 export const AppNurikabe = () => <LogicGame spec={spec} />;

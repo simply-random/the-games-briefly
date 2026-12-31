@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
+import { getDailyRng, getDailyDate, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   autoCompleteStep,
   canAutoComplete,
@@ -43,17 +44,17 @@ export function AppKlondike() {
   const [prefs, setPrefs] = useState<KlondikePrefs>(() =>
     loadGamePrefs<KlondikePrefs>('klondike', { drawMode: 1 }),
   );
-  const todayKey = useMemo(() => getTodayKey(), []);
+  const todayKey = useMemo(() => getDailyDate(), []);
   const [isDaily, setIsDaily] = useState(() => isDailyUrl());
   const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('klondike', todayKey));
-  const [state, setState] = useState<KlondikeState>(() =>
+  const saved = useSaved('klondike', isDailyUrl() ? getDailyDate() : undefined);
+  const [state, setState] = useState<KlondikeState>(() => saved.get<KlondikeState>('state', () =>
     isDailyUrl()
-      ? createKlondikeState(1, getDailyRng('klondike', getTodayKey()))
-      : createKlondikeState(prefs.drawMode),
-  );
-  const [history, setHistory] = useState<KlondikeState[]>([]);
+      ? createKlondikeState(1, getDailyRng('klondike', getDailyDate()))
+      : createKlondikeState(prefs.drawMode)));
+  const [history, setHistory] = useState<KlondikeState[]>(() => saved.get<KlondikeState[]>('history', () => []));
   const [selected, setSelected] = useState<KlondikeSource | null>(null);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
   const [autoRunning, setAutoRunning] = useState(false);
 
   const started = state.moves > 0 && !state.won;
@@ -246,6 +247,7 @@ export function AppKlondike() {
     state.drawMode === 3 ? state.waste.slice(-3) : state.waste.slice(-1);
   const bestWins = loadGameStat('klondike').wins;
 
+  useSave('klondike', started, { state, history: history, sec: elapsed }, isDaily ? todayKey : undefined);
   return (
     <GameShell
       title="Klondike Solitaire"

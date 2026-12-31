@@ -1,4 +1,4 @@
-import type { GameId } from './stats';
+import { announceProgress, type GameId } from './stats';
 
 export const DAILY_GAME_IDS = [
   'wordplay',
@@ -20,6 +20,8 @@ export type DailyGameId = (typeof DAILY_GAME_IDS)[number];
 export interface DailyStore {
   /** Map of YYYY-MM-DD (local date) -> completed DailyGameId list */
   completed: Record<string, DailyGameId[]>;
+  /** The same for past challenges that were made up later; these do not count towards streaks. */
+  late?: Record<string, DailyGameId[]>;
 }
 
 export const DAILY_KEY = 'the-games-briefly-daily';
@@ -67,6 +69,22 @@ export function isDailyUrl(): boolean {
   }
 }
 
+const LOADED_ON = getTodayKey();
+/** First day offered as a past challenge. */
+export const FIRST_DAILY = '2026-12-01';
+
+/** Local date for a YYYY-MM-DD key. */
+export const dateOf = (key: string): Date => parseDateKey(key) ?? new Date();
+
+/** The challenge's day: a valid past `date` in the address, otherwise today. */
+export function getDailyDate(): string {
+  const today = getTodayKey();
+  if (typeof window === 'undefined') return today;
+  const asked = new URLSearchParams(window.location.search).get('date') ?? '';
+  const date = parseDateKey(asked);
+  return date && getTodayKey(date) === asked && asked >= FIRST_DAILY && asked < today ? asked : today;
+}
+
 export function loadDailyStore(): DailyStore {
   try {
     const raw = localStorage.getItem(DAILY_KEY);
@@ -75,7 +93,7 @@ export function loadDailyStore(): DailyStore {
     if (!parsed || typeof parsed !== 'object' || !parsed.completed || typeof parsed.completed !== 'object') {
       return { completed: {} };
     }
-    return { completed: parsed.completed };
+    return { completed: parsed.completed, late: parsed.late && typeof parsed.late === 'object' ? parsed.late : {} };
   } catch {
     return { completed: {} };
   }
@@ -91,10 +109,13 @@ export function saveDailyStore(store: DailyStore): void {
 
 export function recordDailyCompletion(gameId: DailyGameId, dateKey: string = getTodayKey()): DailyStore {
   const store = loadDailyStore();
-  const list = store.completed[dateKey] ?? [];
-  if (!list.includes(gameId)) {
-    store.completed[dateKey] = [...list, gameId];
+  if (!isDailyCompleted(gameId, dateKey, store)) {
+    // A game that ran past midnight still counts for the day it was opened.
+    const onTime = dateKey === getTodayKey() || dateKey === LOADED_ON;
+    const days = onTime ? store.completed : (store.late ??= {});
+    days[dateKey] = [...(days[dateKey] ?? []), gameId];
     saveDailyStore(store);
+    announceProgress();
   }
   return store;
 }
@@ -104,7 +125,7 @@ export function isDailyCompleted(
   dateKey: string = getTodayKey(),
   store: DailyStore = loadDailyStore(),
 ): boolean {
-  return (store.completed[dateKey] ?? []).includes(gameId);
+  return [store.completed, store.late].some((days) => days?.[dateKey]?.includes(gameId));
 }
 
 function parseDateKey(key: string): Date | null {

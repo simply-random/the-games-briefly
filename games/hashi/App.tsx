@@ -1,5 +1,6 @@
-import { LogicGame, type BoardProps, type LogicSpec } from '../../shared/logic';
+import { LogicGame, logicTutorial, type BoardProps, type LogicSpec } from '../../shared/logic';
 import { bridgesAt, generateHashi, hashiSolved, type Hashi } from './engine';
+import { PUZZLE, START, STEPS } from './tutorial';
 
 function Board({ p, s, set, done, showErrors }: BoardProps<Hashi, number[]>) {
   const { n, islands, links, need } = p;
@@ -72,6 +73,7 @@ const spec: LogicSpec<Hashi, number[]> = {
     return k < 0 ? null : s.map((d, i) => (i === k ? p.solution[k] : d));
   },
   Board,
+  tutorial: logicTutorial(PUZZLE, START, STEPS, Board, (k) => `g:nth-of-type(${k + 1}) .guide { stroke: var(--game-accent); stroke-width: 8; stroke-opacity: 0.45 }`),
 };
 
 export const AppHashi = () => <LogicGame spec={spec} />;

@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyHanoiMove,
   canMoveDisc,
@@ -32,11 +33,12 @@ export function AppHanoi() {
   const [prefs, setPrefs] = useState<HanoiPrefs>(() =>
     loadGamePrefs<HanoiPrefs>('hanoi', { numDiscs: 4 }),
   );
-  const [state, setState] = useState<HanoiState>(() => createHanoiState(prefs.numDiscs));
-  const [history, setHistory] = useState<HanoiState[]>([]);
+  const saved = useSaved('hanoi');
+  const [state, setState] = useState<HanoiState>(() => saved.get<HanoiState>('state', () => createHanoiState(prefs.numDiscs)));
+  const [history, setHistory] = useState<HanoiState[]>(() => saved.get<HanoiState[]>('history', () => []));
   const [selectedPeg, setSelectedPeg] = useState<HanoiPegIndex | null>(null);
   const [invalidPeg, setInvalidPeg] = useState<HanoiPegIndex | null>(null);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
 
   const startNew = useCallback((numDiscs: number) => {
     setState(createHanoiState(numDiscs));
@@ -157,6 +159,7 @@ export function AppHanoi() {
       ? `Holding top disc from Peg ${selectedPeg + 1} — choose a destination peg`
       : 'Move the entire stack to Peg 3 (click pegs or press 1, 2, 3)';
 
+  useSave('hanoi', state.moves > 0 && !state.solved, { state, history: history, sec: elapsed });
   return (
     <GameShell
       title="Towers of Hanoi"

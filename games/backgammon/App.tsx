@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyBackgammonMove,
   chooseBackgammonAI,
@@ -33,8 +34,9 @@ export function AppBackgammon() {
   const [prefs, setPrefs] = useState<BackgammonPrefs>(() =>
     loadGamePrefs<BackgammonPrefs>('backgammon', { mode: 'ai', difficulty: 'medium' }),
   );
-  const [state, setState] = useState<BackgammonState>(() => createBackgammonState());
-  const [turnHistory, setTurnHistory] = useState<BackgammonState[]>([]);
+  const saved = useSaved('backgammon');
+  const [state, setState] = useState<BackgammonState>(() => saved.get<BackgammonState>('state', () => createBackgammonState()));
+  const [turnHistory, setTurnHistory] = useState<BackgammonState[]>(() => saved.get<BackgammonState[]>('turnHistory', () => []));
   const [selected, setSelected] = useState<BackgammonSource | null>(null);
   const [aiQueue, setAiQueue] = useState<BackgammonMove[]>([]);
 
@@ -290,6 +292,7 @@ export function AppBackgammon() {
     );
   };
 
+  useSave('backgammon', !state.over && (state.dice !== null || state.lastMove !== null), { state, turnHistory });
   return (
     <GameShell
       title="Backgammon"

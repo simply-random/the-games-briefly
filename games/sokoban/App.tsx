@@ -3,13 +3,15 @@ import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Banner, Btn, DPad, keyDir, Row, useKeys, usePrefs, useResult, useSwipe, type Dir } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { createSokobanLevel, H, moveSokoban, sokobanSolved, startSokoban, W } from './engine';
 
 export function AppSokoban() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('sokoban', { level: 1, reached: 1 });
   const level = useMemo(() => createSokobanLevel(prefs.level), [prefs.level]);
-  const [history, setHistory] = useState(() => [startSokoban(level)]);
+  const saved = useSaved('sokoban');
+  const [history, setHistory] = useState(() => saved.get('history', () => [startSokoban(level)]));
   const s = history[history.length - 1];
   const done = sokobanSolved(level, s);
   useResult('sokoban', done, () => ({
@@ -40,6 +42,7 @@ export function AppSokoban() {
   });
   const swipe = useSwipe(move);
 
+  useSave('sokoban', history.length > 1 && !done, { history });
   return (
     <GameShell
       title="Sokoban"

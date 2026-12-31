@@ -5,12 +5,15 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Seg, Status, useDelayed, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { CardView, handStyle } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { choosePeg, discardToCrib, finishShow, newCrib, pegCount, pegOptions, pegPlay, scoreHand } from './engine';
+import { TUTORIAL } from './tutorial';
 
 export function AppCribbage() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('cribbage', { target: 121 });
-  const [s, setS] = useState(() => newCrib(prefs.target));
+  const saved = useSaved('cribbage');
+  const [s, setS] = useState(() => saved.get('s', () => newCrib(prefs.target)));
   const [picked, setPicked] = useState<Card[]>([]);
   const over = s.phase === 'over';
   const won = s.scores[0] > s.scores[1];
@@ -35,6 +38,7 @@ export function AppCribbage() {
   const cut = s.phase !== 'discard';
   const other = 1 - s.dealer;
 
+  useSave('cribbage', !over && (s.phase !== 'discard' || s.scores.some((x) => x > 0)), { s });
   return (
     <GameShell
       title="Cribbage"
@@ -62,6 +66,7 @@ export function AppCribbage() {
         />
       }
       helpContent={null}
+      tutorial={TUTORIAL}
     >
       <div className="k-panel">
         <div className="cr-track">

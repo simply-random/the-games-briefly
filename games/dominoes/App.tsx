@@ -4,12 +4,14 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Seg, Status, useDelayed, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
 import { range } from '../../shared/util';
+import { useSave, useSaved } from '../../shared/save';
 import { canMove, dominoAI, drawOrPass, endsFor, newDominoes, nextDominoRound, playTile, type End, type Tile } from './engine';
 
 export function AppDominoes() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('dominoes', { players: 2, target: 50 });
-  const [s, setS] = useState(() => newDominoes(prefs.players, prefs.target));
+  const saved = useSaved('dominoes');
+  const [s, setS] = useState(() => saved.get('s', () => newDominoes(prefs.players, prefs.target)));
   const [sel, setSel] = useState<Tile | null>(null);
   const table = useRef<HTMLDivElement>(null);
   const over = s.phase === 'over';
@@ -48,6 +50,7 @@ export function AppDominoes() {
   const name = (p: number) => (p === 0 ? t('ui.you') : `${t('ui.ai')} ${p}`);
   const stuck = mine && !canMove(s);
 
+  useSave('dominoes', !over && (s.chain.length > 0 || s.scores.some((x) => x > 0)), { s });
   return (
     <GameShell
       title="Dominoes"

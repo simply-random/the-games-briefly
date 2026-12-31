@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
+import { getDailyRng, getDailyDate, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   generateNonogram,
   isColSatisfied,
@@ -26,15 +27,15 @@ export function AppNonogram() {
   const [prefs, setPrefs] = useState<NonoPrefs>(() =>
     loadGamePrefs<NonoPrefs>('nonogram', { size: 5, showMistakes: false, autoCross: true }),
   );
-  const todayKey = useMemo(() => getTodayKey(), []);
+  const todayKey = useMemo(() => getDailyDate(), []);
   const [isDaily, setIsDaily] = useState(() => isDailyUrl());
   const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('nonogram', todayKey));
-  const [puzzle, setPuzzle] = useState<NonogramPuzzle>(() =>
-    isDailyUrl() ? generateNonogram(8, getDailyRng('nonogram', getTodayKey())) : generateNonogram(prefs.size),
-  );
+  const saved = useSaved('nonogram', isDailyUrl() ? getDailyDate() : undefined);
+  const [puzzle, setPuzzle] = useState<NonogramPuzzle>(() => saved.get<NonogramPuzzle>('puzzle', () =>
+    isDailyUrl() ? generateNonogram(8, getDailyRng('nonogram', getDailyDate())) : generateNonogram(prefs.size)));
   const [tool, setTool] = useState<'fill' | 'cross'>('fill');
   const [won, setWon] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
   const [bestTime, setBestTime] = useState(() => loadGameStat('nonogram').bestTimeSec);
 
   useEffect(() => {
@@ -98,6 +99,7 @@ export function AppNonogram() {
   const rowDone = Array.from({ length: puzzle.size }, (_, r) => isRowSatisfied(puzzle, r));
   const colDone = Array.from({ length: puzzle.size }, (_, c) => isColSatisfied(puzzle, c));
 
+  useSave('nonogram', !won && puzzle.grid.some((r) => r.some((m) => m > 0)), { puzzle, sec: elapsed }, isDaily ? todayKey : undefined);
   return (
     <GameShell
       title="Nonogram"

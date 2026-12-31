@@ -1,3 +1,5 @@
+import { loadGamePrefs } from './prefs';
+
 export type GameId =
   | '2048'
   | 'minesweeper'
@@ -92,11 +94,30 @@ export interface GameStat {
   streak: number;
   maxStreak: number;
   lastPlayed?: number;
+  /** Wins against the AI on its highest level. */
+  hardWins?: number;
 }
 
 export type StatsStore = Partial<Record<GameId, GameStat>>;
 
 const STATS_KEY = 'the-games-briefly-stats';
+
+/** Sent to the window after a result was stored. */
+export const PROGRESS_EVENT = 'the-games-briefly-progress';
+export const announceProgress = (): void => {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(PROGRESS_EVENT));
+};
+
+/** Games whose AI has selectable levels. */
+const AI_GAMES: readonly GameId[] = [
+  'backgammon', 'battleship', 'checkers', 'chess', 'chinesecheckers', 'connect4', 'dotsboxes', 'foxgeese', 'go', 'gomoku', 'hex',
+  'hnefatafl', 'mancala', 'morris', 'pentago', 'pig', 'quoridor', 'reversi', 'shogi', 'uttt', 'xiangqi',
+];
+function onHard(id: GameId): boolean {
+  if (!AI_GAMES.includes(id)) return false;
+  const prefs = loadGamePrefs<{ mode?: string; difficulty?: string; level?: number }>(id, {});
+  return (prefs.mode ?? 'ai') === 'ai' && (prefs.difficulty === 'hard' || prefs.level === 3);
+}
 
 const EMPTY_STAT: GameStat = {
   wins: 0,
@@ -145,7 +166,8 @@ export function recordGameResult(
   gameId: GameId,
   result: { won: boolean; score?: number; timeSec?: number },
 ): GameStat {
-  return saveGameStat(gameId, (prev) => {
+  const hard = result.won && onHard(gameId);
+  const saved = saveGameStat(gameId, (prev) => {
     const nextStreak = result.won ? prev.streak + 1 : 0;
     const bestScore =
       result.score !== undefined ? Math.max(prev.bestScore ?? 0, result.score) : prev.bestScore;
@@ -163,8 +185,11 @@ export function recordGameResult(
       maxStreak: Math.max(prev.maxStreak, nextStreak),
       bestScore,
       bestTimeSec,
+      ...(hard && { hardWins: (prev.hardWins ?? 0) + 1 }),
     };
   });
+  announceProgress();
+  return saved;
 }
 
 export function formatTime(sec: number): string {

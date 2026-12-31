@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   CHIP_VALUES,
   canDoubleDown,
@@ -73,9 +74,9 @@ export function AppBlackjack() {
   const [prefs, setPrefs] = useState<BlackjackPrefs>(() =>
     loadGamePrefs<BlackjackPrefs>('blackjack', { dealerHitsSoft17: false }),
   );
-  const [state, setState] = useState<BlackjackState>(() =>
-    createBlackjackState(prefs.dealerHitsSoft17),
-  );
+  const saved = useSaved('blackjack');
+  const [state, setState] = useState<BlackjackState>(() => saved.get<BlackjackState>('state', () =>
+    createBlackjackState(prefs.dealerHitsSoft17)));
 
   const updatePrefs = (patch: Partial<BlackjackPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -203,6 +204,7 @@ export function AppBlackjack() {
       ? state.currentBet
       : state.hands.reduce((sum, h) => sum + h.bet, 0);
 
+  useSave('blackjack', state.currentBet > 0 || (state.roundsPlayed > 0 && state.bankroll > 0), { state });
   return (
     <GameShell
       title="Blackjack"

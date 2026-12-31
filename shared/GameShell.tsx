@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { AchievementToast } from './AchievementToast';
 import { Icon } from './Icon';
 import {
   LANGUAGES,
@@ -20,6 +21,7 @@ import {
   sfx,
   type SoundVolume,
 } from './sound';
+import { markTutorialSeen, offersTutorial, Tutorial, type TutorialSpec } from './tutorial';
 import { useTheme, type ThemeSetting } from './theme';
 
 export interface HudPill {
@@ -35,6 +37,7 @@ interface GameShellProps {
   controls?: ReactNode;
   dailyBadge?: { date: string; completed?: boolean };
   helpContent: ReactNode;
+  tutorial?: TutorialSpec;
   settingsContent?: ReactNode;
   onRestart: () => void;
   children: ReactNode;
@@ -48,6 +51,7 @@ export function GameShell({
   controls,
   dailyBadge,
   helpContent,
+  tutorial,
   settingsContent,
   onRestart,
   children,
@@ -60,14 +64,26 @@ export function GameShell({
   const [helpOpen, setHelpOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
+  const gameId = titleToId(title);
+  const [offer, setOffer] = useState(() => Boolean(tutorial && gameId && offersTutorial(gameId)));
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const closeOffer = () => {
+    if (gameId) markTutorialSeen(gameId);
+    setOffer(false);
+  };
+  const openTutorial = () => {
+    closeOffer();
+    setHelpOpen(false);
+    setTutorialOpen(true);
+  };
+
   const displayTitle = translateTitle(title);
   const localizedHelp = translateHelp(title);
 
   useEffect(() => {
     registerOfflineSW('game');
-    const id = titleToId(title);
-    if (id) recordOpened(id);
-  }, [title]);
+    if (gameId) recordOpened(gameId);
+  }, [gameId]);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -170,6 +186,20 @@ export function GameShell({
         </div>
       )}
 
+      {offer && (
+        <div className="tut-offer">
+          <span>{t('tut.offer')}</span>
+          <div>
+            <button type="button" className="btn-secondary" onClick={closeOffer}>
+              {t('tut.skip')}
+            </button>
+            <button type="button" className="btn-primary" onClick={openTutorial}>
+              {t('tut.start')}
+            </button>
+          </div>
+        </div>
+      )}
+
       <main className="game-stage">{children}</main>
 
       <Modal open={helpOpen} title={t('shell.helpTitle', { title: displayTitle })} onClose={() => setHelpOpen(false)}>
@@ -182,7 +212,19 @@ export function GameShell({
         ) : (
           helpContent
         )}
+        {tutorial && (
+          <button type="button" className="btn-secondary" onClick={openTutorial}>
+            {t('tut.start')}
+          </button>
+        )}
       </Modal>
+
+      {tutorial && (
+        <Modal open={tutorialOpen} title={t('tut.title')} onClose={() => setTutorialOpen(false)} bare>
+          {tutorialOpen && <Tutorial spec={tutorial} onDone={() => setTutorialOpen(false)} />}
+        </Modal>
+      )}
+      <AchievementToast />
 
       <Modal open={settingsOpen} title={t('shell.settingsTitle', { title: displayTitle })} onClose={() => setSettingsOpen(false)}>
         <div className="settings-stack">

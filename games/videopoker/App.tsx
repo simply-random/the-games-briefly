@@ -5,6 +5,7 @@ import { useT } from '../../shared/i18n';
 import { bestPill, Btn, Seg, Status, usePrefs, useResult } from '../../shared/kit';
 import { CardView } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { dealPoker, drawPoker, PAYS, payout, rankPoker } from './engine';
 
 const START = 100;
@@ -12,9 +13,10 @@ const START = 100;
 export function AppVideoPoker() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('videopoker', { credits: START, bet: 1 });
-  const [hand, setHand] = useState<{ cards: Card[]; rest: Card[] } | null>(null);
-  const [held, setHeld] = useState([false, false, false, false, false]);
-  const [phase, setPhase] = useState<'bet' | 'hold' | 'done'>('bet');
+  const saved = useSaved('videopoker');
+  const [hand, setHand] = useState<{ cards: Card[]; rest: Card[] } | null>(() => saved.get<{ cards: Card[]; rest: Card[] } | null>('hand', () => null));
+  const [held, setHeld] = useState(() => saved.get('held', () => [false, false, false, false, false]));
+  const [phase, setPhase] = useState<'bet' | 'hold' | 'done'>(() => saved.get<'bet' | 'hold' | 'done'>('phase', () => 'bet'));
   const rank = hand ? rankPoker(hand.cards) : null;
   const win = phase === 'done' ? payout(rank, prefs.bet) : 0;
   useResult('videopoker', phase === 'done', () => ({ won: win > 0, score: prefs.credits }));
@@ -37,6 +39,7 @@ export function AppVideoPoker() {
     setPhase('done');
   };
 
+  useSave('videopoker', phase === 'hold', { hand, held, phase });
   return (
     <GameShell
       title="Video Poker"

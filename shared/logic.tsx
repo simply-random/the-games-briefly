@@ -3,8 +3,10 @@ import { GameShell, type HudPill } from './GameShell';
 import { useT } from './i18n';
 import { Banner, Btn, Row, Seg, Toggle, dailyRng, useClock, useDaily, useKeys, usePrefs, useResult, winsPill } from './kit';
 import { sfx } from './sound';
-import { isDailyUrl } from './daily';
+import { getDailyDate, isDailyUrl } from './daily';
+import { useSave, useSaved } from './save';
 import { formatTime, type GameId } from './stats';
+import type { TutorialSpec } from './tutorial';
 import { range, type Rng } from './util';
 
 export interface BoardProps<P, S> {
@@ -33,21 +35,37 @@ export interface LogicSpec<P, S> {
   hint: (p: P, s: S) => S | null;
   pills?: (p: P, s: S) => HudPill[];
   Board: ComponentType<BoardProps<P, S>>;
+  tutorial?: TutorialSpec;
 }
+
+/** Tutorial on a small puzzle, shown with the game's own board. */
+export function logicTutorial<P>(
+  p: P,
+  start: readonly number[],
+  steps: TutorialSpec['steps'],
+  Board: ComponentType<BoardProps<P, number[]>>,
+  mark: (i: number) => string,
+): TutorialSpec {
+  return { start, steps, mark, Board: ({ s, set }) => <Board p={p} s={s} set={set} done={false} showErrors={false} /> };
+}
+const RING = 'box-shadow: inset 0 0 0 3px var(--game-accent)';
+export const markCell = (i: number): string => `.k-cell:nth-child(${i + 1}) { ${RING} }`;
 
 /** Complete screen for a generated pen-and-paper puzzle: timer, undo, hints, settings and stats. */
 export function LogicGame<P, S>({ spec }: { spec: LogicSpec<P, S> }) {
   const t = useT();
   const [prefs, setPrefs] = usePrefs(spec.id, { size: spec.defaultSize, showErrors: true });
+  const saved = useSaved(spec.id, isDailyUrl() && spec.daily ? getDailyDate() : undefined);
   const deal = (size: number, daily = false) => {
     const p = daily && spec.daily ? spec.generate(spec.daily, dailyRng(spec.id)) : spec.generate(size);
     return { p, history: [spec.init(p)] };
   };
-  const [game, setGame] = useState(() => deal(prefs.size, isDailyUrl()));
+  const [game, setGame] = useState(() => saved.get('game', () => deal(prefs.size, isDailyUrl())));
   const s = game.history[game.history.length - 1];
   const done = useMemo(() => spec.solved(game.p, s), [spec, game.p, s]);
   const daily = useDaily(spec.id, done);
-  const sec = useClock(!done && game.history.length > 1, game.p);
+  const sec = useClock(!done && game.history.length > 1, game.p, saved.get('sec', () => 0));
+  useSave(spec.id, !done && game.history.length > 1, { game, sec }, daily.on ? getDailyDate() : undefined);
   useResult(spec.id, done, () => ({ won: true, timeSec: sec, score: Math.max(100, 1500 - sec) }));
 
   /** Repeats an unfinished Daily Challenge unless a size is picked; otherwise deals a new puzzle. */
@@ -123,6 +141,7 @@ export function LogicGame<P, S>({ spec }: { spec: LogicSpec<P, S> }) {
         </>
       }
       helpContent={null}
+      tutorial={spec.tutorial}
     >
       <div className="k-panel" style={{ maxWidth: 484 }}>
         <Board p={game.p} s={s} set={commit} done={done} showErrors={prefs.showErrors} />

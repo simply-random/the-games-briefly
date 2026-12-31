@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyPegMove,
   createPegState,
@@ -27,8 +28,9 @@ export function AppPegSolitaire() {
       autoJump: true,
     }),
   );
-  const [state, setState] = useState<PegState>(() => createPegState(prefs.variant));
-  const [history, setHistory] = useState<PegState[]>([]);
+  const saved = useSaved('pegsolitaire');
+  const [state, setState] = useState<PegState>(() => saved.get<PegState>('state', () => createPegState(prefs.variant)));
+  const [history, setHistory] = useState<PegState[]>(() => saved.get<PegState[]>('history', () => []));
   const [selected, setSelected] = useState<[number, number] | null>(null);
 
   const startNew = useCallback((variant: PegVariant) => {
@@ -150,6 +152,7 @@ export function AppPegSolitaire() {
           ? 'Choose a highlighted hole to jump into'
           : 'Select a peg to jump over an adjacent peg';
 
+  useSave('pegsolitaire', state.moves > 0 && state.status === 'playing', { state, history: history });
   return (
     <GameShell
       title="Peg Solitaire"

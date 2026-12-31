@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { useLanguage, useT } from '../../shared/i18n';
 import { Banner, Btn, Seg, dailyRng, useClock, useDaily, usePrefs, useResult, winsPill } from '../../shared/kit';
-import { isDailyUrl } from '../../shared/daily';
+import { getDailyDate, isDailyUrl } from '../../shared/daily';
 import { sfx } from '../../shared/sound';
 import { formatTime } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import { generateSearch, lineBetween, matchLine } from './engine';
 
 const DAILY_SIZE = 10;
@@ -15,9 +16,10 @@ export function AppWordSearch() {
   const [prefs, setPrefs] = usePrefs('wordsearch', { size: 8 });
   const deal = (size: number, daily: boolean) =>
     daily ? generateSearch(lang, DAILY_SIZE, dailyRng('wordsearch', lang)) : generateSearch(lang, size);
-  const [p, setP] = useState(() => deal(prefs.size, isDailyUrl()));
+  const saved = useSaved('wordsearch', isDailyUrl() ? getDailyDate() : undefined, lang);
+  const [p, setP] = useState(() => saved.get('p', () => deal(prefs.size, isDailyUrl())));
   /** Found words with the cells that were actually marked. */
-  const [found, setFound] = useState<ReadonlyMap<number, number[]>>(new Map());
+  const [found, setFound] = useState<ReadonlyMap<number, number[]>>(() => new Map(saved.get<[number, number[]][]>('found', () => [])));
   const [from, setFrom] = useState(-1);
   const [to, setTo] = useState(-1);
   const [hint, setHint] = useState(-1);
@@ -25,7 +27,7 @@ export function AppWordSearch() {
   const dragged = useRef(false);
   const done = found.size === p.words.length;
   const daily = useDaily('wordsearch', done);
-  const sec = useClock(!done, p);
+  const sec = useClock(!done, p, saved.get('sec', () => 0));
   useResult('wordsearch', done, () => ({ won: true, timeSec: sec, score: Math.max(100, p.words.length * 100 - sec) }));
 
   /** Repeats an unfinished Daily Challenge unless a size is picked; otherwise deals a new puzzle. */
@@ -65,6 +67,8 @@ export function AppWordSearch() {
   const marked = new Set([...found.values()].flat());
   const line = from >= 0 && to >= 0 ? (lineBetween(p.n, from, to) ?? [from]) : from >= 0 ? [from] : [];
 
+  const foundList = useMemo(() => [...found], [found]);
+  useSave('wordsearch', found.size > 0 && !done, { p, found: foundList, sec, lang }, daily.on ? getDailyDate() : undefined);
   return (
     <GameShell
       title="Word Search"

@@ -3,12 +3,14 @@ import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Banner, Btn, Die, Row, Seg, Status, useDelayed, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { callLiar, isHigher, liarAI, makeBid, newLiar, nextLiarRound, totalDice, type Bid } from './engine';
 
 export function AppLiarsDice() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('liarsdice', { players: 3 });
-  const [s, setS] = useState(() => newLiar(prefs.players));
+  const saved = useSaved('liarsdice');
+  const [s, setS] = useState(() => saved.get('s', () => newLiar(prefs.players)));
   const [draft, setDraft] = useState<Bid>({ count: 1, face: 2 });
   const over = s.phase === 'over';
   const won = over && s.dice[0].length > 0;
@@ -32,6 +34,7 @@ export function AppLiarsDice() {
   const name = (p: number) => (p === 0 ? t('ui.you') : `${t('ui.ai')} ${p}`);
   const reveal = s.phase === 'reveal' && s.outcome;
 
+  useSave('liarsdice', !over && (s.bid !== null || totalDice(s) < 5 * s.dice.length), { s });
   return (
     <GameShell
       title="Liar's Dice"

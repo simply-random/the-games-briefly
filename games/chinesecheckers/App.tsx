@@ -5,6 +5,7 @@ import {
   Banner, Btn, Status, svgButton, useDelayed, usePrefs, useResult, VersusSettings, winsPill, type VersusPrefs,
 } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { chooseStar, HOLES, homeOf, moveStar, newStar, starHome, starMoves } from './engine';
 
 const point = (i: number) => `${HOLES[i].x} ${HOLES[i].y}`;
@@ -12,7 +13,8 @@ const point = (i: number) => `${HOLES[i].x} ${HOLES[i].y}`;
 export function AppChineseCheckers() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs<VersusPrefs>('chinesecheckers', { mode: 'ai', level: 2 });
-  const [s, setS] = useState(newStar);
+  const saved = useSaved('chinesecheckers');
+  const [s, setS] = useState(() => saved.get('s', newStar));
   const [sel, setSel] = useState(-1);
   const [trail, setTrail] = useState<number[]>([]);
   const ai = prefs.mode === 'ai';
@@ -39,6 +41,7 @@ export function AppChineseCheckers() {
   const targets = useMemo(() => (sel < 0 ? new Map<number, number[]>() : starMoves(s.board, sel)), [s.board, sel]);
   const name = (p: number) => (ai ? (p === 1 ? t('ui.you') : t('ui.ai')) : t(p === 1 ? 'ui.player1' : 'ui.player2'));
 
+  useSave('chinesecheckers', !over && (s.turn === 2 || starHome(s.board, 1) > 0 || homeOf(1).some((i) => s.board[i] !== 1)), { s });
   return (
     <GameShell
       title="Chinese Checkers"

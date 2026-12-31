@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   PIECE_VALUES,
   applyChessMove,
@@ -116,7 +117,8 @@ export function AppChess() {
     }),
   );
 
-  const [history, setHistory] = useState<ChessState[]>(() => [createChessState()]);
+  const saved = useSaved('chess');
+  const [history, setHistory] = useState<ChessState[]>(() => saved.get<ChessState[]>('history', () => [createChessState()]));
   const [selected, setSelected] = useState<[number, number] | null>(null);
   const [pendingPromo, setPendingPromo] = useState<ChessMove[] | null>(null);
 
@@ -320,6 +322,7 @@ export function AppChess() {
   const displayRows = flipped ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
   const displayCols = flipped ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
 
+  useSave('chess', history.length > 1 && state.status === 'playing', { history: history });
   return (
     <GameShell
       title="Chess"

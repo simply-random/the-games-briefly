@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   canSlideIndex,
   countCorrectTiles,
@@ -35,8 +36,9 @@ export function AppFifteen() {
     }),
   );
 
-  const [state, setState] = useState<FifteenState>(() => createFifteenState(prefs.size));
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const saved = useSaved('fifteen');
+  const [state, setState] = useState<FifteenState>(() => saved.get<FifteenState>('state', () => createFifteenState(prefs.size)));
+  const [elapsedSec, setElapsedSec] = useState(() => saved.get('sec', () => 0));
   const recordedRef = useRef(false);
 
   const startNewGame = useCallback((size: FifteenSize) => {
@@ -129,6 +131,7 @@ export function AppFifteen() {
   const correctCount = countCorrectTiles(state.board);
   const totalTiles = state.size * state.size - 1;
 
+  useSave('fifteen', state.moves > 0 && !state.won, { state, sec: elapsedSec });
   return (
     <GameShell
       title="15-Puzzle"

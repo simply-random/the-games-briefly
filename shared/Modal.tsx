@@ -7,9 +7,11 @@ interface ModalProps {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  /** Leaves out the "Got it" button, for content with buttons of its own. */
+  bare?: boolean;
 }
 
-export function Modal({ open, title, onClose, children }: ModalProps) {
+export function Modal({ open, title, onClose, children, bare }: ModalProps) {
   useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -76,13 +78,15 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
           </form>
         </div>
         <div className="game-dialog-body">{children}</div>
-        <div className="game-dialog-footer">
-          <form method="dialog">
-            <button type="submit" className="btn-primary" autoFocus>
-              {t('modal.gotIt')}
-            </button>
-          </form>
-        </div>
+        {!bare && (
+          <div className="game-dialog-footer">
+            <form method="dialog">
+              <button type="submit" className="btn-primary" autoFocus>
+                {t('modal.gotIt')}
+              </button>
+            </form>
+          </div>
+        )}
       </div>
     </dialog>
   );

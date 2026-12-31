@@ -4,20 +4,22 @@ import { useLanguage, useT } from '../../shared/i18n';
 import { Banner, Btn, Row, Seg, useClock, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
 import { formatTime } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import { generateLetters, touching, tracePath } from './engine';
 
 export function AppLetterGrid() {
   const t = useT();
   const lang = useLanguage();
   const [prefs, setPrefs] = usePrefs('lettergrid', { size: 4 });
-  const [p, setP] = useState(() => generateLetters(lang, prefs.size));
-  const [found, setFound] = useState<string[]>([]);
+  const saved = useSaved('lettergrid', undefined, lang);
+  const [p, setP] = useState(() => saved.get('p', () => generateLetters(lang, prefs.size)));
+  const [found, setFound] = useState<string[]>(() => saved.get<string[]>('found', () => []));
   const [path, setPath] = useState<number[]>([]);
   const [hint, setHint] = useState<number[]>([]);
   const dragging = useRef(false);
   const grid = useRef<HTMLDivElement>(null);
   const done = found.length === p.words.length;
-  const sec = useClock(!done, p);
+  const sec = useClock(!done, p, saved.get('sec', () => 0));
   useResult('lettergrid', done, () => ({ won: true, timeSec: sec, score: Math.max(100, p.words.join('').length * 20 - sec) }));
 
   const restart = (size = prefs.size) => {
@@ -72,6 +74,7 @@ export function AppLetterGrid() {
     return r * p.n + c;
   };
 
+  useSave('lettergrid', found.length > 0 && !done, { p, found, sec, lang });
   return (
     <GameShell
       title="Letter Grid"

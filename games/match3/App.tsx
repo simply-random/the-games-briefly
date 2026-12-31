@@ -3,6 +3,7 @@ import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Banner, bestPill, Btn, useDelayed, useResult } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { cascadeScore, collapse, findMatches, findSwap, isAdjacent, MOVES, newGems, reshuffle, SIZE, swapGems, type Gems } from './engine';
 
 const SHAPES = [
@@ -18,10 +19,11 @@ const TARGET = 2000;
 
 export function AppMatch3() {
   const t = useT();
-  const [gems, setGems] = useState<Gems>(() => newGems());
-  const [moves, setMoves] = useState(MOVES);
-  const [score, setScore] = useState(0);
-  const [cascade, setCascade] = useState(0);
+  const saved = useSaved('match3');
+  const [gems, setGems] = useState<Gems>(() => saved.get<Gems>('gems', () => newGems()));
+  const [moves, setMoves] = useState(() => saved.get('moves', () => MOVES));
+  const [score, setScore] = useState(() => saved.get('score', () => 0));
+  const [cascade, setCascade] = useState(() => saved.get('cascade', () => 0));
   const [clearing, setClearing] = useState<ReadonlySet<number>>(new Set());
   const [sel, setSel] = useState(-1);
   const [hint, setHint] = useState<readonly number[]>([]);
@@ -78,6 +80,7 @@ export function AppMatch3() {
     }
   };
 
+  useSave('match3', moves < MOVES && !over, { gems, moves, score, cascade });
   return (
     <GameShell
       title="Gem Match"

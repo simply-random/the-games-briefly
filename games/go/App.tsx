@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   DEFAULT_KOMI,
   applyGoMove,
@@ -47,7 +48,8 @@ export function AppGo() {
     }),
   );
 
-  const [history, setHistory] = useState<GoState[]>(() => [createGoState(prefs.size, DEFAULT_KOMI)]);
+  const saved = useSaved('go');
+  const [history, setHistory] = useState<GoState[]>(() => saved.get<GoState[]>('history', () => [createGoState(prefs.size, DEFAULT_KOMI)]));
   const [hoverPos, setHoverPos] = useState<[number, number] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
@@ -263,6 +265,7 @@ export function AppGo() {
     return t('ui.turnOf', { player: state.turn === 1 ? t('ui.black') : t('ui.white') });
   })();
 
+  useSave('go', history.length > 1 && !state.over, { history: history });
   return (
     <GameShell
       title="Go"

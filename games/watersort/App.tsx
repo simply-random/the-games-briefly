@@ -3,6 +3,7 @@ import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Banner, Btn, Row, Seg, Status, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { CAPACITY, generateWater, pour, pourable, solveWater, waterSolved, type Tubes } from './engine';
 
 const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#facc15', '#a855f7', '#f97316', '#06b6d4', '#ec4899', '#78350f', '#94a3b8'];
@@ -11,7 +12,8 @@ const SIGNS = '●▲■◆★✚♥♣♠✿';
 export function AppWaterSort() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('watersort', { colors: 6 });
-  const [history, setHistory] = useState<Tubes[]>(() => [generateWater(prefs.colors)]);
+  const saved = useSaved('watersort');
+  const [history, setHistory] = useState<Tubes[]>(() => saved.get<Tubes[]>('history', () => [generateWater(prefs.colors)]));
   const [from, setFrom] = useState(-1);
   const [stuck, setStuck] = useState(false);
   const tubes = history[history.length - 1];
@@ -49,6 +51,7 @@ export function AppWaterSort() {
     setStuck(false);
   };
 
+  useSave('watersort', moves > 0 && !done, { history });
   return (
     <GameShell
       title="Water Sort"

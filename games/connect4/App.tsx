@@ -5,6 +5,7 @@ import { Icon } from '../../shared/Icon';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   chooseAIMove,
   COLS,
@@ -26,8 +27,9 @@ export function AppConnect4() {
   const [prefs, setPrefs] = useState<Connect4Prefs>(() =>
     loadGamePrefs<Connect4Prefs>('connect4', { mode: 'ai', difficulty: 'medium', firstTurn: 1 }),
   );
-  const [state, setState] = useState<Connect4State>(() => createConnect4State(prefs.firstTurn));
-  const [history, setHistory] = useState<Connect4State[]>([]);
+  const saved = useSaved('connect4');
+  const [state, setState] = useState<Connect4State>(() => saved.get<Connect4State>('state', () => createConnect4State(prefs.firstTurn)));
+  const [history, setHistory] = useState<Connect4State[]>(() => saved.get<Connect4State[]>('history', () => []));
   const [stat, setStat] = useState(() => loadGameStat('connect4'));
 
   const updatePrefs = (patch: Partial<Connect4Prefs>) => {
@@ -122,6 +124,7 @@ export function AppConnect4() {
         ? t('ui.turnOf', { player: t('ui.red') })
         : t('ui.turnOf', { player: t('ui.yellow') });
 
+  useSave('connect4', state.lastMove !== null && state.winner === 0, { state, history: history });
   return (
     <GameShell
       title="Connect 4"

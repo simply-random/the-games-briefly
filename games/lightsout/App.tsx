@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   countLitCells,
   createLightsOutState,
@@ -30,9 +31,10 @@ export function AppLightsOut() {
     loadGamePrefs<LightsOutPrefs>('lightsout', { size: 5 }),
   );
 
-  const [state, setState] = useState<LightsOutState>(() => createLightsOutState(prefs.size));
+  const saved = useSaved('lightsout');
+  const [state, setState] = useState<LightsOutState>(() => saved.get<LightsOutState>('state', () => createLightsOutState(prefs.size)));
   const [hintCell, setHintCell] = useState<number | null>(null);
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(() => saved.get('sec', () => 0));
   const recordedRef = useRef(false);
 
   const startNewPuzzle = useCallback((size: LightsOutSize) => {
@@ -99,6 +101,7 @@ export function AppLightsOut() {
   const litCount = countLitCells(state.grid);
   const wins = loadGameStat('lightsout').wins;
 
+  useSave('lightsout', state.moves > 0 && !state.won, { state, sec: elapsedSec });
   return (
     <GameShell
       title="Lights Out"

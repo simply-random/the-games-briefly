@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyHexMove,
   applyHexSwap,
@@ -42,7 +43,8 @@ export function AppHex() {
   const [prefs, setPrefs] = useState<HexPrefs>(() =>
     loadGamePrefs<HexPrefs>('hex', { mode: 'ai', difficulty: 'medium', size: 9, pieRule: true }),
   );
-  const [state, setState] = useState<HexState>(() => createHexState(prefs.size, prefs.pieRule));
+  const saved = useSaved('hex');
+  const [state, setState] = useState<HexState>(() => saved.get<HexState>('state', () => createHexState(prefs.size, prefs.pieRule)));
 
   const updatePrefs = (patch: Partial<HexPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -182,6 +184,7 @@ export function AppHex() {
   const humanTurn = !state.over && !(prefs.mode === 'ai' && state.turn === 2);
   const showSwapButton = canSwapPie(state) && humanTurn;
 
+  useSave('hex', state.moveCount > 0 && !state.over, { state });
   return (
     <GameShell
       title="Hex"

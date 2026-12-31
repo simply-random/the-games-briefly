@@ -1,5 +1,6 @@
-import { LogicGame, type BoardProps, type LogicSpec } from '../../shared/logic';
+import { LogicGame, logicTutorial, type BoardProps, type LogicSpec } from '../../shared/logic';
 import { edgesOf, generateSlitherlink, slitherErrors, slitherSolved, type Slitherlink } from './engine';
+import { isFlat, PUZZLE, START, STEPS } from './tutorial';
 
 const GAP = 40;
 const PAD = 16;
@@ -81,6 +82,7 @@ const spec: LogicSpec<Slitherlink, number[]> = {
     return e < 0 ? null : s.map((m, k) => (k === e ? (p.loop[e] ? 1 : 2) : m));
   },
   Board,
+  tutorial: logicTutorial(PUZZLE, START, STEPS, Board, (e) => `g:nth-of-type(${e + 1}) .sl-hit { fill: var(--game-accent); fill-opacity: 0.5; transform-box: fill-box; transform-origin: center; transform: ${isFlat(e) ? 'scaleY' : 'scaleX'}(0.25) }`),
 };
 
 export const AppSlitherlink = () => <LogicGame spec={spec} />;

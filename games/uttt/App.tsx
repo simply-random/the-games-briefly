@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyUtttMove,
   chooseUtttAI,
@@ -64,7 +65,8 @@ export function AppUttt() {
   const [prefs, setPrefs] = useState<UtttPrefs>(() =>
     loadGamePrefs<UtttPrefs>('uttt', { mode: 'ai', difficulty: 'medium' }),
   );
-  const [state, setState] = useState<UtttState>(() => createUtttState());
+  const saved = useSaved('uttt');
+  const [state, setState] = useState<UtttState>(() => saved.get<UtttState>('state', () => createUtttState()));
 
   const updatePrefs = (patch: Partial<UtttPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -162,6 +164,7 @@ export function AppUttt() {
     state.history.length > 0 && !(prefs.mode === 'ai' && state.turn === 2 && !state.over);
   const humanTurn = !state.over && !(prefs.mode === 'ai' && state.turn === 2);
 
+  useSave('uttt', state.lastMove !== null && !state.over, { state });
   return (
     <GameShell
       title="Ultimate Tic-Tac-Toe"

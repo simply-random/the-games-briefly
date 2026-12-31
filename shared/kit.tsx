@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './kit.css';
-import { getDailyRng, getTodayKey, isDailyCompleted, isDailyGame, isDailyUrl, recordDailyCompletion } from './daily';
+import { getDailyRng, getDailyDate, isDailyCompleted, isDailyGame, isDailyUrl, recordDailyCompletion } from './daily';
 import { t } from './i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from './prefs';
 import { sfx } from './sound';
@@ -102,9 +102,14 @@ export function usePrefs<T extends object>(id: GameId, defaults: T): [T, (patch:
 }
 
 /** Seconds elapsed while `running`; returns to zero whenever `resetKey` changes. */
-export function useClock(running: boolean, resetKey: unknown): number {
-  const [sec, setSec] = useState(0);
-  useEffect(() => setSec(0), [resetKey]);
+export function useClock(running: boolean, resetKey: unknown, initial = 0): number {
+  const [sec, setSec] = useState(initial);
+  const key = useRef(resetKey);
+  useEffect(() => {
+    if (key.current === resetKey) return;
+    key.current = resetKey;
+    setSec(0);
+  }, [resetKey]);
   useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => setSec((s) => s + 1), 1000);
@@ -139,7 +144,7 @@ export function useResult(
 
 /** Daily Challenge mode, entered through the `?daily=1` link; `done` marks today's puzzle as completed. */
 export function useDaily(id: GameId, done: boolean) {
-  const [dateKey] = useState(() => getTodayKey());
+  const [dateKey] = useState(() => getDailyDate());
   const [on, setOn] = useState(() => isDailyUrl() && isDailyGame(id));
   const [completed, setCompleted] = useState(() => isDailyGame(id) && isDailyCompleted(id, dateKey));
   useEffect(() => {
@@ -151,7 +156,7 @@ export function useDaily(id: GameId, done: boolean) {
 }
 /** Random source for today's puzzle; it gives everyone the same one. */
 export const dailyRng = (id: GameId, variant?: string): (() => number) =>
-  isDailyGame(id) ? getDailyRng(id, getTodayKey(), variant) : Math.random;
+  isDailyGame(id) ? getDailyRng(id, getDailyDate(), variant) : Math.random;
 
 /** Runs `step` after a delay while `active`; pass a new `key` for each consecutive step. */
 export function useDelayed(active: boolean, delay: number, key: unknown, step: () => void): void {

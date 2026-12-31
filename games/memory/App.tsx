@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult, recordHighScore } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   closeMismatched,
   createMemoryState,
@@ -23,8 +24,9 @@ export function AppMemory() {
     loadGamePrefs<MemoryPrefs>('memory', { mode: '4x4', flipDelayMs: 700 }),
   );
   const mode = prefs.mode;
-  const [state, setState] = useState<MemoryState>(() => createMemoryState(prefs.mode));
-  const [elapsed, setElapsed] = useState(0);
+  const saved = useSaved('memory');
+  const [state, setState] = useState<MemoryState>(() => saved.get<MemoryState>('state', () => createMemoryState(prefs.mode)));
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
   const [best, setBest] = useState(() => loadGameStat('memory').bestScore ?? 0);
 
   const updatePrefs = (patch: Partial<MemoryPrefs>) => {
@@ -92,6 +94,7 @@ export function AppMemory() {
     });
   };
 
+  useSave('memory', state.moves > 0 && !state.won, { state, sec: elapsed });
   return (
     <GameShell
       title="Memory Match"

@@ -5,6 +5,7 @@ import { Btn, Status, useKeys, useResult, winsPill } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
 import { loadGameStat } from '../../shared/stats';
 import { keyboardFor } from '../../shared/words';
+import { useSave, useSaved } from '../../shared/save';
 import { guess, hangmanLost, hangmanWon, LIVES, newHangman, wrongGuesses } from './engine';
 
 /** The balloon loses one string per mistake and drifts away with the last one. */
@@ -27,7 +28,8 @@ function Balloon({ wrong }: { wrong: number }) {
 export function AppHangman() {
   const t = useT();
   const lang = useLanguage();
-  const [s, setS] = useState(() => newHangman(lang));
+  const saved = useSaved('hangman', undefined, lang);
+  const [s, setS] = useState(() => saved.get('s', () => newHangman(lang)));
   const won = hangmanWon(s);
   const lost = hangmanLost(s);
   const over = won || lost;
@@ -55,6 +57,7 @@ export function AppHangman() {
     return true;
   });
 
+  useSave('hangman', s.guessed.length > 0 && !over, { s, lang });
   return (
     <GameShell
       title="Hangman"

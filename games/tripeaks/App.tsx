@@ -4,11 +4,13 @@ import { useT } from '../../shared/i18n';
 import { Banner, bestPill, Btn, Row, useResult, winsPill } from '../../shared/kit';
 import { CardView } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { COLUMN, drawPeak, isOpen, newPeaks, peakMoves, peaksStuck, peaksWon, ROW, takePeak } from './engine';
 
 export function AppTriPeaks() {
   const t = useT();
-  const [history, setHistory] = useState(() => [newPeaks()]);
+  const saved = useSaved('tripeaks');
+  const [history, setHistory] = useState(() => saved.get('history', () => [newPeaks()]));
   const [hint, setHint] = useState(-1);
   const s = history[history.length - 1];
   const won = peaksWon(s);
@@ -28,6 +30,7 @@ export function AppTriPeaks() {
     setHint(-1);
   };
 
+  useSave('tripeaks', history.length > 1 && !won && !stuck, { history });
   return (
     <GameShell
       title="TriPeaks"

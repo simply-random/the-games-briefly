@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   canDealFromStock,
   createSpiderState,
@@ -32,11 +33,12 @@ export function AppSpider() {
   const [prefs, setPrefs] = useState<SpiderPrefs>(() =>
     loadGamePrefs<SpiderPrefs>('spider', { suitCount: 1 }),
   );
-  const [state, setState] = useState<SpiderState>(() => createSpiderState(prefs.suitCount));
-  const [history, setHistory] = useState<SpiderState[]>([]);
+  const saved = useSaved('spider');
+  const [state, setState] = useState<SpiderState>(() => saved.get<SpiderState>('state', () => createSpiderState(prefs.suitCount)));
+  const [history, setHistory] = useState<SpiderState[]>(() => saved.get<SpiderState[]>('history', () => []));
   const [selected, setSelected] = useState<SpiderSelection | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
 
   const started = state.moves > 0 && !state.won;
 
@@ -172,6 +174,7 @@ export function AppSpider() {
 
   const bestWins = loadGameStat('spider').wins;
 
+  useSave('spider', started, { state, history: history, sec: elapsed });
   return (
     <GameShell
       title="Spider Solitaire"

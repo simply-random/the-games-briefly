@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyCheckersMove,
   chooseCheckersAI,
@@ -34,10 +35,10 @@ export function AppCheckers() {
       showHints: true,
     }),
   );
-  const [state, setState] = useState<CheckersState>(() =>
-    createCheckersState(prefs.forcedCaptures),
-  );
-  const [history, setHistory] = useState<CheckersState[]>([]);
+  const saved = useSaved('checkers');
+  const [state, setState] = useState<CheckersState>(() => saved.get<CheckersState>('state', () =>
+    createCheckersState(prefs.forcedCaptures)));
+  const [history, setHistory] = useState<CheckersState[]>(() => saved.get<CheckersState[]>('history', () => []));
   const [selected, setSelected] = useState<[number, number] | null>(null);
 
   const updatePrefs = (patch: Partial<CheckersPrefs>) => {
@@ -200,6 +201,7 @@ export function AppCheckers() {
             ? `${t('ui.turnOf', { player: t('ui.dark') })} — Capture required`
             : t('ui.turnOf', { player: t('ui.dark') });
 
+  useSave('checkers', state.lastMove !== null && !state.over, { state, history: history });
   return (
     <GameShell
       title="Checkers"

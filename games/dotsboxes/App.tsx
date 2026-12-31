@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyDotsBoxesMove,
   chooseDotsBoxesAI,
@@ -33,10 +34,10 @@ export function AppDotsBoxes() {
       size: 4,
     }),
   );
-  const [state, setState] = useState<DotsBoxesState>(() =>
-    createDotsBoxesState(prefs.size),
-  );
-  const [history, setHistory] = useState<DotsBoxesState[]>([]);
+  const saved = useSaved('dotsboxes');
+  const [state, setState] = useState<DotsBoxesState>(() => saved.get<DotsBoxesState>('state', () =>
+    createDotsBoxesState(prefs.size)));
+  const [history, setHistory] = useState<DotsBoxesState[]>(() => saved.get<DotsBoxesState[]>('history', () => []));
 
   const updatePrefs = (patch: Partial<DotsBoxesPrefs>) => {
     const next = { ...prefs, ...patch };
@@ -147,6 +148,7 @@ export function AppDotsBoxes() {
     state.lastEdge.r === r &&
     state.lastEdge.c === c;
 
+  useSave('dotsboxes', state.lastEdge !== null && !state.over, { state, history: history });
   return (
     <GameShell
       title="Dots & Boxes"

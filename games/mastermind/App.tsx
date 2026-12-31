@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   MASTERMIND_COLORS,
   appendDraftPeg,
@@ -32,7 +33,8 @@ export function AppMastermind() {
     }),
   );
 
-  const [state, setState] = useState<MastermindState>(() => createMastermindState(prefs));
+  const saved = useSaved('mastermind');
+  const [state, setState] = useState<MastermindState>(() => saved.get<MastermindState>('state', () => createMastermindState(prefs)));
   const [activeSlot, setActiveSlot] = useState<number | null>(null);
   const recordedRef = useRef(false);
 
@@ -148,6 +150,7 @@ export function AppMastermind() {
   const palette = MASTERMIND_COLORS.slice(0, state.config.colorCount);
   const rows = Array.from({ length: state.config.maxGuesses }, (_, i) => i);
 
+  useSave('mastermind', state.guesses.length > 0 && state.status === 'playing', { state });
   return (
     <GameShell
       title="Mastermind"

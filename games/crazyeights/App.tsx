@@ -6,12 +6,14 @@ import { Banner, Btn, Seg, Status, useDelayed, usePrefs, useResult, winsPill } f
 import { CardView, handStyle } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
 import { range, sum } from '../../shared/util';
+import { useSave, useSaved } from '../../shared/save';
 import { canPlay, drawEight, eightsAI, isEight, newEights, passEight, penalty, playEight, topCard } from './engine';
 
 export function AppCrazyEights() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('crazyeights', { players: 3 });
-  const [s, setS] = useState(() => newEights(prefs.players));
+  const saved = useSaved('crazyeights');
+  const [s, setS] = useState(() => saved.get('s', () => newEights(prefs.players)));
   const [eight, setEight] = useState<Card | null>(null);
   const over = s.winner >= 0;
   useResult('crazyeights', over, () => ({
@@ -35,6 +37,7 @@ export function AppCrazyEights() {
   const mine = !over && s.turn === 0;
   const name = (p: number) => (p === 0 ? t('ui.you') : `${t('ui.ai')} ${p}`);
 
+  useSave('crazyeights', !over && s.pile.length > 1, { s });
   return (
     <GameShell
       title="Crazy Eights"

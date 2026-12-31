@@ -5,6 +5,7 @@ import {
   Banner, Btn, Seg, Status, svgButton, useDelayed, usePrefs, useResult, VersusSettings, winsPill, type VersusPrefs,
 } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { foxAI, foxMoves, geeseLeft, moveFox, newFox, ON_BOARD, stopJump } from './engine';
 
 interface Prefs extends VersusPrefs {
@@ -15,7 +16,8 @@ const xy = (i: number) => [(i % 7) * 40 + 24, Math.floor(i / 7) * 40 + 24];
 export function AppFoxGeese() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs<Prefs>('foxgeese', { mode: 'ai', level: 2, side: 1 });
-  const [s, setS] = useState(newFox);
+  const saved = useSaved('foxgeese');
+  const [s, setS] = useState(() => saved.get('s', newFox));
   const [sel, setSel] = useState(-1);
   const ai = prefs.mode === 'ai';
   const over = s.result > 0;
@@ -49,6 +51,7 @@ export function AppFoxGeese() {
   };
   const side = (p: number) => t(p === 1 ? 'ui.geese' : 'ui.fox');
 
+  useSave('foxgeese', !over && (s.quiet > 0 || s.turn === 2 || geeseLeft(s) < geeseLeft(newFox())), { s });
   return (
     <GameShell
       title="Fox & Geese"

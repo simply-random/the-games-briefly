@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   BOARD_SIZE,
   FLEET_SPECS,
@@ -36,9 +37,9 @@ export function AppBattleship() {
   const [prefs, setPrefs] = useState<BattleshipPrefs>(() =>
     loadGamePrefs<BattleshipPrefs>('battleship', { difficulty: 'medium' }),
   );
-  const [state, setState] = useState<BattleshipState>(() =>
-    createBattleshipState(prefs.difficulty),
-  );
+  const saved = useSaved('battleship');
+  const [state, setState] = useState<BattleshipState>(() => saved.get<BattleshipState>('state', () =>
+    createBattleshipState(prefs.difficulty)));
   const [selectedShipId, setSelectedShipId] = useState<ShipId | null>(FLEET_SPECS[0].id);
   const [orientation, setOrientation] = useState<Orientation>('H');
   const [hoverCell, setHoverCell] = useState<[number, number] | null>(null);
@@ -260,6 +261,7 @@ export function AppBattleship() {
     </div>
   );
 
+  useSave('battleship', state.phase === 'battle', { state });
   return (
     <GameShell
       title="Battleship"

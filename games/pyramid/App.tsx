@@ -6,6 +6,7 @@ import { Banner, Btn, Row, Seg, useClock, usePrefs, useResult, winsPill } from '
 import { CardView } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
 import { formatTime } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   cardAt, drawPyramid, findPair, isFree, newPyramid, pyramidStuck, pyramidWon, removeCards, ROW_OF, type Spot,
 } from './engine';
@@ -13,13 +14,14 @@ import {
 export function AppPyramid() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('pyramid', { redeals: 2 });
-  const [history, setHistory] = useState(() => [newPyramid(prefs.redeals)]);
+  const saved = useSaved('pyramid');
+  const [history, setHistory] = useState(() => saved.get('history', () => [newPyramid(prefs.redeals)]));
   const [sel, setSel] = useState<Spot | null>(null);
   const [hint, setHint] = useState<Spot[]>([]);
   const s = history[history.length - 1];
   const won = pyramidWon(s);
   const stuck = pyramidStuck(s);
-  const sec = useClock(!won && !stuck && history.length > 1, history[0]);
+  const sec = useClock(!won && !stuck && history.length > 1, history[0], saved.get('sec', () => 0));
   const left = s.cards.filter((c) => c !== null).length;
   useResult('pyramid', won || stuck, () => ({ won, timeSec: sec, score: (28 - left) * 10 + (won ? 200 : 0) }));
 
@@ -45,6 +47,7 @@ export function AppPyramid() {
     setSel(sel === spot ? null : spot);
   };
 
+  useSave('pyramid', history.length > 1 && !won && !stuck, { history, sec });
   return (
     <GameShell
       title="Pyramid"

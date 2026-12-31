@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyHnefataflMove,
   chooseHnefataflAI,
@@ -19,6 +20,7 @@ import {
   type TaflSize,
   type TaflState,
 } from './engine';
+import { TUTORIAL } from './tutorial';
 
 interface TaflPrefs {
   mode: 'ai' | 'pvp';
@@ -37,8 +39,9 @@ export function AppHnefatafl() {
       playerSide: 'defenders',
     }),
   );
-  const [state, setState] = useState<TaflState>(() => createHnefataflState(prefs.size));
-  const [history, setHistory] = useState<TaflState[]>([]);
+  const saved = useSaved('hnefatafl');
+  const [state, setState] = useState<TaflState>(() => saved.get<TaflState>('state', () => createHnefataflState(prefs.size)));
+  const [history, setHistory] = useState<TaflState[]>(() => saved.get<TaflState[]>('history', () => []));
   const [selected, setSelected] = useState<[number, number] | null>(null);
 
   const updatePrefs = (patch: Partial<TaflPrefs>) => {
@@ -186,6 +189,7 @@ export function AppHnefatafl() {
       ? t('ui.aiThinking')
       : t('ui.turnOf', { player: sideLabel(state.turn) });
 
+  useSave('hnefatafl', state.lastMove !== null && !state.over, { state, history: history });
   return (
     <GameShell
       title="Hnefatafl"
@@ -227,6 +231,7 @@ export function AppHnefatafl() {
         </div>
       }
       onRestart={restart}
+      tutorial={TUTORIAL}
       settingsContent={
         <>
           <div className="setting-row">

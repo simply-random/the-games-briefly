@@ -5,12 +5,14 @@ import { Banner, Btn, Seg, Status, useDelayed, usePrefs, useResult, winsPill } f
 import { CardView, handStyle, TrickTable } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
 import { range } from '../../shared/util';
+import { useSave, useSaved } from '../../shared/save';
 import { chooseBid, chooseSpades, collectSpades, legalSpades, newSpades, nextSpadesHand, placeBid, playSpades } from './engine';
 
 export function AppSpades() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('spades', { target: 250 });
-  const [s, setS] = useState(() => newSpades(prefs.target));
+  const saved = useSaved('spades');
+  const [s, setS] = useState(() => saved.get('s', () => newSpades(prefs.target)));
   const names = [t('ui.you'), t('ui.west'), t('ui.north'), t('ui.east')];
   const won = s.scores[0] > s.scores[1];
   useResult('spades', s.phase === 'over', () => ({ won, score: Math.max(0, s.scores[0]) }));
@@ -32,6 +34,7 @@ export function AppSpades() {
   const suggestion = bidding ? chooseBid(s.hands[0]) : -1;
   const sides = [`${names[0]} + ${names[2]}`, `${names[1]} + ${names[3]}`];
 
+  useSave('spades', s.phase !== 'over' && (s.phase !== 'bid' || s.bids.some((b) => b !== null) || s.scores.some((x) => x !== 0)), { s });
   return (
     <GameShell
       title="Spades"

@@ -5,12 +5,14 @@ import { useT } from '../../shared/i18n';
 import { Btn, Row, Seg, Status, useDelayed, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { CardView, handStyle } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { arrange, discardGin, drawGin, ginAI, newGin, nextGinHand, type Arrangement } from './engine';
 
 export function AppGinRummy() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('ginrummy', { target: 100, sort: 'melds' as 'melds' | 'suit' });
-  const [s, setS] = useState(() => newGin(prefs.target));
+  const saved = useSaved('ginrummy');
+  const [s, setS] = useState(() => saved.get('s', () => newGin(prefs.target)));
   const [sel, setSel] = useState<Card | null>(null);
   const over = s.phase === 'over';
   const ended = over || s.phase === 'handEnd';
@@ -42,6 +44,7 @@ export function AppGinRummy() {
   const top = s.discard[s.discard.length - 1];
   const r = s.result;
 
+  useSave('ginrummy', !over && (s.phase !== 'draw' || s.turn !== 0 || s.discard.length !== 1 || s.scores.some((x) => x > 0)), { s });
   return (
     <GameShell
       title="Gin Rummy"

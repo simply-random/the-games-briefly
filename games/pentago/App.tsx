@@ -4,14 +4,16 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Status, useDelayed, usePrefs, useResult, VersusSettings, winsPill, type VersusPrefs } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
 import { range } from '../../shared/util';
+import { useSave, useSaved } from '../../shared/save';
 import { choosePentago, newPentago, placeMarble, quadrant, twistQuadrant, type PentagoMove } from './engine';
 
 export function AppPentago() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs<VersusPrefs>('pentago', { mode: 'ai', level: 2 });
-  const [s, setS] = useState(newPentago);
-  const [plan, setPlan] = useState<PentagoMove | null>(null);
-  const [last, setLast] = useState(-1);
+  const saved = useSaved('pentago');
+  const [s, setS] = useState(() => saved.get('s', newPentago));
+  const [plan, setPlan] = useState<PentagoMove | null>(() => saved.get<PentagoMove | null>('plan', () => null));
+  const [last, setLast] = useState(() => saved.get('last', () => -1));
   const ai = prefs.mode === 'ai';
   const over = s.result > 0;
   useResult('pentago', over && ai, () => ({ won: s.result === 1 }));
@@ -45,6 +47,7 @@ export function AppPentago() {
   });
   const name = (p: number) => (ai ? (p === 1 ? t('ui.you') : t('ui.ai')) : t(p === 1 ? 'ui.player1' : 'ui.player2'));
 
+  useSave('pentago', !over && s.board.some((x) => x > 0), { s, plan, last });
   return (
     <GameShell
       title="Pentago"

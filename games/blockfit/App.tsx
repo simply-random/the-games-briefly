@@ -3,6 +3,7 @@ import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { Banner, bestPill, Btn, useResult } from '../../shared/kit';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { cellsFor, fitOver, fitsAnywhere, N, newFit, placeShape, SHAPES, type FitState } from './engine';
 
 const COLORS = ['#38bdf8', '#4ade80', '#facc15', '#fb923c', '#f472b6', '#a78bfa'];
@@ -19,7 +20,8 @@ interface Drag {
 
 export function AppBlockFit() {
   const t = useT();
-  const [s, setS] = useState<FitState>(() => newFit());
+  const saved = useSaved('blockfit');
+  const [s, setS] = useState<FitState>(() => saved.get<FitState>('s', () => newFit()));
   const [sel, setSel] = useState<number | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -90,6 +92,7 @@ export function AppBlockFit() {
   const shape = active === null ? null : s.tray[active];
   const ghost = spot && shape !== null ? cellsFor(s.board, shape, ...spot) : null;
 
+  useSave('blockfit', s.score > 0 && !over, { s });
   return (
     <GameShell
       title="Block Fit"

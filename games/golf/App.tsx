@@ -4,12 +4,14 @@ import { useT } from '../../shared/i18n';
 import { Banner, Btn, Row, Toggle, usePrefs, useResult, winsPill } from '../../shared/kit';
 import { CardView } from '../../shared/PlayingCard';
 import { sfx } from '../../shared/sound';
+import { useSave, useSaved } from '../../shared/save';
 import { drawGolf, golfLeft, golfMoves, golfOver, newGolf, takeGolf } from './engine';
 
 export function AppGolf() {
   const t = useT();
   const [prefs, setPrefs] = usePrefs('golf', { wrap: false });
-  const [history, setHistory] = useState(() => [newGolf(prefs.wrap)]);
+  const saved = useSaved('golf');
+  const [history, setHistory] = useState(() => saved.get('history', () => [newGolf(prefs.wrap)]));
   const [hint, setHint] = useState(-1);
   const s = history[history.length - 1];
   const left = golfLeft(s);
@@ -28,6 +30,7 @@ export function AppGolf() {
     setHint(-1);
   };
 
+  useSave('golf', history.length > 1 && !over, { history });
   return (
     <GameShell
       title="Golf Solitaire"

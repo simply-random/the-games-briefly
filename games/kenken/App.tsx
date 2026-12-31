@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { getDailyRng, getTodayKey, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
+import { getDailyRng, getDailyDate, isDailyCompleted, isDailyUrl, recordDailyCompletion } from '../../shared/daily';
 import { GameShell } from '../../shared/GameShell';
 import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   evaluateCage,
   formatCageLabel,
@@ -38,18 +39,18 @@ export function AppKenKen() {
       showConflicts: true,
     }),
   );
-  const todayKey = useMemo(() => getTodayKey(), []);
+  const todayKey = useMemo(() => getDailyDate(), []);
   const [isDaily, setIsDaily] = useState(() => isDailyUrl());
   const [dailyDone, setDailyDone] = useState(() => isDailyCompleted('kenken', todayKey));
-  const [puzzle, setPuzzle] = useState<KenKenPuzzle>(() =>
-    isDailyUrl() ? generateKenKen(5, getDailyRng('kenken', getTodayKey())) : generateKenKen(prefs.size),
-  );
-  const [grid, setGrid] = useState<number[][]>(() => createEmptyGrid(isDailyUrl() ? 5 : prefs.size));
-  const [notes, setNotes] = useState<number[][][]>(() => createEmptyNotes(isDailyUrl() ? 5 : prefs.size));
+  const saved = useSaved('kenken', isDailyUrl() ? getDailyDate() : undefined);
+  const [puzzle, setPuzzle] = useState<KenKenPuzzle>(() => saved.get<KenKenPuzzle>('puzzle', () =>
+    isDailyUrl() ? generateKenKen(5, getDailyRng('kenken', getDailyDate())) : generateKenKen(prefs.size)));
+  const [grid, setGrid] = useState<number[][]>(() => saved.get<number[][]>('grid', () => createEmptyGrid(isDailyUrl() ? 5 : prefs.size)));
+  const [notes, setNotes] = useState<number[][][]>(() => saved.get<number[][][]>('notes', () => createEmptyNotes(isDailyUrl() ? 5 : prefs.size)));
   const [selected, setSelected] = useState<[number, number] | null>([0, 0]);
   const [notesMode, setNotesMode] = useState(false);
-  const [hintsUsed, setHintsUsed] = useState(0);
-  const [elapsed, setElapsed] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(() => saved.get('hintsUsed', () => 0));
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
   const [solved, setSolved] = useState(false);
 
   const startNew = useCallback((size: KenKenSize, daily = false) => {
@@ -236,6 +237,7 @@ export function AppKenKen() {
 
   const wins = loadGameStat('kenken').wins;
 
+  useSave('kenken', !solved && (grid.some((r) => r.some((d) => d > 0)) || notes.some((r) => r.some((c) => c.length > 0))), { puzzle, grid, notes, hintsUsed, sec: elapsed }, isDaily ? todayKey : undefined);
   return (
     <GameShell
       title="KenKen"

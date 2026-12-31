@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   XIANGQI_CHARS,
   XIANGQI_COLS,
@@ -195,7 +196,8 @@ export function AppXiangqi() {
     }),
   );
 
-  const [history, setHistory] = useState<XiangqiState[]>(() => [createXiangqiState()]);
+  const saved = useSaved('xiangqi');
+  const [history, setHistory] = useState<XiangqiState[]>(() => saved.get<XiangqiState[]>('history', () => [createXiangqiState()]));
   const [selected, setSelected] = useState<[number, number] | null>(null);
 
   const state = history[history.length - 1];
@@ -386,6 +388,7 @@ export function AppXiangqi() {
     ? [8, 7, 6, 5, 4, 3, 2, 1, 0]
     : [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
+  useSave('xiangqi', history.length > 1 && state.status === 'playing', { history: history });
   return (
     <GameShell
       title="Xiangqi"

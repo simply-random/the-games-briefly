@@ -1,5 +1,6 @@
-import { LogicGame, type BoardProps, type LogicSpec } from '../../shared/logic';
+import { LogicGame, logicTutorial, markCell, type BoardProps, type LogicSpec } from '../../shared/logic';
 import { generateHitori, hitoriErrors, hitoriSolved, type Hitori } from './engine';
+import { PUZZLE, START, STEPS } from './tutorial';
 
 function Board({ p, s, set, done, showErrors }: BoardProps<Hitori, number[]>) {
   const bad = showErrors && !done ? hitoriErrors(p, s) : new Set<number>();
@@ -39,6 +40,7 @@ const spec: LogicSpec<Hitori, number[]> = {
     return i < 0 ? null : s.map((m, k) => (k === i ? (p.shaded[i] ? 2 : 1) : m));
   },
   Board,
+  tutorial: logicTutorial(PUZZLE, START, STEPS, Board, markCell),
 };
 
 export const AppHitori = () => <LogicGame spec={spec} />;

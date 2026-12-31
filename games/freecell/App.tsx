@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { formatTime, loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   autoMoveSafeFoundations,
   createFreeCellState,
@@ -39,10 +40,11 @@ export function AppFreeCell() {
   const [prefs, setPrefs] = useState<FreeCellPrefs>(() =>
     loadGamePrefs<FreeCellPrefs>('freecell', { autoFoundation: true }),
   );
-  const [state, setState] = useState<FreeCellState>(() => createFreeCellState());
-  const [history, setHistory] = useState<FreeCellState[]>([]);
+  const saved = useSaved('freecell');
+  const [state, setState] = useState<FreeCellState>(() => saved.get<FreeCellState>('state', () => createFreeCellState()));
+  const [history, setHistory] = useState<FreeCellState[]>(() => saved.get<FreeCellState[]>('history', () => []));
   const [selected, setSelected] = useState<FreeCellSource | null>(null);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => saved.get('sec', () => 0));
 
   const started = state.moves > 0 && !state.won;
 
@@ -186,6 +188,7 @@ export function AppFreeCell() {
   const maxSupermove = maxMovableCards(state, false);
   const bestWins = loadGameStat('freecell').wins;
 
+  useSave('freecell', started, { state, history: history, sec: elapsed });
   return (
     <GameShell
       title="FreeCell"

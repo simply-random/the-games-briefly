@@ -4,6 +4,7 @@ import { useT } from '../../shared/i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import { loadGameStat, recordGameResult } from '../../shared/stats';
+import { useSave, useSaved } from '../../shared/save';
 import {
   applyMorrisAction,
   canFly,
@@ -46,8 +47,9 @@ export function AppMorris() {
   const [prefs, setPrefs] = useState<MorrisPrefs>(() =>
     loadGamePrefs<MorrisPrefs>('morris', { mode: 'ai', difficulty: 'medium', allowFlying: true }),
   );
-  const [state, setState] = useState<MorrisState>(() => createMorrisState(prefs.allowFlying));
-  const [history, setHistory] = useState<MorrisState[]>([]);
+  const saved = useSaved('morris');
+  const [state, setState] = useState<MorrisState>(() => saved.get<MorrisState>('state', () => createMorrisState(prefs.allowFlying)));
+  const [history, setHistory] = useState<MorrisState[]>(() => saved.get<MorrisState[]>('history', () => []));
   const [selected, setSelected] = useState<number | null>(null);
 
   const updatePrefs = (patch: Partial<MorrisPrefs>) => {
@@ -217,6 +219,7 @@ export function AppMorris() {
             ? `${t('ui.turnOf', { player: currentLabel })}`
             : t('ui.turnOf', { player: currentLabel });
 
+  useSave('morris', state.lastMove !== null && !state.over, { state, history: history });
   return (
     <GameShell
       title="Nine Men's Morris"
