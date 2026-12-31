@@ -86,10 +86,10 @@ export function stepDefense(s: DefenseState, dt: number, rng: Rng = Math.random)
     const alive = CITIES.filter((_, i) => cities[i]);
     const target = alive.length && rng() < 0.8 ? pick(alive, rng) : 5 + rng() * 90;
     const x0 = 5 + rng() * 90;
-    const seconds = Math.max(3.2, 9.5 - s.wave * 0.6) * (0.85 + rng() * 0.3);
+    const seconds = Math.max(2.4, 9.8 - s.wave * 0.8) * (0.85 + rng() * 0.3);
     rocks = [...rocks, { id: ids++, x0, x: x0, y: 0, vx: (target - x0) / seconds, vy: GROUND / seconds }];
     pending--;
-    timer = Math.max(0.35, 1.5 - s.wave * 0.1) * (0.6 + rng() * 0.8);
+    timer = Math.max(0.25, 1.55 - s.wave * 0.15) * (0.6 + rng() * 0.8);
   }
   const next: DefenseState = { ...s, cities, rocks, rockets, blasts, pending, timer, ids, score, cue: sound };
   if (!cities.some(Boolean)) return { ...next, over: true };

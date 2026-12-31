@@ -88,7 +88,7 @@ function evaluate(s: FoxState): number {
   score -= foxMoves({ ...s, turn: 2, chain: false }).reduce((a, m) => a + (m.over === undefined ? 8 : 60), 0);
   s.cells.forEach((x, i) => {
     if (x !== 1) return;
-    score += Math.floor(i / 7) * 2;
+    score += Math.floor(i / 7) * 8;
     // Unsupported geese are easy to jump.
     if ([[-1, 0], [0, 1], [0, -1]].every(([dr, dc]) => at(i, dr, dc) >= 0 && s.cells[at(i, dr, dc)] !== 1)) score -= 6;
     if (Math.floor(i / 7) > Math.floor(fox / 7)) score -= 8;

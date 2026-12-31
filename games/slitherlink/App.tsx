@@ -71,7 +71,8 @@ const spec: LogicSpec<Slitherlink, number[]> = {
     [9, '9×9'],
   ],
   defaultSize: 5,
-  generate: (n) => generateSlitherlink(n),
+  daily: 7,
+  generate: (n, rng) => generateSlitherlink(n, rng),
   init: (p) => p.loop.map(() => 0),
   solved: slitherSolved,
   hint: (p, s) => {

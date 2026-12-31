@@ -20,6 +20,7 @@ import {
 } from '../shared/i18n';
 import { Modal } from '../shared/Modal';
 import { registerOfflineSW } from '../shared/pwa';
+import { loadOpened, type OpenedStore } from '../shared/recent';
 import { formatTime, loadAllStats, type GameId, type GameStat, type StatsStore } from '../shared/stats';
 import { useTheme, type ThemeSetting } from '../shared/theme';
 import { HUB_GAMES, type GameEntry } from './games';
@@ -27,7 +28,10 @@ import { HUB_GAMES, type GameEntry } from './games';
 const FAVORITES_KEY = 'the-games-briefly-favorites';
 const VIEW_KEY = 'the-games-briefly-hub-view';
 
-type FilterId = 'all' | 'favorites' | GameEntry['group'];
+/** Days a game counts as new after its release. */
+const NEW_DAYS = 60;
+
+type FilterId = 'all' | 'favorites' | 'new' | GameEntry['group'];
 type ViewMode = 'compact' | 'detailed';
 
 const GROUPS: Array<{ id: GameEntry['group']; titleKey: MessageKey; filterKey: MessageKey }> = [
@@ -102,6 +106,7 @@ export function HubApp() {
   const [langSetting, setLangSetting] = useLanguageSetting();
   const [stats, setStats] = useState<StatsStore>(() => loadAllStats());
   const [dailyStore, setDailyStore] = useState<DailyStore>(() => loadDailyStore());
+  const [opened, setOpened] = useState<OpenedStore>(() => loadOpened());
   const [favorites, setFavorites] = useState<GameId[]>(() => loadFavorites());
   const [viewMode, setViewMode] = useState<ViewMode>(() => loadInitialView());
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
@@ -118,14 +123,18 @@ export function HubApp() {
     registerOfflineSW('hub');
     const refresh = () => {
       setStats(loadAllStats());
+      setOpened(loadOpened());
       setDailyStore(loadDailyStore());
       setFavorites(loadFavorites());
     };
     window.addEventListener('focus', refresh);
     window.addEventListener('storage', refresh);
+    // Coming back with the browser's back button restores the page without reloading it.
+    window.addEventListener('pageshow', refresh);
     return () => {
       window.removeEventListener('focus', refresh);
       window.removeEventListener('storage', refresh);
+      window.removeEventListener('pageshow', refresh);
     };
   }, []);
 
@@ -213,6 +222,7 @@ export function HubApp() {
   const handleResetStats = () => {
     resetAllStats();
     setStats(loadAllStats());
+    setOpened(loadOpened());
     setDailyStore(loadDailyStore());
     setConfirmReset(false);
     setBackupMsg({ kind: 'ok', text: t('stats.resetDone') });
@@ -225,10 +235,21 @@ export function HubApp() {
     import.meta.env.DEV ? `http://localhost:${game.devPort}/` : `${baseUrl}${game.id}/`;
 
   const recentGames = useMemo(() => {
-    return HUB_GAMES.filter((g) => (stats[g.id]?.lastPlayed ?? 0) > 0)
-      .sort((a, b) => (stats[b.id]?.lastPlayed ?? 0) - (stats[a.id]?.lastPlayed ?? 0))
+    const last = (g: GameEntry) => Math.max(opened[g.id] ?? 0, stats[g.id]?.lastPlayed ?? 0);
+    return HUB_GAMES.filter((g) => last(g) > 0)
+      .sort((a, b) => last(b) - last(a))
       .slice(0, 8);
-  }, [stats]);
+  }, [stats, opened]);
+
+  /** Recently released games that have not been tried yet. */
+  const newSet = useMemo(() => {
+    const now = Date.now();
+    return new Set<GameId>(
+      HUB_GAMES.filter(
+        (g) => g.added && now - Date.parse(g.added) < NEW_DAYS * 864e5 && !opened[g.id] && !stats[g.id]?.lastPlayed,
+      ).map((g) => g.id),
+    );
+  }, [stats, opened]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -250,12 +271,13 @@ export function HubApp() {
   const filteredGames = useMemo(() => {
     return HUB_GAMES.filter((g) => {
       if (activeFilter === 'favorites' && !favSet.has(g.id)) return false;
-      if (activeFilter !== 'all' && activeFilter !== 'favorites' && g.group !== activeFilter) {
+      if (activeFilter === 'new' && !newSet.has(g.id)) return false;
+      if (activeFilter !== 'all' && activeFilter !== 'favorites' && activeFilter !== 'new' && g.group !== activeFilter) {
         return false;
       }
       return matchesQuery(g);
     });
-  }, [activeFilter, favSet, normalizedQuery, langSetting]);
+  }, [activeFilter, favSet, newSet, normalizedQuery, langSetting]);
 
   const favoriteGames = useMemo(
     () => HUB_GAMES.filter((g) => favSet.has(g.id)),
@@ -303,6 +325,7 @@ export function HubApp() {
             )}
           </div>
           <div className="hub-card-actions">
+            {newSet.has(game.id) && <span className="hub-new">{t('hub.new')}</span>}
             <button
               type="button"
               className={`hub-fav-btn${isFav ? ' is-fav' : ''}`}
@@ -348,6 +371,7 @@ export function HubApp() {
   const filterChips: Array<{ id: FilterId; label: string; count: number; star?: boolean }> = [
     { id: 'all', label: t('hub.filter.all'), count: HUB_GAMES.length },
     { id: 'favorites', label: t('hub.filter.favorites'), count: favoriteGames.length, star: true },
+    ...(newSet.size > 0 || activeFilter === 'new' ? [{ id: 'new' as FilterId, label: t('hub.new'), count: newSet.size }] : []),
     ...GROUPS.map((g) => ({
       id: g.id as FilterId,
       label: t(g.filterKey),
@@ -356,7 +380,7 @@ export function HubApp() {
   ];
 
   const showShelves = activeFilter === 'all' && !normalizedQuery;
-  const isFlatList = activeFilter === 'favorites' || normalizedQuery.length > 0;
+  const isFlatList = activeFilter === 'favorites' || activeFilter === 'new' || normalizedQuery.length > 0;
 
   return (
     <main className="hub-page">
@@ -591,7 +615,7 @@ export function HubApp() {
             </button>
           </div>
         ) : isFlatList ? (
-          <section aria-label={activeFilter === 'favorites' ? t('hub.filter.favorites') : t('hub.filter.all')}>
+          <section aria-label={activeFilter === 'favorites' ? t('hub.filter.favorites') : activeFilter === 'new' ? t('hub.new') : t('hub.filter.all')}>
             <div className={`hub-grid${viewMode === 'compact' ? ' hub-grid--compact' : ''}`}>
               {filteredGames.map(renderCard)}
             </div>

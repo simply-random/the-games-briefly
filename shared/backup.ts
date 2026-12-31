@@ -1,5 +1,6 @@
 import { DAILY_KEY, loadDailyStore, saveDailyStore, type DailyStore } from './daily';
 import { getTodayKey } from './daily';
+import { OPENED_KEY } from './recent';
 import { loadAllStats, type StatsStore } from './stats';
 
 const PREFIX = 'the-games-briefly-';
@@ -118,6 +119,7 @@ export function resetAllStats(): void {
   try {
     localStorage.removeItem(STATS_KEY);
     localStorage.removeItem(DAILY_KEY);
+    localStorage.removeItem(OPENED_KEY);
   } catch {
     // ignore
   }

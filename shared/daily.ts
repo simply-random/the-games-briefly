@@ -7,6 +7,12 @@ export const DAILY_GAME_IDS = [
   'kenken',
   'minesweeper',
   'klondike',
+  'slitherlink',
+  'kakuro',
+  'hashi',
+  'starbattle',
+  'killersudoku',
+  'wordsearch',
 ] as const satisfies readonly GameId[];
 
 export type DailyGameId = (typeof DAILY_GAME_IDS)[number];
@@ -45,8 +51,11 @@ export function createSeededRng(seed: string): () => number {
   };
 }
 
-export function getDailyRng(gameId: DailyGameId, dateKey: string = getTodayKey()): () => number {
-  return createSeededRng(`the-games-briefly:daily:${dateKey}:${gameId}`);
+export const isDailyGame = (id: GameId): id is DailyGameId => (DAILY_GAME_IDS as readonly GameId[]).includes(id);
+
+/** `variant` separates puzzles that differ on the same day, such as one per language. */
+export function getDailyRng(gameId: DailyGameId, dateKey: string = getTodayKey(), variant = ''): () => number {
+  return createSeededRng(`the-games-briefly:daily:${dateKey}:${gameId}${variant && `:${variant}`}`);
 }
 
 export function isDailyUrl(): boolean {

@@ -100,13 +100,16 @@ function rated(board: Board, me: number, rng: Rng): { move: PentagoMove; board: 
   return out.sort((a, b) => b.score - a.score);
 }
 
-/** `level` 1 plays loosely, 2 looks one move ahead, 3 also weighs the best reply. */
+/** `level` 1 plays loosely, 2 weighs the opponent's best reply, 3 also its own best answer to that. */
 export function choosePentago(s: PentagoState, level: number, rng: Rng = Math.random): PentagoMove {
   const me = s.turn;
   const options = rated(s.board, me, rng);
   if (options[0].score >= 1e5) return options[0].move;
   if (level === 1) return options[Math.floor(rng() ** 2 * Math.min(12, options.length))].move;
-  const depth = level === 2 ? 4 : 14;
+  const other = 3 - me;
+  // Level 3 first keeps the options with the best worst case, then looks one move further.
+  const depth = level === 2 ? 4 : 24;
+  const safe: { option: (typeof options)[number]; replies: typeof options; score: number }[] = [];
   let best = options[0];
   let bestScore = -Infinity;
   for (const option of options.slice(0, depth)) {
@@ -114,9 +117,21 @@ export function choosePentago(s: PentagoState, level: number, rng: Rng = Math.ra
       if (option.score > bestScore) [best, bestScore] = [option, option.score];
       continue;
     }
-    const reply = rated(option.board, 3 - me, rng)[0];
-    const score = option.score * 0.3 - (reply?.score ?? 0);
+    const replies = rated(option.board, other, rng);
+    const score = option.score * 0.3 - (replies[0]?.score ?? 0);
+    safe.push({ option, replies, score });
     if (score > bestScore) [best, bestScore] = [option, score];
+  }
+  if (level < 3 || bestScore > 1e4) return best.move;
+  bestScore = -Infinity;
+  for (const { option, replies } of safe.sort((a, b) => b.score - a.score).slice(0, 8)) {
+    if (replies[0]?.score >= 1e4) continue;
+    let worst = Infinity;
+    for (const reply of replies.slice(0, 6)) {
+      worst = Math.min(worst, rated(reply.board, me, rng)[0]?.score ?? 0);
+      if (worst <= bestScore) break;
+    }
+    if (worst > bestScore) [best, bestScore] = [option, worst];
   }
   return best.move;
 }

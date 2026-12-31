@@ -4,6 +4,7 @@ import {
   LANGUAGES,
   isLanguageSetting,
   t,
+  titleToId,
   translateHelp,
   translatePillLabel,
   translateTitle,
@@ -12,6 +13,7 @@ import {
 import { Modal } from './Modal';
 import { useGlobalPrefs } from './prefs';
 import { registerOfflineSW } from './pwa';
+import { recordOpened } from './recent';
 import {
   getSoundVolume,
   setSoundVolume,
@@ -63,7 +65,9 @@ export function GameShell({
 
   useEffect(() => {
     registerOfflineSW('game');
-  }, []);
+    const id = titleToId(title);
+    if (id) recordOpened(id);
+  }, [title]);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {

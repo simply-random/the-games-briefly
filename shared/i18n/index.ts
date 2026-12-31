@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import type { GameId } from '../stats';
 import { messages as english, type MessageKey, type Messages } from './en';
 
 export type { MessageKey, Messages } from './en';
@@ -158,7 +159,7 @@ export function tOptional(key: string): string | undefined {
 }
 
 /** Maps an English game title (as passed to GameShell) to its game ID if available. */
-const ENGLISH_TITLE_TO_ID: Record<string, string> = {
+const ENGLISH_TITLE_TO_ID: Record<string, GameId> = {
   '2048': '2048',
   'Minesweeper': 'minesweeper',
   'Sudoku': 'sudoku',
@@ -246,6 +247,8 @@ const ENGLISH_TITLE_TO_ID: Record<string, string> = {
   'Letter Grid': 'lettergrid',
   'Reaction Test': 'reaction',
 };
+
+export const titleToId = (title: string): GameId | undefined => ENGLISH_TITLE_TO_ID[title];
 
 export function translateTitle(title: string): string {
   const id = ENGLISH_TITLE_TO_ID[title];

@@ -3,7 +3,7 @@ import { useKeys } from '../../shared/kit';
 import { newMoles, stepMoles, whack } from './engine';
 
 export function AppMoles() {
-  const game = useArcade('moles', newMoles, (s, dt) => stepMoles(s, dt), (s) => s.score >= 600);
+  const game = useArcade('moles', newMoles, (s, dt) => stepMoles(s, dt), (s) => s.score >= 1000);
   const { s, setS, phase } = game;
   const hit = (i: number) => phase === 'run' && setS((x) => whack(x, i));
   useKeys((key, e) => {

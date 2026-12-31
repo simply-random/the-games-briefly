@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './kit.css';
+import { getDailyRng, getTodayKey, isDailyCompleted, isDailyGame, isDailyUrl, recordDailyCompletion } from './daily';
 import { t } from './i18n';
 import { loadGamePrefs, saveGamePrefs, vibrate } from './prefs';
 import { sfx } from './sound';
@@ -135,6 +136,22 @@ export function useResult(
     vibrate(r.won ? [30, 40, 60] : 60);
   }, [id, over]);
 }
+
+/** Daily Challenge mode, entered through the `?daily=1` link; `done` marks today's puzzle as completed. */
+export function useDaily(id: GameId, done: boolean) {
+  const [dateKey] = useState(() => getTodayKey());
+  const [on, setOn] = useState(() => isDailyUrl() && isDailyGame(id));
+  const [completed, setCompleted] = useState(() => isDailyGame(id) && isDailyCompleted(id, dateKey));
+  useEffect(() => {
+    if (!on || !done || !isDailyGame(id)) return;
+    recordDailyCompletion(id, dateKey);
+    setCompleted(true);
+  }, [id, on, done, dateKey]);
+  return { on, leave: () => setOn(false), badge: on ? { date: dateKey, completed } : undefined };
+}
+/** Random source for today's puzzle; it gives everyone the same one. */
+export const dailyRng = (id: GameId, variant?: string): (() => number) =>
+  isDailyGame(id) ? getDailyRng(id, getTodayKey(), variant) : Math.random;
 
 /** Runs `step` after a delay while `active`; pass a new `key` for each consecutive step. */
 export function useDelayed(active: boolean, delay: number, key: unknown, step: () => void): void {

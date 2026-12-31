@@ -499,8 +499,22 @@ dialog.game-dialog::backdrop {
 }
 
 @media (max-width: 480px) {
+  /* Room for long names: no icon, tighter buttons and up to two lines. */
+  .game-title-icon {
+    display: none;
+  }
+  .game-topbar-actions {
+    gap: 4px;
+  }
   .game-title {
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
   .hud-pill {
     padding: 5px 10px;
@@ -508,5 +522,13 @@ dialog.game-dialog::backdrop {
   }
   .hud-pill-value {
     font-size: 15px;
+  }
+}
+
+@media (max-width: 350px) {
+  .game-title {
+    font-size: 12px;
+    line-height: 1.25;
+    -webkit-line-clamp: 3;
   }
 }

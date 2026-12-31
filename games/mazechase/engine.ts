@@ -55,8 +55,8 @@ export interface MazeState extends ArcadeState {
 }
 
 const START = { x: 8, y: 12, dir: null, p: 0 };
-const spawnCats = (): Cat[] =>
-  [[8, 8], [7, 8], [9, 8], [8, 6]].map(([x, y], id) => ({ id, x, y, dir: null, p: 0, wait: 1.2 + id * 1.5 }));
+const spawnCats = (level: number): Cat[] =>
+  [[8, 8], [7, 8], [9, 8], [8, 6]].map(([x, y], id) => ({ id, x, y, dir: null, p: 0, wait: 1.2 + id * Math.max(1.5, 5 - level) }));
 const allFood = () =>
   new Map(
     range(SIZE * SIZE).flatMap((i) => {
@@ -66,7 +66,7 @@ const allFood = () =>
   );
 
 export const newMaze = (): MazeState => ({
-  mouse: START, want: null, cats: spawnCats(), food: allFood(), scared: 0, combo: 0, lives: 3, level: 1, score: 0, over: false, cue: NO_CUE,
+  mouse: START, want: null, cats: spawnCats(1), food: allFood(), scared: 0, combo: 0, lives: 3, level: 1, score: 0, over: false, cue: NO_CUE,
 });
 
 const open = (m: Mover, dir: Dir) => !isWall(m.x + VEC[dir][0], m.y + VEC[dir][1]);
@@ -109,7 +109,7 @@ function catChoice(s: MazeState, cat: Cat, rng: Rng): Dir | null {
   const exits = DIRS.filter((d) => open(cat, d));
   const forward = exits.filter((d) => !cat.dir || d !== BACK[cat.dir]);
   const options = forward.length ? forward : exits;
-  if (s.scared > 0 || rng() < [0.08, 0.2, 0.3, 0.6][cat.id]) return pick(options, rng);
+  if (s.scared > 0 || rng() < [0.1, 0.25, 0.4, 0.7][cat.id]) return pick(options, rng);
   // The second cat aims ahead of the mouse to cut it off.
   const lead = cat.id === 1 && s.mouse.dir ? VEC[s.mouse.dir].map((v) => v * 4) : [0, 0];
   const gap = (d: Dir) => Math.hypot(cat.x + VEC[d][0] - s.mouse.x - lead[0], cat.y + VEC[d][1] - s.mouse.y - lead[1]);
@@ -128,10 +128,10 @@ export function stepMaze(s: MazeState, dt: number, rng: Rng = Math.random): Maze
     next = { ...next, food, score: next.score + (eaten === 2 ? 50 : 10), cue: cue(next, eaten === 2 ? 'flag' : 'tick') };
     if (eaten === 2) next = { ...next, scared: Math.max(3, 7 - s.level * 0.5), combo: 0 };
     if (!food.size) {
-      return { ...next, food: allFood(), mouse: START, want: null, cats: spawnCats(), scared: 0, level: s.level + 1, score: next.score + 200, cue: cue(next, 'clear') };
+      return { ...next, food: allFood(), mouse: START, want: null, cats: spawnCats(s.level + 1), scared: 0, level: s.level + 1, score: next.score + 200, cue: cue(next, 'clear') };
     }
   }
-  const catSpeed = next.scared > 0 ? 3 : speed * Math.min(0.98, 0.8 + s.level * 0.03);
+  const catSpeed = next.scared > 0 ? 3 : speed * Math.min(0.97, 0.66 + s.level * 0.05);
   next.cats = s.cats.map((c) => (c.wait > 0 ? { ...c, wait: c.wait - dt } : advance(c, catSpeed * dt, (m) => catChoice(next, m, rng))));
   const [mx, my] = position(mouse);
   for (const cat of next.cats) {
@@ -143,12 +143,12 @@ export function stepMaze(s: MazeState, dt: number, rng: Rng = Math.random): Maze
         ...next,
         combo,
         score: next.score + 100 * 2 ** Math.min(3, combo),
-        cats: next.cats.map((c) => (c.id === cat.id ? { ...spawnCats()[0], id: c.id, wait: 3 } : c)),
+        cats: next.cats.map((c) => (c.id === cat.id ? { ...spawnCats(1)[0], id: c.id, wait: 3 } : c)),
         cue: cue(next, 'capture'),
       };
     } else if (cat.wait <= 0) {
       const lives = next.lives - 1;
-      return { ...next, lives, over: lives === 0, mouse: START, want: null, cats: spawnCats(), cue: cue(next, 'error') };
+      return { ...next, lives, over: lives === 0, mouse: START, want: null, cats: spawnCats(s.level), cue: cue(next, 'error') };
     }
   }
   return next;

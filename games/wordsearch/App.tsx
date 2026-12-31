@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { GameShell } from '../../shared/GameShell';
 import { useLanguage, useT } from '../../shared/i18n';
-import { Banner, Btn, Seg, useClock, usePrefs, useResult, winsPill } from '../../shared/kit';
+import { Banner, Btn, Seg, dailyRng, useClock, useDaily, usePrefs, useResult, winsPill } from '../../shared/kit';
+import { isDailyUrl } from '../../shared/daily';
 import { sfx } from '../../shared/sound';
 import { formatTime } from '../../shared/stats';
 import { generateSearch, lineBetween, matchLine } from './engine';
+
+const DAILY_SIZE = 10;
 
 export function AppWordSearch() {
   const t = useT();
   const lang = useLanguage();
   const [prefs, setPrefs] = usePrefs('wordsearch', { size: 8 });
-  const [p, setP] = useState(() => generateSearch(lang, prefs.size));
+  const deal = (size: number, daily: boolean) =>
+    daily ? generateSearch(lang, DAILY_SIZE, dailyRng('wordsearch', lang)) : generateSearch(lang, size);
+  const [p, setP] = useState(() => deal(prefs.size, isDailyUrl()));
   /** Found words with the cells that were actually marked. */
   const [found, setFound] = useState<ReadonlyMap<number, number[]>>(new Map());
   const [from, setFrom] = useState(-1);
@@ -19,11 +24,15 @@ export function AppWordSearch() {
   const grid = useRef<HTMLDivElement>(null);
   const dragged = useRef(false);
   const done = found.size === p.words.length;
+  const daily = useDaily('wordsearch', done);
   const sec = useClock(!done, p);
   useResult('wordsearch', done, () => ({ won: true, timeSec: sec, score: Math.max(100, p.words.length * 100 - sec) }));
 
-  const restart = (size = prefs.size) => {
-    setP(generateSearch(lang, size));
+  /** Repeats an unfinished Daily Challenge unless a size is picked; otherwise deals a new puzzle. */
+  const restart = (size?: number) => {
+    const keep = daily.on && !done && size === undefined;
+    if (!keep) daily.leave();
+    setP(deal(size ?? prefs.size, keep));
     setFound(new Map());
     setFrom(-1);
     setTo(-1);
@@ -61,6 +70,7 @@ export function AppWordSearch() {
       title="Word Search"
       accent="#0ea5e9"
       iconUrl="./icon.svg"
+      dailyBadge={daily.badge}
       pills={[{ label: 'Time', value: formatTime(sec) }, { label: 'Found', value: `${found.size}/${p.words.length}` }, winsPill('wordsearch')]}
       controls={
         <Btn

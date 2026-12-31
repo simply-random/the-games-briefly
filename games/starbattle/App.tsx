@@ -37,7 +37,8 @@ const spec: LogicSpec<StarBattle, number[]> = {
     [9, '9×9'],
   ],
   defaultSize: 6,
-  generate: (n) => generateStarBattle(n),
+  daily: 8,
+  generate: (n, rng) => generateStarBattle(n, rng),
   init: (p) => p.region.map(() => 0),
   solved: (p, s) => starSolved(p, s),
   hint: (p, s) => {

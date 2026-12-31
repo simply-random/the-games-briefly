@@ -94,6 +94,8 @@ export interface GameEntry {
   devPort: number;
   accent: string;
   highlights: string[];
+  /** Release date (YYYY-MM-DD) of games that joined after the first release; marks them as new for a while. */
+  added?: string;
 }
 
 export const HUB_GAMES: readonly GameEntry[] = [
@@ -583,6 +585,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'sokoban',
+    added: '2026-12-30',
     name: 'Sokoban',
     tagline: 'Push every crate onto its target without getting stuck in a corner.',
     badge: 'Box Pusher',
@@ -594,6 +597,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'slitherlink',
+    added: '2026-12-30',
     name: 'Slitherlink',
     tagline: 'Draw one unbroken loop that respects every numbered clue.',
     badge: 'Loop Puzzle',
@@ -605,6 +609,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'kakuro',
+    added: '2026-12-30',
     name: 'Kakuro',
     tagline: 'Fill the crossword with digits that add up to every clue.',
     badge: 'Number Crossword',
@@ -616,6 +621,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'hashi',
+    added: '2026-12-30',
     name: 'Hashi',
     tagline: 'Connect all the islands with the right number of bridges.',
     badge: 'Bridge Builder',
@@ -627,6 +633,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'futoshiki',
+    added: '2026-12-30',
     name: 'Futoshiki',
     tagline: 'Place digits so that every row, column, and < sign holds true.',
     badge: 'Inequality Grid',
@@ -638,6 +645,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'nurikabe',
+    added: '2026-12-30',
     name: 'Nurikabe',
     tagline: 'Shade the sea and leave numbered islands of the right size.',
     badge: 'Islands & Sea',
@@ -649,6 +657,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'hitori',
+    added: '2026-12-30',
     name: 'Hitori',
     tagline: 'Shade cells until no number repeats in any row or column.',
     badge: 'Shade Duplicates',
@@ -660,6 +669,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'starbattle',
+    added: '2026-12-30',
     name: 'Star Battle',
     tagline: 'Place one star in every row, column, and coloured region.',
     badge: 'One Star Each',
@@ -671,6 +681,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'binairo',
+    added: '2026-12-30',
     name: 'Binairo',
     tagline: 'Fill the grid with 0 and 1 while avoiding three in a row.',
     badge: 'Zeros & Ones',
@@ -682,6 +693,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'killersudoku',
+    added: '2026-12-30',
     name: 'Killer Sudoku',
     tagline: 'Classic Sudoku where dashed cages give only their sums.',
     badge: 'Sudoku with Sums',
@@ -693,6 +705,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'watersort',
+    added: '2026-12-30',
     name: 'Water Sort',
     tagline: 'Pour coloured water between tubes until each holds a single colour.',
     badge: 'Colour Pouring',
@@ -704,6 +717,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'blockfit',
+    added: '2026-12-30',
     name: 'Block Fit',
     tagline: 'Fit the shapes into the grid and clear full rows and columns.',
     badge: '10×10 Blocks',
@@ -715,6 +729,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'tangram',
+    added: '2026-12-30',
     name: 'Tangram',
     tagline: 'Arrange the seven classic pieces to fill the silhouette.',
     badge: 'Seven Pieces',
@@ -726,6 +741,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'hearts',
+    added: '2026-12-30',
     name: 'Hearts',
     tagline: 'Dodge every heart and the queen of spades in this classic trick-taking game.',
     badge: 'Avoid the Tricks',
@@ -737,6 +753,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'spades',
+    added: '2026-12-30',
     name: 'Spades',
     tagline: 'Bid your tricks with your partner and cut in with spades.',
     badge: 'Bid & Trump',
@@ -748,6 +765,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'ginrummy',
+    added: '2026-12-30',
     name: 'Gin Rummy',
     tagline: 'Collect sets and runs, then knock before your opponent does.',
     badge: 'Sets & Runs',
@@ -759,6 +777,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'crazyeights',
+    added: '2026-12-30',
     name: 'Crazy Eights',
     tagline: 'Match suit or rank, change suits with eights, and empty your hand first.',
     badge: 'Shedding Game',
@@ -770,6 +789,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'cribbage',
+    added: '2026-12-30',
     name: 'Cribbage',
     tagline: 'Peg your way to 121 with fifteens, pairs, and runs.',
     badge: 'Fifteens & Pegs',
@@ -781,6 +801,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'pyramid',
+    added: '2026-12-30',
     name: 'Pyramid',
     tagline: 'Clear the pyramid by pairing cards that add up to 13.',
     badge: 'Pairs of 13',
@@ -792,6 +813,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'tripeaks',
+    added: '2026-12-30',
     name: 'TriPeaks',
     tagline: 'Clear three peaks by playing cards one higher or lower.',
     badge: 'Three Peaks',
@@ -803,6 +825,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'golf',
+    added: '2026-12-30',
     name: 'Golf Solitaire',
     tagline: 'Play the seven columns onto one pile with as few cards left as possible.',
     badge: 'Seven Columns',
@@ -814,6 +837,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'videopoker',
+    added: '2026-12-30',
     name: 'Video Poker',
     tagline: 'Hold your best cards and draw for a pair of jacks or better.',
     badge: 'Jacks or Better',
@@ -825,6 +849,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'match3',
+    added: '2026-12-30',
     name: 'Gem Match',
     tagline: 'Swap gems to line up three or more and set off cascades.',
     badge: 'Match Three',
@@ -836,6 +861,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'bubbles',
+    added: '2026-12-30',
     name: 'Bubble Shooter',
     tagline: 'Shoot bubbles, match three colours, and drop everything that hangs below.',
     badge: 'Aim & Pop',
@@ -847,6 +873,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'mazechase',
+    added: '2026-12-30',
     name: 'Maze Chase',
     tagline: 'Guide the mouse to every crumb while four cats give chase.',
     badge: 'Cat & Mouse',
@@ -858,6 +885,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'roadhop',
+    added: '2026-12-30',
     name: 'Road Hopper',
     tagline: 'Hop the chick through traffic and across drifting logs.',
     badge: 'Cross the Road',
@@ -869,6 +897,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'missiles',
+    added: '2026-12-30',
     name: 'Meteor Defense',
     tagline: 'Launch rockets to stop meteors before they hit your city.',
     badge: 'Defend the City',
@@ -880,6 +909,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'moles',
+    added: '2026-12-30',
     name: 'Mole Bop',
     tagline: 'Bop the moles as they pop up, but keep off the bombs.',
     badge: '45-Second Rush',
@@ -891,6 +921,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'dominoes',
+    added: '2026-12-30',
     name: 'Dominoes',
     tagline: 'Match the ends, empty your hand, and count your opponents’ pips.',
     badge: 'Draw Game',
@@ -902,6 +933,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'chinesecheckers',
+    added: '2026-12-30',
     name: 'Chinese Checkers',
     tagline: 'Hop your marbles across the star before your opponent does.',
     badge: 'Star Race',
@@ -913,6 +945,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'pentago',
+    added: '2026-12-30',
     name: 'Pentago',
     tagline: 'Place a marble, twist a quadrant, and get five in a row.',
     badge: 'Five with a Twist',
@@ -924,6 +957,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'foxgeese',
+    added: '2026-12-30',
     name: 'Fox & Geese',
     tagline: 'Thirteen geese try to corner one hungry fox.',
     badge: 'Uneven Hunt',
@@ -935,6 +969,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'ludo',
+    added: '2026-12-30',
     name: 'Ludo',
     tagline: 'Roll a six, race around the board, and send your rivals home.',
     badge: 'Race Home',
@@ -946,6 +981,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'pig',
+    added: '2026-12-30',
     name: 'Pig',
     tagline: 'Keep rolling for more points, but a one loses them all.',
     badge: 'Push Your Luck',
@@ -957,6 +993,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'liarsdice',
+    added: '2026-12-30',
     name: 'Liar’s Dice',
     tagline: 'Bid on hidden dice, bluff boldly, and call the liars.',
     badge: 'Bluffing Dice',
@@ -968,6 +1005,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'wordsearch',
+    added: '2026-12-30',
     name: 'Word Search',
     tagline: 'Find all the listed words hidden in the letter grid.',
     badge: 'Hidden Words',
@@ -979,6 +1017,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'hangman',
+    added: '2026-12-30',
     name: 'Hangman',
     tagline: 'Guess the word letter by letter before the balloon flies away.',
     badge: 'Guess the Word',
@@ -990,6 +1029,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'anagrams',
+    added: '2026-12-30',
     name: 'Anagrams',
     tagline: 'Unscramble as many words as you can in two minutes.',
     badge: 'Unscramble',
@@ -1001,6 +1041,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'lettergrid',
+    added: '2026-12-30',
     name: 'Letter Grid',
     tagline: 'Trace the hidden words through neighbouring letters.',
     badge: 'Connected Letters',
@@ -1012,6 +1053,7 @@ export const HUB_GAMES: readonly GameEntry[] = [
   },
   {
     id: 'reaction',
+    added: '2026-12-30',
     name: 'Reaction Test',
     tagline: 'Tap the moment the screen turns green. How fast are you?',
     badge: 'Reflex Check',

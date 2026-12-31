@@ -62,7 +62,8 @@ const spec: LogicSpec<Hashi, number[]> = {
     [11, '11×11'],
   ],
   defaultSize: 7,
-  generate: (n) => generateHashi(n),
+  daily: 9,
+  generate: (n, rng) => generateHashi(n, rng),
   init: (p) => p.links.map(() => 0),
   solved: hashiSolved,
   hint: (p, s) => {

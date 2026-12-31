@@ -1,10 +1,11 @@
 import { useMemo, useState, type ComponentType, type ReactNode } from 'react';
 import { GameShell, type HudPill } from './GameShell';
 import { useT } from './i18n';
-import { Banner, Btn, Row, Seg, Toggle, useClock, useKeys, usePrefs, useResult, winsPill } from './kit';
+import { Banner, Btn, Row, Seg, Toggle, dailyRng, useClock, useDaily, useKeys, usePrefs, useResult, winsPill } from './kit';
 import { sfx } from './sound';
+import { isDailyUrl } from './daily';
 import { formatTime, type GameId } from './stats';
-import { range } from './util';
+import { range, type Rng } from './util';
 
 export interface BoardProps<P, S> {
   p: P;
@@ -23,7 +24,9 @@ export interface LogicSpec<P, S> {
   sizes?: readonly (readonly [number, string])[];
   levels?: boolean;
   defaultSize: number;
-  generate: (size: number) => P;
+  /** Size of the Daily Challenge, for games that have one. */
+  daily?: number;
+  generate: (size: number, rng?: Rng) => P;
   init: (p: P) => S;
   solved: (p: P, s: S) => boolean;
   /** Corrects or fills one element; null when nothing is left to reveal. */
@@ -36,19 +39,23 @@ export interface LogicSpec<P, S> {
 export function LogicGame<P, S>({ spec }: { spec: LogicSpec<P, S> }) {
   const t = useT();
   const [prefs, setPrefs] = usePrefs(spec.id, { size: spec.defaultSize, showErrors: true });
-  const deal = (size: number) => {
-    const p = spec.generate(size);
+  const deal = (size: number, daily = false) => {
+    const p = daily && spec.daily ? spec.generate(spec.daily, dailyRng(spec.id)) : spec.generate(size);
     return { p, history: [spec.init(p)] };
   };
-  const [game, setGame] = useState(() => deal(prefs.size));
+  const [game, setGame] = useState(() => deal(prefs.size, isDailyUrl()));
   const s = game.history[game.history.length - 1];
   const done = useMemo(() => spec.solved(game.p, s), [spec, game.p, s]);
+  const daily = useDaily(spec.id, done);
   const sec = useClock(!done && game.history.length > 1, game.p);
   useResult(spec.id, done, () => ({ won: true, timeSec: sec, score: Math.max(100, 1500 - sec) }));
 
-  const restart = (size = prefs.size) => {
+  /** Repeats an unfinished Daily Challenge unless a size is picked; otherwise deals a new puzzle. */
+  const restart = (size?: number) => {
+    const keep = daily.on && !done && size === undefined;
+    if (!keep) daily.leave();
     sfx.tap();
-    setGame(deal(size));
+    setGame(deal(size ?? prefs.size, keep));
   };
   const commit = (next: S) => {
     if (done) return;
@@ -73,6 +80,7 @@ export function LogicGame<P, S>({ spec }: { spec: LogicSpec<P, S> }) {
       title={spec.title}
       accent={spec.accent}
       iconUrl="./icon.svg"
+      dailyBadge={daily.badge}
       pills={[{ label: 'Time', value: formatTime(sec) }, ...(spec.pills?.(game.p, s) ?? []), winsPill(spec.id)]}
       controls={
         <Row>

@@ -14,7 +14,7 @@ const SHAPES = [
   'M12 4H28L37 20L28 36H12L3 20Z',
 ];
 const COLORS = ['#38bdf8', '#ef4444', '#22c55e', '#facc15', '#f97316', '#a855f7'];
-const TARGET = 2500;
+const TARGET = 2000;
 
 export function AppMatch3() {
   const t = useT();

@@ -3,7 +3,7 @@ import { ArcadeGame, useArcade } from '../../shared/arcade';
 import { BASE, blastRadius, CITIES, GROUND, H, launch, newDefense, stepDefense, W } from './engine';
 
 export function AppMissiles() {
-  const game = useArcade('missiles', newDefense, (s, dt) => stepDefense(s, dt), (s) => s.wave > 3);
+  const game = useArcade('missiles', newDefense, (s, dt) => stepDefense(s, dt), (s) => s.wave > 5);
   const { s, setS, phase } = game;
   const svg = useRef<SVGSVGElement>(null);
   return (
