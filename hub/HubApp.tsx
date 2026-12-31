@@ -115,7 +115,7 @@ export function HubApp() {
   const dailyStreak = useMemo(() => getDailyStreak(todayKey, dailyStore), [todayKey, dailyStore]);
 
   useEffect(() => {
-    registerOfflineSW();
+    registerOfflineSW('hub');
     const refresh = () => {
       setStats(loadAllStats());
       setDailyStore(loadDailyStore());

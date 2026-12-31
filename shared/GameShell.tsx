@@ -62,7 +62,7 @@ export function GameShell({
   const localizedHelp = translateHelp(title);
 
   useEffect(() => {
-    registerOfflineSW();
+    registerOfflineSW('game');
   }, []);
 
   useEffect(() => {
