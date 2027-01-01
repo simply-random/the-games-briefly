@@ -275,6 +275,18 @@ const ENGLISH_TITLE_TO_ID: Record<string, GameId> = {
   'Tile Rummy': 'tilerummy',
   'Mahjong': 'mahjong4',
   'Bridge': 'bridge',
+  'Cryptogram': 'cryptogram',
+  'Koi-Koi': 'koikoi',
+  'Tractor': 'tractor',
+  'Amazons': 'amazons',
+  'Galaxies': 'galaxies',
+  'Canasta': 'canasta',
+  'Scopa': 'scopa',
+  'President': 'president',
+  'Yut Nori': 'yutnori',
+  'Yajilin': 'yajilin',
+  'Jigsaw Sudoku': 'jigsawsudoku',
+  'Forty Thieves': 'fortythieves',
   "Texas Hold'em": 'holdem',
 };
 

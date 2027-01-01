@@ -1,0 +1,83 @@
+.yn {
+  max-width: 440px;
+}
+.yn .road {
+  fill: none;
+  stroke: light-dark(#d6b98c, #6b543a);
+  stroke-width: 0.1;
+}
+.yn .stop {
+  fill: light-dark(#fff7ed, #292524);
+  stroke: light-dark(#b45309, #d6a35c);
+  stroke-width: 0.05;
+}
+.yn .ring {
+  fill: none;
+  stroke: light-dark(#b45309, #d6a35c);
+  stroke-width: 0.03;
+}
+.yn .stop.end {
+  fill: #86efac;
+  stroke: #15803d;
+}
+.yn .arrow {
+  fill: none;
+  stroke: light-dark(#b45309, #d6a35c);
+  stroke-width: 0.05;
+}
+.yn .man {
+  transition: transform 0.35s ease;
+}
+.yn .man circle {
+  stroke: #fff;
+  stroke-width: 0.05;
+}
+.yn .man path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.06;
+}
+.yn .man.home {
+  opacity: 0.65;
+}
+.yn .man.ready circle {
+  stroke: #16a34a;
+  stroke-width: 0.1;
+}
+.k-panel.yn svg [role='button']:focus-visible circle {
+  stroke: #0284c7;
+  stroke-width: 0.12;
+}
+.yn-sticks {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.yn-sticks i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 74px;
+  border: 2px solid #78350f;
+  border-radius: 12px;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+  word-break: break-all;
+  text-align: center;
+}
+.yn-sticks .flat {
+  background: #fef3c7;
+  color: #b91c1c;
+}
+.yn-sticks .round {
+  background: linear-gradient(90deg, #78350f, #b45309 45%, #78350f);
+  color: #fde68a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yn .man {
+    transition: none;
+  }
+}

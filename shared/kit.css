@@ -235,8 +235,6 @@ button.pc:not(:disabled) {
 /* Table for games where players race to get rid of their cards */
 .shed {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
   gap: 6px;
   padding: 8px;
   border-radius: 14px;

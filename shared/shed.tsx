@@ -27,7 +27,7 @@ export function ShedTable({ seats }: { seats: readonly ShedSeat[] }) {
     </div>
   );
   return (
-    <div className="shed">
+    <div className="shed" style={{ gridTemplateColumns: `repeat(${seats.length - 1}, minmax(0, 1fr))` }}>
       {seats.slice(1).map((seat, k) => (
         <div key={k} className={`shed-seat${seat.on ? ' on' : ''}`}>
           <div className="shed-name">

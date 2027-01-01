@@ -113,7 +113,19 @@ export type GameId =
   | 'doudizhu'
   | 'tilerummy'
   | 'mahjong4'
-  | 'bridge';
+  | 'bridge'
+  | 'cryptogram'
+  | 'koikoi'
+  | 'tractor'
+  | 'amazons'
+  | 'galaxies'
+  | 'canasta'
+  | 'scopa'
+  | 'president'
+  | 'yutnori'
+  | 'yajilin'
+  | 'jigsawsudoku'
+  | 'fortythieves';
 
 export interface GameStat {
   bestScore?: number;
@@ -139,9 +151,9 @@ export const announceProgress = (): void => {
 
 /** Games whose AI has selectable levels. */
 const AI_GAMES: readonly GameId[] = [
-  'ataxx', 'backgammon', 'banqi', 'battleship', 'checkers', 'chess', 'chinesecheckers', 'connect4', 'dotsboxes', 'foxgeese', 'go', 'gofish', 'gomoku', 'hex',
-  'hnefatafl', 'holdem', 'jungle', 'junqi', 'konane', 'loa', 'mahjong4', 'mancala', 'morris', 'pentago', 'pig', 'quoridor', 'reversi', 'shogi', 'tilerummy', 'ur', 'uttt',
-  'xiangqi',
+  'amazons', 'ataxx', 'backgammon', 'banqi', 'battleship', 'checkers', 'chess', 'chinesecheckers', 'connect4', 'dotsboxes', 'foxgeese', 'go', 'gofish', 'gomoku', 'hex',
+  'hnefatafl', 'holdem', 'jungle', 'junqi', 'koikoi', 'konane', 'loa', 'mahjong4', 'mancala', 'morris', 'pentago', 'pig', 'quoridor', 'reversi', 'scopa', 'shogi', 'tilerummy', 'ur', 'uttt',
+  'xiangqi', 'yutnori',
 ];
 function onHard(id: GameId): boolean {
   if (!AI_GAMES.includes(id)) return false;

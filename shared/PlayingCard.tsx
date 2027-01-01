@@ -108,9 +108,9 @@ export function TrickTable({
   );
 }
 
-/** A hand that wraps to a second row when it is too long to read in one. */
+/** A hand that wraps to more rows when it is too long to read in one. */
 export function HandRows({ cards, draw }: { cards: readonly Card[]; draw: (c: Card) => ReactNode }) {
-  const rows = cards.length > 13 ? 2 : 1;
+  const rows = cards.length > 26 ? 3 : cards.length > 13 ? 2 : 1;
   const size = Math.ceil(cards.length / rows);
   return (
     <>

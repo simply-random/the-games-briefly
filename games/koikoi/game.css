@@ -1,0 +1,121 @@
+.kk {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fc {
+  flex: none;
+  width: var(--fw, 44px);
+  height: calc(var(--fw, 44px) * 1.6);
+  padding: 0;
+  border: 2px solid #1c1917;
+  border-radius: 6px;
+  background: #fffbeb;
+  overflow: hidden;
+  transition: transform 0.12s ease;
+}
+.fc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+button.fc:not(:disabled) {
+  cursor: pointer;
+}
+.fc.back {
+  background: repeating-linear-gradient(45deg, #991b1b 0 5px, #b91c1c 5px 10px);
+}
+.fc.up {
+  transform: translateY(-8px);
+}
+.fc.glow {
+  box-shadow: 0 0 0 3px #facc15;
+}
+.fc.dim {
+  filter: brightness(0.6);
+}
+.fc:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.kk-side {
+  --fw: 25px;
+  min-height: 74px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.kk-side.on {
+  outline: 2px solid var(--game-accent);
+}
+.kk-side em {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #be123c;
+  color: #fff;
+  font-style: normal;
+}
+.kk-side small {
+  display: block;
+  min-height: 16px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.kk-taken {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+.kk-taken > div {
+  display: flex;
+  align-items: center;
+}
+.kk-taken .fc {
+  border-width: 1px;
+  border-radius: 4px;
+}
+.kk-taken .fc + .fc {
+  margin-left: -9px;
+}
+.kk-taken b {
+  margin-left: 4px;
+}
+.kk-table {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 166px;
+  padding: 10px;
+  border-radius: 14px;
+  background: radial-gradient(circle, #15803d, #14532d);
+  color: #fff;
+}
+.kk-deck {
+  text-align: center;
+}
+.kk-drawn {
+  --fw: 50px;
+}
+.kk-cards {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.kk-hand {
+  --fw: clamp(36px, calc((min(100vw, 620px) - 78px) / 8), 62px);
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  min-height: calc(var(--fw) * 1.6 + 10px);
+  padding-top: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc {
+    transition: none;
+  }
+}

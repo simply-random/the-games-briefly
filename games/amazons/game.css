@@ -1,0 +1,49 @@
+.az-panel {
+  max-width: 520px;
+}
+.az-panel .sq {
+  fill: light-dark(#f3e3c3, #8a7250);
+}
+.az-panel .sq.odd {
+  fill: light-dark(#dcbf8d, #6d5638);
+}
+.az-panel .sq.last {
+  fill: light-dark(#fde68a, #a98a2c);
+}
+.az-panel .stone {
+  fill: light-dark(#475569, #1e293b);
+}
+.az-panel .stone.new {
+  fill: #b91c1c;
+}
+.az-panel .queen {
+  stroke-width: 0.045;
+  stroke-linejoin: round;
+}
+.az-panel .q1 {
+  fill: #fff;
+  stroke: #1c1917;
+}
+.az-panel .q2 {
+  fill: #1c1917;
+  stroke: #f5f5f4;
+}
+.az-panel .queen.sel {
+  stroke: #16a34a;
+  stroke-width: 0.1;
+}
+.az-panel .dot {
+  fill: #16a34a;
+}
+.az-panel .aim {
+  stroke: #b91c1c;
+  stroke-width: 0.09;
+  stroke-linecap: round;
+}
+.az-panel svg [role='button']:focus-visible {
+  stroke: none;
+}
+.az-panel svg [role='button']:focus-visible .sq {
+  stroke: #0284c7;
+  stroke-width: 0.08;
+}

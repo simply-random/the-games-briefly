@@ -111,6 +111,18 @@ import iconDouDizhu from '../games/doudizhu/public/icon.svg?url';
 import iconTileRummy from '../games/tilerummy/public/icon.svg?url';
 import iconMahjong4 from '../games/mahjong4/public/icon.svg?url';
 import iconBridge from '../games/bridge/public/icon.svg?url';
+import iconCryptogram from '../games/cryptogram/public/icon.svg?url';
+import iconKoiKoi from '../games/koikoi/public/icon.svg?url';
+import iconTractor from '../games/tractor/public/icon.svg?url';
+import iconAmazons from '../games/amazons/public/icon.svg?url';
+import iconGalaxies from '../games/galaxies/public/icon.svg?url';
+import iconCanasta from '../games/canasta/public/icon.svg?url';
+import iconScopa from '../games/scopa/public/icon.svg?url';
+import iconPresident from '../games/president/public/icon.svg?url';
+import iconYutnori from '../games/yutnori/public/icon.svg?url';
+import iconYajilin from '../games/yajilin/public/icon.svg?url';
+import iconJigsawSudoku from '../games/jigsawsudoku/public/icon.svg?url';
+import iconFortyThieves from '../games/fortythieves/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
 export interface GameEntry {
@@ -1439,5 +1451,149 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5303,
     accent: '#1d4ed8',
     highlights: ['Hints for bidding and play', 'Play both hands as declarer', 'One or four deals'],
+  },
+  {
+    id: 'cryptogram',
+    added: '2027-01-01',
+    name: 'Cryptogram',
+    tagline: 'Crack the code and read the hidden proverb.',
+    badge: 'Secret Sayings',
+    group: 'logic',
+    icon: iconCryptogram,
+    devPort: 5304,
+    accent: '#be185d',
+    highlights: ['Every letter stands for another', 'Proverbs in six languages', 'Three levels of difficulty'],
+  },
+  {
+    id: 'koikoi',
+    added: '2027-01-01',
+    name: 'Koi-Koi',
+    tagline: 'Match the flowers, collect scoring sets, and dare to play on.',
+    badge: 'Flower Cards',
+    group: 'card',
+    icon: iconKoiKoi,
+    devPort: 5305,
+    accent: '#be123c',
+    highlights: ['48 Japanese flower cards', 'Stop, or risk it for more', 'Month numbers help beginners'],
+  },
+  {
+    id: 'tractor',
+    added: '2027-01-01',
+    name: 'Tractor',
+    tagline: 'Team up, win the tens and kings, and climb from level to level.',
+    badge: 'Level Up',
+    group: 'card',
+    icon: iconTractor,
+    devPort: 5306,
+    accent: '#b91c1c',
+    highlights: ['Two decks, four players', 'Pairs in a row make tractors', 'Hints for every decision'],
+  },
+  {
+    id: 'amazons',
+    added: '2027-01-01',
+    name: 'Amazons',
+    tagline: 'Move an amazon, shoot an arrow, and leave your rival no way out.',
+    badge: 'Queens & Arrows',
+    group: 'tabletop',
+    icon: iconAmazons,
+    devPort: 5307,
+    accent: '#a16207',
+    highlights: ['Every arrow closes a square', 'Three board sizes', 'Three AI levels'],
+  },
+  {
+    id: 'galaxies',
+    added: '2027-01-01',
+    name: 'Galaxies',
+    tagline: 'Divide the grid into areas that look the same upside down.',
+    badge: 'Symmetric Areas',
+    group: 'puzzle',
+    icon: iconGalaxies,
+    devPort: 5308,
+    accent: '#7c3aed',
+    highlights: ['Always exactly one solution', 'The opposite square fills itself', 'Three grid sizes'],
+  },
+  {
+    id: 'canasta',
+    added: '2027-01-01',
+    name: 'Canasta',
+    tagline: 'Build sets of seven with your partner and grab the discard pile.',
+    badge: 'Partnership Rummy',
+    group: 'card',
+    icon: iconCanasta,
+    devPort: 5309,
+    accent: '#0f766e',
+    highlights: ['Two against two', 'Wild twos and jokers', 'Hints find your melds'],
+  },
+  {
+    id: 'scopa',
+    added: '2027-01-01',
+    name: 'Scopa',
+    tagline: 'Capture cards by adding up, and sweep the table clean.',
+    badge: 'Italian Classic',
+    group: 'card',
+    icon: iconScopa,
+    devPort: 5310,
+    accent: '#15803d',
+    highlights: ['Forty cards, quick deals', 'Hunt for the seven of coins', 'Three AI levels'],
+  },
+  {
+    id: 'president',
+    added: '2027-01-01',
+    name: 'President',
+    tagline: 'Get rid of your cards first and rule over the next round.',
+    badge: 'Race to the Top',
+    group: 'card',
+    icon: iconPresident,
+    devPort: 5311,
+    accent: '#4338ca',
+    highlights: ['Four players, quick rounds', 'Winners get the best cards', 'Singles, pairs and more'],
+  },
+  {
+    id: 'yutnori',
+    added: '2027-01-01',
+    name: 'Yut Nori',
+    tagline: 'Throw four sticks, stack your pieces and race them home.',
+    badge: 'Korean Stick Race',
+    group: 'tabletop',
+    icon: iconYutnori,
+    devPort: 5312,
+    accent: '#b45309',
+    highlights: ['Short cuts through the middle', 'Capture and throw again', 'Play the AI or a friend'],
+  },
+  {
+    id: 'yajilin',
+    added: '2027-01-01',
+    name: 'Yajilin',
+    tagline: 'Shade the squares that the arrows count, and draw one loop through the rest.',
+    badge: 'Arrows & Loop',
+    group: 'puzzle',
+    icon: iconYajilin,
+    devPort: 5313,
+    accent: '#0d9488',
+    highlights: ['Always exactly one solution', 'Three grid sizes', 'Draw with your finger'],
+  },
+  {
+    id: 'jigsawsudoku',
+    added: '2027-01-01',
+    name: 'Jigsaw Sudoku',
+    tagline: 'Sudoku with crooked regions in place of square boxes.',
+    badge: 'Crooked Regions',
+    group: 'puzzle',
+    icon: iconJigsawSudoku,
+    devPort: 5314,
+    accent: '#0284c7',
+    highlights: ['Three grid sizes', 'Always exactly one solution', 'Notes, hints and undo'],
+  },
+  {
+    id: 'fortythieves',
+    added: '2027-01-01',
+    name: 'Forty Thieves',
+    tagline: 'Ten columns, two decks and one trip through the stock.',
+    badge: 'Two-Deck Solitaire',
+    group: 'card',
+    icon: iconFortyThieves,
+    devPort: 5315,
+    accent: '#9333ea',
+    highlights: ['Two full decks, 104 cards', 'An easy and a classic version', 'Undo and hints'],
   },
 ];

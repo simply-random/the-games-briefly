@@ -1,0 +1,93 @@
+.cg {
+  max-width: 640px;
+}
+.cg-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px clamp(12px, 4vw, 22px);
+  padding: 8px 0 16px;
+}
+.cg-word {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+.cg-word i {
+  font-style: normal;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 32px;
+}
+.cg-cell {
+  width: clamp(20px, 6.1vw, 30px);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.cg-cell:disabled {
+  cursor: default;
+}
+.cg-cell b {
+  display: block;
+  border-bottom: 2px solid var(--strong);
+  font-size: clamp(18px, 5.4vw, 24px);
+  line-height: 32px;
+}
+.cg-cell small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cg-cell.same {
+  background: color-mix(in srgb, var(--game-accent) 22%, transparent);
+}
+.cg-cell.sel {
+  background: color-mix(in srgb, var(--game-accent) 48%, transparent);
+}
+.cg-cell.fixed b {
+  color: var(--muted);
+}
+.cg-cell.bad b {
+  color: var(--danger);
+}
+.cg-cell:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.cg-done {
+  text-align: center;
+}
+.cg-done h2 {
+  margin: 0;
+}
+.cg-done p {
+  font-size: 18px;
+  font-weight: 600;
+}
+.cg-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.cg-keys button {
+  width: clamp(36px, 10.6vw, 46px);
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cg-keys button:disabled {
+  cursor: default;
+}
+.cg-keys .used {
+  opacity: 0.4;
+}

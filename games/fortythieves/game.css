@@ -1,0 +1,64 @@
+.ft {
+  --cw: clamp(29px, calc((min(100vw, 760px) - 62px) / 10), 68px);
+  max-width: 760px;
+  background: light-dark(linear-gradient(160deg, #15803d, #166534), linear-gradient(160deg, #14532d, #052e16));
+}
+.ft .pc.slot {
+  display: grid;
+  place-items: center;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: calc(var(--cw) * 0.45);
+}
+.ft-top {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.ft-slot {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ft-cols {
+  display: grid;
+  grid-template-columns: repeat(10, var(--cw));
+  justify-content: space-between;
+  min-height: calc(var(--cw) * 4.6);
+}
+.ft-col {
+  position: relative;
+}
+.ft-col .pc {
+  position: absolute;
+  left: 0;
+}
+.ft .pc.glow {
+  box-shadow: 0 0 0 3px #fde047;
+}
+.ft .pc-corner {
+  font-size: calc(var(--cw) * 0.42);
+  top: 4%;
+  left: 6%;
+}
+.ft .pc-corner i {
+  display: inline;
+}
+.ft-stock {
+  --cw: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: #fff;
+}
+.ft-waste {
+  display: flex;
+  min-width: calc(var(--cw) * 2.6);
+}
+.ft-waste .pc + .pc {
+  margin-left: calc(var(--cw) * -0.6);
+}

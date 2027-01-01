@@ -1,0 +1,93 @@
+.cn {
+  max-width: 680px;
+}
+.cn-seats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.cn-seats > div {
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.cn-seats .mate {
+  box-shadow: inset 0 -3px 0 #16a34a;
+}
+.cn-seats .on {
+  outline: 2px solid var(--game-accent);
+}
+.cn-seats small {
+  display: block;
+  color: var(--muted);
+}
+.cn-melds {
+  --cw: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-height: 58px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: light-dark(#991b1b, #5f1616);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.cn-melds.us {
+  background: light-dark(#15803d, #14532d);
+}
+.cn-melds em {
+  display: block;
+  color: #fecaca;
+  font-style: normal;
+}
+.cn-meld {
+  position: relative;
+  display: flex;
+  padding-right: 6px;
+}
+.cn-meld .pc + .pc {
+  margin-left: calc(var(--cw) * -0.72);
+}
+.cn-meld > b {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  min-width: 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  text-align: center;
+  line-height: 18px;
+}
+.cn-meld.pure .pc {
+  box-shadow: 0 0 0 2px #f87171;
+}
+.cn-meld.mixed .pc {
+  box-shadow: 0 0 0 2px #facc15;
+}
+.cn-piles {
+  --cw: 54px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 10px 0 6px;
+  text-align: center;
+}
+.cn-piles b {
+  display: block;
+}
+.cn-new {
+  background: #fef9c3;
+}
+.cn-score {
+  flex-basis: 100%;
+  width: auto;
+  max-width: 340px;
+  margin: 0 auto 6px;
+}
