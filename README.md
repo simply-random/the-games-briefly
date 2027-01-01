@@ -1,6 +1,6 @@
 # The Games, Briefly — Instant Offline PWA Game Suite
 
-Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **100 playable subpath games** under `/<game>/` sharing `localStorage` themes, 9-language localization (including How to Play instructions), sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
+Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **101 playable subpath games** under `/<game>/` sharing `localStorage` themes, 9-language localization (including How to Play instructions), sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
 
 Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 
@@ -109,21 +109,22 @@ Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 | **Go Fish** (`games/gofish/`) | Collect Sets of Four | `/gofish/` | `npm run dev:gofish` (`:5288`) |
 | **Konane** (`games/konane/`) | Hawaiian Jumping | `/konane/` | `npm run dev:konane` (`:5289`) |
 | **Tower Stack** (`games/stack/`) | Perfect Timing | `/stack/` | `npm run dev:stack` (`:5290`) |
+| **Luzhanqi** (`games/junqi/`) | Chinese Army Chess: Flip & Hidden | `/junqi/` | `npm run dev:junqi` (`:5291`) |
 
 ## 2. Run & Build Locally
 
 ```bash
 npm install
-npm test                    # Run Vitest unit tests across all 100 game engines + i18n
-npm run build:hub:all       # Build unified Hub + all 100 games + offline sw.js into dist-hub/
+npm test                    # Run Vitest unit tests across all 101 game engines + i18n
+npm run build:hub:all       # Build unified Hub + all 101 games + offline sw.js into dist-hub/
 npm run preview:hub         # Preview the unified dist-hub/ bundle locally
 ```
 
 ## 3. Architecture Highlights
 
-- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 100 games so the entire suite works offline on flights or subways. The hub and all games come out of one build (`vite.suite.config.ts`), so they share a single copy of React, the shell, and the translations (about 3 MB in total).
+- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 101 games so the entire suite works offline on flights or subways. The hub and all games come out of one build (`vite.suite.config.ts`), so they share a single copy of React, the shell, and the translations (about 3 MB in total).
 - **Per-Game & Global Settings:** Every game includes a Settings dialog (theme, 9 languages with device auto-detection, sound, mobile haptics, high-contrast palette, plus game-specific options like grid sizes, AI difficulty, speeds, ghost piece, hard mode, and mistake checks).
-- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub, all 100 games, and every game's How to Play instructions.
+- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub, all 101 games, and every game's How to Play instructions.
 - **Zero Backend & Zero Ads:** Pure React 19 + TypeScript + Vite 6 + Web Audio API synthesized sound effects. Deploys automatically to GitHub Pages via `.github/workflows/deploy-pages.yml` (and also supports root-domain Cloudflare Pages builds via `VITE_HUB_BASE_PATH=/`).
 
 ## 4. License

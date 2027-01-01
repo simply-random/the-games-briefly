@@ -106,6 +106,7 @@
     "dev:shikaku": "vite --config vite.shikaku.config.ts --host",
     "dev:gofish": "vite --config vite.gofish.config.ts --host",
     "dev:konane": "vite --config vite.konane.config.ts --host",
+    "dev:junqi": "vite --config vite.junqi.config.ts --host",
     "dev:stack": "vite --config vite.stack.config.ts --host",
     "test": "vitest run",
     "build": "tsc --noEmit && node scripts/build_hub_all.mjs",
@@ -210,6 +211,7 @@
     "build:shikaku": "tsc --noEmit && vite build --config vite.shikaku.config.ts",
     "build:gofish": "tsc --noEmit && vite build --config vite.gofish.config.ts",
     "build:konane": "tsc --noEmit && vite build --config vite.konane.config.ts",
+    "build:junqi": "tsc --noEmit && vite build --config vite.junqi.config.ts",
     "build:stack": "tsc --noEmit && vite build --config vite.stack.config.ts",
     "preview:hub": "vite preview --config vite.hub.config.ts --host"
   },

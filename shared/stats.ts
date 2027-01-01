@@ -100,7 +100,8 @@ export type GameId =
   | 'shikaku'
   | 'gofish'
   | 'konane'
-  | 'stack';
+  | 'stack'
+  | 'junqi';
 
 export interface GameStat {
   bestScore?: number;
@@ -127,7 +128,7 @@ export const announceProgress = (): void => {
 /** Games whose AI has selectable levels. */
 const AI_GAMES: readonly GameId[] = [
   'backgammon', 'battleship', 'checkers', 'chess', 'chinesecheckers', 'connect4', 'dotsboxes', 'foxgeese', 'go', 'gofish', 'gomoku', 'hex',
-  'hnefatafl', 'holdem', 'konane', 'loa', 'mancala', 'morris', 'pentago', 'pig', 'quoridor', 'reversi', 'shogi', 'ur', 'uttt', 'xiangqi',
+  'hnefatafl', 'holdem', 'junqi', 'konane', 'loa', 'mancala', 'morris', 'pentago', 'pig', 'quoridor', 'reversi', 'shogi', 'ur', 'uttt', 'xiangqi',
 ];
 function onHard(id: GameId): boolean {
   if (!AI_GAMES.includes(id)) return false;

@@ -262,6 +262,7 @@ const ENGLISH_TITLE_TO_ID: Record<string, GameId> = {
   'Go Fish': 'gofish',
   'Konane': 'konane',
   'Tower Stack': 'stack',
+  'Luzhanqi': 'junqi',
   "Texas Hold'em": 'holdem',
 };
 

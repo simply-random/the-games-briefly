@@ -7,6 +7,7 @@ import * as durak from '../games/durak/engine';
 import * as euchre from '../games/euchre/engine';
 import * as fish from '../games/gofish/engine';
 import * as holdem from '../games/holdem/engine';
+import * as junqi from '../games/junqi/engine';
 import * as konane from '../games/konane/engine';
 import * as loa from '../games/loa/engine';
 import * as lunar from '../games/lunar/engine';
@@ -573,5 +574,87 @@ describe('Tower Stack', () => {
       expect(s.block.x).toBeGreaterThanOrEqual(0);
       expect(s.block.x + s.block.w).toBeLessThanOrEqual(stack.W + 1e-9);
     }
+  });
+});
+
+describe('Luzhanqi', () => {
+  const unit = (o: junqi.Side, k: number): junqi.Piece => ({ o, k, up: true, mask: 4095 });
+  const board = (mode: junqi.Mode, units: Record<number, junqi.Piece>, dead: junqi.Piece[] = []): junqi.JunqiState => ({
+    mode, cells: Array.from({ length: 60 }, (_, i) => units[i] ?? null), dead, turn: 1, starter: 1, result: 0, quiet: 0, last: null,
+  });
+  const from = (s: junqi.JunqiState, i: number) => junqi.junqiMoves(s).filter((m) => m.from === i).map((m) => m.to);
+
+  it('links the posts both ways and keeps the mountains closed', () => {
+    junqi.ROADS.forEach((list, i) => list.forEach((j) => expect(junqi.ROADS[j]).toContain(i)));
+    junqi.RAILS.forEach((list, i) => list.forEach((j, d) => j >= 0 && expect(junqi.RAILS[j][(d + 2) % 4]).toBe(i)));
+    expect(junqi.ROADS[26]).not.toContain(31);
+    expect(junqi.ROADS[27]).toContain(32);
+  });
+
+  it('lets only engineers turn on railways, and protects camps and headquarters', () => {
+    const far = { 0: unit(2, 5) };
+    expect(from(board('dark', { ...far, 50: unit(1, 5) }), 50)).not.toContain(7);
+    expect(from(board('dark', { ...far, 50: unit(1, 5) }), 50)).toContain(5);
+    expect(from(board('dark', { ...far, 50: unit(1, 1) }), 50)).toContain(7);
+    expect(from(board('dark', { ...far, 35: unit(1, 5), 36: unit(2, 2) }), 35)).not.toContain(36);
+    expect(from(board('dark', { ...far, 56: unit(1, 5) }), 56)).toEqual([]);
+  });
+
+  it('settles fights and treats mines and flags differently in each mode', () => {
+    expect([junqi.fight(9, 8, false), junqi.fight(3, 3, false), junqi.fight(2, 10, false), junqi.fight(10, 11, false)]).toEqual(['a', 'none', 'none', 'none']);
+    expect([junqi.fight(1, 11, false), junqi.fight(9, 11, false), junqi.fight(9, 11, true)]).toEqual(['a', 'd', 'none']);
+    const flag = { 50: unit(1, 5), 55: unit(2, 0), 0: unit(2, 5) };
+    expect(from(board('flip', flag), 50)).not.toContain(55);
+    const open = board('flip', flag, [unit(2, 11), unit(2, 11), unit(2, 11)]);
+    expect(junqi.moveJunqi(open, { from: 50, to: 55 }).result).toBe(1);
+  });
+
+  it('narrows down hidden pieces after a fight and shows the flag of a fallen commander', () => {
+    const s = board('dark', { 30: unit(1, 7), 25: unit(2, 6), 0: unit(2, 5), 1: { ...unit(2, 0), up: false } });
+    const after = junqi.moveJunqi(s, { from: 30, to: 25 });
+    expect(after.cells[25]!.mask).toBe((1 << 7) | (1 << 8) | (1 << 9));
+    const fall = junqi.moveJunqi({ ...s, cells: s.cells.map((p, i) => (i === 25 ? unit(2, 9) : i === 30 ? unit(1, 10) : p)) }, { from: 30, to: 25 });
+    expect(fall.cells[1]!.up).toBe(true);
+    expect(fall.cells[0]!.mask & (1 << 9)).toBe(0);
+  });
+
+  it('makes valid setups and refuses swaps that break the rules', () => {
+    for (const rng of rngs('junqi-setup', 200)) expect(junqi.validLayout(junqi.randomLayout(rng))).toBe(true);
+    const l = junqi.randomLayout(rngs('junqi-swap', 1)[0]);
+    expect(junqi.swapLayout(l, l.indexOf(0), 0)).toBeNull();
+    expect(junqi.swapLayout(l, l.indexOf(11), 1)).toBeNull();
+  });
+
+  it('plays whole games in which the clues always fit the real pieces', () => {
+    for (const mode of ['flip', 'dark'] as const) {
+      for (const rng of rngs(`junqi${mode}`, 6)) {
+        let s = mode === 'flip' ? junqi.newFlip(rng) : junqi.newDark(junqi.randomLayout(rng), junqi.randomLayout(rng));
+        for (let n = 0; !s.result && n < 1500; n++) {
+          const moves = junqi.junqiMoves(s);
+          const m = junqi.junqiAI(s, n % 9 ? 1 : 2, rng, 40);
+          expect(moves).toContainEqual(m);
+          s = junqi.moveJunqi(s, m);
+          const all = [...s.cells.filter((p) => p !== null), ...s.dead];
+          expect(all).toHaveLength(50);
+          if (mode === 'dark') {
+            expect(all.every((p) => (p.mask >> p.k) & 1)).toBe(true);
+            if (!s.result) {
+              const guess = junqi.guessArmy(s, 2, rng);
+              guess.forEach((k, i) => expect((s.cells[i]!.mask >> k) & 1).toBe(1));
+            }
+          }
+        }
+        expect(s.result).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('does not let the AI look at hidden pieces', () => {
+    const [a, b] = rngs('junqi-peek', 2);
+    const red = junqi.randomLayout(a);
+    const base = junqi.newDark(junqi.randomLayout(b), junqi.randomLayout(b));
+    const other = { ...base, turn: 2 as const, cells: base.cells.map((p, i) => (p?.o === 1 ? { ...p, k: red[i - 30] } : p)) };
+    const choose = (s: junqi.JunqiState) => junqi.junqiAI(s, 2, rngs('junqi-same', 1)[0], 60000);
+    expect(choose({ ...base, turn: 2 })).toEqual(choose(other));
   });
 });

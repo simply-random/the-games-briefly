@@ -98,6 +98,7 @@ import iconShikaku from '../games/shikaku/public/icon.svg?url';
 import iconGoFish from '../games/gofish/public/icon.svg?url';
 import iconKonane from '../games/konane/public/icon.svg?url';
 import iconStack from '../games/stack/public/icon.svg?url';
+import iconJunqi from '../games/junqi/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
 export interface GameEntry {
@@ -1270,5 +1271,17 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5290,
     accent: '#0284c7',
     highlights: ['One-tap controls', 'Perfect-drop streaks', 'Gets faster as you climb'],
+  },
+  {
+    id: 'junqi',
+    added: '2026-12-31',
+    name: 'Luzhanqi',
+    tagline: 'Command an army, ride the railways and capture the enemy flag.',
+    badge: 'Chinese Army Chess',
+    group: 'tabletop',
+    icon: iconJunqi,
+    devPort: 5291,
+    accent: '#b45309',
+    highlights: ['Flip and hidden modes', 'An AI that never peeks', 'Two players on one device'],
   },
 ];
