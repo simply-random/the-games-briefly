@@ -1,6 +1,6 @@
 # The Games, Briefly — Instant Offline PWA Game Suite
 
-Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **101 playable subpath games** under `/<game>/` sharing `localStorage` themes, 9-language localization (including How to Play instructions), sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
+Just one quick round. A standalone, 100% client-side, mobile-first PWA game suite: one unified **Hub** at `/` plus **113 playable subpath games** under `/<game>/` sharing `localStorage` themes, 9-language localization (including How to Play instructions), sound, haptics, high-contrast mode, per-game settings, high scores, and win streaks—with full offline Service Worker pre-caching.
 
 Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 
@@ -110,21 +110,33 @@ Live on GitHub Pages: **https://simply-random.github.io/the-games-briefly/**
 | **Konane** (`games/konane/`) | Hawaiian Jumping | `/konane/` | `npm run dev:konane` (`:5289`) |
 | **Tower Stack** (`games/stack/`) | Perfect Timing | `/stack/` | `npm run dev:stack` (`:5290`) |
 | **Luzhanqi** (`games/junqi/`) | Chinese Army Chess: Flip & Hidden | `/junqi/` | `npm run dev:junqi` (`:5291`) |
+| **Jungle** (`games/jungle/`) | Animal Chess | `/jungle/` | `npm run dev:jungle` (`:5292`) |
+| **Banqi** (`games/banqi/`) | Blind Chinese Chess | `/banqi/` | `npm run dev:banqi` (`:5293`) |
+| **Ataxx** (`games/ataxx/`) | Spread & Convert | `/ataxx/` | `npm run dev:ataxx` (`:5294`) |
+| **Traffic Jam** (`games/trafficjam/`) | Sliding Cars | `/trafficjam/` | `npm run dev:trafficjam` (`:5295`) |
+| **Fillomino** (`games/fillomino/`) | Number Regions | `/fillomino/` | `npm run dev:fillomino` (`:5296`) |
+| **Heyawake** (`games/heyawake/`) | Shaded Rooms | `/heyawake/` | `npm run dev:heyawake` (`:5297`) |
+| **Oh Hell** (`games/ohhell/`) | Exact Bids | `/ohhell/` | `npm run dev:ohhell` (`:5298`) |
+| **Big Two** (`games/bigtwo/`) | Shedding Classic | `/bigtwo/` | `npm run dev:bigtwo` (`:5299`) |
+| **Dou Dizhu** (`games/doudizhu/`) | Fight the Landlord | `/doudizhu/` | `npm run dev:doudizhu` (`:5300`) |
+| **Tile Rummy** (`games/tilerummy/`) | Runs & Groups | `/tilerummy/` | `npm run dev:tilerummy` (`:5301`) |
+| **Mahjong** (`games/mahjong4/`) | Four Players | `/mahjong4/` | `npm run dev:mahjong4` (`:5302`) |
+| **Bridge** (`games/bridge/`) | Contract Bridge | `/bridge/` | `npm run dev:bridge` (`:5303`) |
 
 ## 2. Run & Build Locally
 
 ```bash
 npm install
-npm test                    # Run Vitest unit tests across all 101 game engines + i18n
-npm run build:hub:all       # Build unified Hub + all 101 games + offline sw.js into dist-hub/
+npm test                    # Run Vitest unit tests across all 113 game engines + i18n
+npm run build:hub:all       # Build unified Hub + all 113 games + offline sw.js into dist-hub/
 npm run preview:hub         # Preview the unified dist-hub/ bundle locally
 ```
 
 ## 3. Architecture Highlights
 
-- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 101 games so the entire suite works offline on flights or subways. The hub and all games come out of one build (`vite.suite.config.ts`), so they share a single copy of React, the shell, and the translations (about 3 MB in total).
+- **True Offline PWA:** `npm run build:hub:all` generates `dist-hub/sw.js` pre-caching the Hub and all 113 games so the entire suite works offline on flights or subways. The hub and all games come out of one build (`vite.suite.config.ts`), so they share a single copy of React, the shell, and the translations (about 3 MB in total).
 - **Per-Game & Global Settings:** Every game includes a Settings dialog (theme, 9 languages with device auto-detection, sound, mobile haptics, high-contrast palette, plus game-specific options like grid sizes, AI difficulty, speeds, ghost piece, hard mode, and mistake checks).
-- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub, all 101 games, and every game's How to Play instructions.
+- **Languages:** English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, and 한국어 (`shared/i18n/`), persisted across the Hub, all 113 games, and every game's How to Play instructions.
 - **Zero Backend & Zero Ads:** Pure React 19 + TypeScript + Vite 6 + Web Audio API synthesized sound effects. Deploys automatically to GitHub Pages via `.github/workflows/deploy-pages.yml` (and also supports root-domain Cloudflare Pages builds via `VITE_HUB_BASE_PATH=/`).
 
 ## 4. License

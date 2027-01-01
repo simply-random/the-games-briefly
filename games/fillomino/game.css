@@ -1,0 +1,56 @@
+/* A light tint per number shows the areas; rows and columns do not matter here. */
+.k-cell:not(.sel):not(.err) {
+  background: color-mix(in srgb, var(--tint, var(--surface)) 24%, var(--surface));
+}
+.k-cell.given {
+  font-weight: 900;
+}
+.k-cell.entry {
+  color: color-mix(in srgb, var(--accent) 80%, var(--text));
+}
+.k-cell.err {
+  color: var(--danger);
+}
+.d1 {
+  --tint: #64748b;
+}
+.d2 {
+  --tint: #ef4444;
+}
+.d3 {
+  --tint: #f59e0b;
+}
+.d4 {
+  --tint: #84cc16;
+}
+.d5 {
+  --tint: #14b8a6;
+}
+.d6 {
+  --tint: #3b82f6;
+}
+.d7 {
+  --tint: #a855f7;
+}
+.d8 {
+  --tint: #ec4899;
+}
+.er::after,
+.eb::before {
+  content: '';
+  position: absolute;
+  background: var(--strong);
+  z-index: 1;
+}
+.er::after {
+  top: -1px;
+  bottom: -1px;
+  right: -2px;
+  width: 3px;
+}
+.eb::before {
+  left: -1px;
+  right: -1px;
+  bottom: -2px;
+  height: 3px;
+}

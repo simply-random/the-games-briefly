@@ -99,6 +99,18 @@ import iconGoFish from '../games/gofish/public/icon.svg?url';
 import iconKonane from '../games/konane/public/icon.svg?url';
 import iconStack from '../games/stack/public/icon.svg?url';
 import iconJunqi from '../games/junqi/public/icon.svg?url';
+import iconJungle from '../games/jungle/public/icon.svg?url';
+import iconBanqi from '../games/banqi/public/icon.svg?url';
+import iconAtaxx from '../games/ataxx/public/icon.svg?url';
+import iconTrafficJam from '../games/trafficjam/public/icon.svg?url';
+import iconFillomino from '../games/fillomino/public/icon.svg?url';
+import iconHeyawake from '../games/heyawake/public/icon.svg?url';
+import iconOhHell from '../games/ohhell/public/icon.svg?url';
+import iconBigTwo from '../games/bigtwo/public/icon.svg?url';
+import iconDouDizhu from '../games/doudizhu/public/icon.svg?url';
+import iconTileRummy from '../games/tilerummy/public/icon.svg?url';
+import iconMahjong4 from '../games/mahjong4/public/icon.svg?url';
+import iconBridge from '../games/bridge/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
 export interface GameEntry {
@@ -1283,5 +1295,149 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5291,
     accent: '#b45309',
     highlights: ['Flip and hidden modes', 'An AI that never peeks', 'Two players on one device'],
+  },
+  {
+    id: 'jungle',
+    added: '2027-01-01',
+    name: 'Jungle',
+    tagline: 'Lead eight animals across the rivers into the enemy den.',
+    badge: 'Animal Chess',
+    group: 'tabletop',
+    icon: iconJungle,
+    devPort: 5292,
+    accent: '#15803d',
+    highlights: ['Eight animals, eight strengths', 'Lions and tigers leap rivers', 'Three AI levels'],
+  },
+  {
+    id: 'banqi',
+    added: '2027-01-01',
+    name: 'Banqi',
+    tagline: 'Turn over the pieces, find your colour and hunt the enemy.',
+    badge: 'Blind Chinese Chess',
+    group: 'tabletop',
+    icon: iconBanqi,
+    devPort: 5293,
+    accent: '#b91c1c',
+    highlights: ['Every game starts hidden', 'Cannons jump to capture', 'An AI that never peeks'],
+  },
+  {
+    id: 'ataxx',
+    added: '2027-01-01',
+    name: 'Ataxx',
+    tagline: 'Split or jump across the board and turn every neighbour to your colour.',
+    badge: 'Spread & Convert',
+    group: 'tabletop',
+    icon: iconAtaxx,
+    devPort: 5294,
+    accent: '#ea580c',
+    highlights: ['Every move can turn the game', 'Four board layouts', 'Three AI levels'],
+  },
+  {
+    id: 'trafficjam',
+    added: '2027-01-01',
+    name: 'Traffic Jam',
+    tagline: 'Slide the cars out of the way and drive the red one to the exit.',
+    badge: 'Sliding Cars',
+    group: 'puzzle',
+    icon: iconTrafficJam,
+    devPort: 5295,
+    accent: '#dc2626',
+    highlights: ['Three levels of difficulty', 'Shows the fewest moves needed', 'Hints from any position'],
+  },
+  {
+    id: 'fillomino',
+    added: '2027-01-01',
+    name: 'Fillomino',
+    tagline: 'Fill the grid so that every number counts the squares of its area.',
+    badge: 'Number Regions',
+    group: 'puzzle',
+    icon: iconFillomino,
+    devPort: 5296,
+    accent: '#0d9488',
+    highlights: ['Always exactly one solution', 'Three grid sizes', 'Notes, hints and undo'],
+  },
+  {
+    id: 'heyawake',
+    added: '2027-01-01',
+    name: 'Heyawake',
+    tagline: 'Shade the right number of squares in every room.',
+    badge: 'Shaded Rooms',
+    group: 'puzzle',
+    icon: iconHeyawake,
+    devPort: 5297,
+    accent: '#4f46e5',
+    highlights: ['Always exactly one solution', 'Three grid sizes', 'Shows broken rules'],
+  },
+  {
+    id: 'ohhell',
+    added: '2027-01-01',
+    name: 'Oh Hell',
+    tagline: 'Say how many tricks you will take, and take exactly that many.',
+    badge: 'Exact Bids',
+    group: 'card',
+    icon: iconOhHell,
+    devPort: 5298,
+    accent: '#7c3aed',
+    highlights: ['Seven quick rounds', 'Trump changes every round', 'Only exact bids count'],
+  },
+  {
+    id: 'bigtwo',
+    added: '2027-01-01',
+    name: 'Big Two',
+    tagline: 'Play singles, pairs and poker hands, and be first to run out of cards.',
+    badge: 'Shedding Classic',
+    group: 'card',
+    icon: iconBigTwo,
+    devPort: 5299,
+    accent: '#0e7490',
+    highlights: ['Twos beat everything', 'Five-card poker hands', 'Three AI opponents'],
+  },
+  {
+    id: 'doudizhu',
+    added: '2027-01-01',
+    name: 'Dou Dizhu',
+    tagline: 'One landlord against two farmers in China’s favourite card game.',
+    badge: 'Fight the Landlord',
+    group: 'card',
+    icon: iconDouDizhu,
+    devPort: 5300,
+    accent: '#c2410c',
+    highlights: ['Bid to become the landlord', 'Bombs and rockets double the stakes', 'Team up with an AI farmer'],
+  },
+  {
+    id: 'tilerummy',
+    added: '2027-01-01',
+    name: 'Tile Rummy',
+    tagline: 'Build runs and groups, rearrange the table and empty your rack.',
+    badge: 'Runs & Groups',
+    group: 'tabletop',
+    icon: iconTileRummy,
+    devPort: 5301,
+    accent: '#b45309',
+    highlights: ['Rearrange the whole table', 'Hints find your best play', 'One to three AI opponents'],
+  },
+  {
+    id: 'mahjong4',
+    added: '2027-01-01',
+    name: 'Mahjong',
+    tagline: 'The classic four-player game with chows, pungs and kongs.',
+    badge: 'Four Players',
+    group: 'tabletop',
+    icon: iconMahjong4,
+    devPort: 5302,
+    accent: '#047857',
+    highlights: ['Clear Chinese scoring', 'Three AI levels', 'Small numbers help beginners'],
+  },
+  {
+    id: 'bridge',
+    added: '2027-01-01',
+    name: 'Bridge',
+    tagline: 'Bid with your partner, then make your contract.',
+    badge: 'Contract Bridge',
+    group: 'card',
+    icon: iconBridge,
+    devPort: 5303,
+    accent: '#1d4ed8',
+    highlights: ['Hints for bidding and play', 'Play both hands as declarer', 'One or four deals'],
   },
 ];

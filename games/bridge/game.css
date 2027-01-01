@@ -1,0 +1,61 @@
+.br-auction {
+  table-layout: fixed;
+}
+.br-auction td {
+  height: 34px;
+  padding: 2px;
+}
+.br-auction th {
+  padding: 5px 2px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.br-auction th.on {
+  box-shadow: inset 0 0 0 2px #facc15;
+}
+.br-auction th small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.br-vul {
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+}
+.br-red,
+.br-black {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 3px;
+  border-radius: 5px;
+  background: #fff;
+  color: #dc2626;
+}
+.br-black {
+  color: #0f172a;
+}
+.br-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.br-dummy {
+  margin-bottom: 8px;
+  text-align: center;
+}
+.br-pad {
+  display: grid;
+  gap: 8px;
+}
+.br-pad .k-btn {
+  padding: 7px 11px;
+}

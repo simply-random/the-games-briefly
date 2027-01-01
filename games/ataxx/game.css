@@ -1,0 +1,46 @@
+.ax-panel {
+  max-width: 500px;
+}
+.sq {
+  fill: var(--surface-2);
+}
+.sq.wall {
+  fill: #64748b;
+}
+.sq.last {
+  fill: color-mix(in srgb, #facc15 45%, var(--surface-2));
+}
+.man circle {
+  stroke-width: 0.05;
+}
+.man.o1 circle {
+  fill: #f97316;
+  stroke: #9a3412;
+}
+.man.o2 circle {
+  fill: #3b82f6;
+  stroke: #1e3a8a;
+}
+.man .shine {
+  fill: #ffffffaa !important;
+  stroke: none !important;
+}
+.man.sel circle:first-child {
+  stroke: #facc15;
+  stroke-width: 0.1;
+}
+.dot {
+  fill: #16a34a;
+}
+.dot.jump {
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 0.07;
+}
+.k-panel svg [role='button']:focus-visible {
+  stroke: none;
+}
+.k-panel svg [role='button']:focus-visible .sq {
+  stroke: #0284c7;
+  stroke-width: 0.08;
+}

@@ -104,7 +104,18 @@ export interface CountRule {
 export function solveCounts(
   size: number,
   rules: readonly CountRule[],
-  { limit = 2, maxNodes = 400, accept }: { limit?: number; maxNodes?: number; accept?: (marked: boolean[]) => boolean } = {},
+  {
+    limit = 2,
+    maxNodes = 400,
+    accept,
+    possible,
+  }: {
+    limit?: number;
+    maxNodes?: number;
+    accept?: (marked: boolean[]) => boolean;
+    /** Early check of a partial answer: 1 = marked, 0 = not marked, -1 = open. */
+    possible?: (v: Int8Array) => boolean;
+  } = {},
 ): { solutions: boolean[][]; complete: boolean } {
   const rulesOf: number[][] = range(size).map(() => []);
   rules.forEach((r, k) => r.cells.forEach((c) => rulesOf[c].push(k)));
@@ -139,7 +150,7 @@ export function solveCounts(
       complete = false;
       return;
     }
-    if (!propagate(v, todo)) return;
+    if (!propagate(v, todo) || (possible && !possible(v))) return;
     let best = -1;
     let bestOpen = Infinity;
     for (const { cells, lo } of rules) {

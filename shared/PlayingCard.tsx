@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { cardName, isRed, rankName, suitOf, SUITS, type Card } from './cards';
+import { BIG_JOKER, cardName, isJoker, isRed, rankName, suitOf, SUITS, type Card } from './cards';
+import { range } from './util';
 
 /** One card; `card` undefined draws an empty slot, `back` the reverse side. */
 export function CardView({
@@ -38,7 +39,12 @@ export function CardView({
   ]
     .filter(Boolean)
     .join(' ');
-  const inner: ReactNode = face && (
+  const inner: ReactNode = face && isJoker(card) ? (
+    <>
+      <span className="pc-corner pc-joker">JOKER</span>
+      <span className="pc-suit">{card === BIG_JOKER ? '★' : '☆'}</span>
+    </>
+  ) : face && (
     <>
       <span className="pc-corner">
         {rankName(card)}
@@ -99,6 +105,21 @@ export function TrickTable({
       </div>
       {children}
     </div>
+  );
+}
+
+/** A hand that wraps to a second row when it is too long to read in one. */
+export function HandRows({ cards, draw }: { cards: readonly Card[]; draw: (c: Card) => ReactNode }) {
+  const rows = cards.length > 13 ? 2 : 1;
+  const size = Math.ceil(cards.length / rows);
+  return (
+    <>
+      {range(rows).map((r) => (
+        <div key={r} className="pc-hand" style={handStyle(size)}>
+          {cards.slice(r * size, (r + 1) * size).map(draw)}
+        </div>
+      ))}
+    </>
   );
 }
 

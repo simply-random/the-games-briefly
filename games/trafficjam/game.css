@@ -1,0 +1,48 @@
+.tj-board {
+  touch-action: none;
+  background: light-dark(#cbd5e1, #1e293b);
+}
+.tj-wall {
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 0.12;
+}
+.tj-lines {
+  stroke: light-dark(#94a3b8, #334155);
+  stroke-width: 0.03;
+  stroke-dasharray: 0.12 0.1;
+}
+.tj-exit {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 0.09;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tj-car {
+  cursor: grab;
+  transition: transform 0.16s ease-out;
+}
+.tj-car.held {
+  cursor: grabbing;
+  transition: none;
+}
+.tj-car rect:first-child {
+  stroke: #00000055;
+  stroke-width: 0.04;
+}
+.tj-car .roof {
+  fill: #ffffff66;
+}
+.k-panel svg .tj-car:focus-visible {
+  stroke: none;
+}
+.tj-car:focus-visible rect:first-child {
+  stroke: var(--accent);
+  stroke-width: 0.1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tj-car {
+    transition: none;
+  }
+}

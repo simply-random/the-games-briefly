@@ -213,6 +213,15 @@ button.pc:not(:disabled) {
   bottom: 8%;
   font-size: calc(var(--cw, 54px) * 0.5);
 }
+.pc-joker {
+  font-size: calc(var(--cw, 54px) * 0.18);
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  letter-spacing: -0.1em;
+}
+.pc-hand + .pc-hand {
+  margin-top: -6px;
+}
 .pc-hand {
   display: flex;
   justify-content: center;
@@ -221,6 +230,60 @@ button.pc:not(:disabled) {
 }
 .pc-hand .pc + .pc {
   margin-left: var(--overlap, -20px);
+}
+
+/* Table for games where players race to get rid of their cards */
+.shed {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: radial-gradient(circle, #15803d, #14532d);
+  color: #fff;
+}
+.shed-seat {
+  min-width: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.shed-name {
+  padding: 5px 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.shed-seat.on .shed-name {
+  outline: 2px solid #fde047;
+}
+.shed-name b {
+  font-size: 16px;
+}
+.shed-play {
+  --cw: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 8px 0 0 20px;
+}
+.shed-play .pc {
+  margin-left: -20px;
+}
+.shed-play.mine {
+  grid-column: 1 / -1;
+}
+.shed-play .shed-pass {
+  margin-left: -20px;
+  opacity: 0.85;
+}
+.shed-play.best .pc {
+  box-shadow: 0 0 0 2px #fde047;
+}
+.shed-hand {
+  margin-top: 4px;
 }
 
 /* Four-seat card table */

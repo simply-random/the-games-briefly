@@ -263,6 +263,18 @@ const ENGLISH_TITLE_TO_ID: Record<string, GameId> = {
   'Konane': 'konane',
   'Tower Stack': 'stack',
   'Luzhanqi': 'junqi',
+  'Jungle': 'jungle',
+  'Banqi': 'banqi',
+  'Ataxx': 'ataxx',
+  'Traffic Jam': 'trafficjam',
+  'Fillomino': 'fillomino',
+  'Heyawake': 'heyawake',
+  'Oh Hell': 'ohhell',
+  'Big Two': 'bigtwo',
+  'Dou Dizhu': 'doudizhu',
+  'Tile Rummy': 'tilerummy',
+  'Mahjong': 'mahjong4',
+  'Bridge': 'bridge',
   "Texas Hold'em": 'holdem',
 };
 

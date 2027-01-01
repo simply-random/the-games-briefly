@@ -1,0 +1,84 @@
+.jg-panel {
+  max-width: 470px;
+}
+.sq {
+  fill: #86b96a;
+  stroke: #4d7c3a;
+  stroke-width: 0.03;
+}
+.sq.water {
+  fill: #60a5d8;
+  stroke: #3f86ba;
+}
+.sq.trap {
+  fill: #d9b36c;
+}
+.sq.den {
+  fill: #b98a4e;
+}
+.sq.last {
+  fill: #e3dd6a;
+}
+.wave,
+.net {
+  fill: none;
+  stroke: #ffffff88;
+  stroke-width: 0.04;
+}
+.net {
+  stroke: #7c4a1a99;
+}
+.cave {
+  fill: #43260f;
+}
+.man {
+  stroke: none;
+}
+.man > circle:first-child {
+  fill: #fef9e7;
+  stroke-width: 0.07;
+}
+.man text {
+  text-anchor: middle;
+  font-weight: 800;
+}
+.man.o1 > circle:first-child {
+  stroke: #1d4ed8;
+}
+.man.o2 > circle:first-child {
+  stroke: #dc2626;
+}
+.man.o1 text {
+  fill: #1d4ed8;
+}
+.man.o2 text {
+  fill: #b91c1c;
+}
+.man.o1 .badge {
+  fill: #1d4ed8;
+}
+.man.o2 .badge {
+  fill: #dc2626;
+}
+.man .num {
+  fill: #fff !important;
+}
+.man.sel > circle:first-child {
+  fill: #fde047;
+}
+.dot {
+  fill: #14532d;
+  opacity: 0.75;
+}
+.aim {
+  fill: none;
+  stroke: #facc15;
+  stroke-width: 0.08;
+}
+.k-panel svg [role='button']:focus-visible {
+  stroke: none;
+}
+.k-panel svg [role='button']:focus-visible .sq {
+  stroke: #0284c7;
+  stroke-width: 0.1;
+}

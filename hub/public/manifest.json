@@ -1,7 +1,7 @@
 {
   "name": "The Games, Briefly",
   "short_name": "Briefly",
-  "description": "Just one quick round. 101 instant offline-ready browser games, from 2048, Minesweeper and Sudoku to Chess, Solitaire and Mahjong.",
+  "description": "Just one quick round. 113 instant offline-ready browser games, from 2048, Minesweeper and Sudoku to Chess, Solitaire and Mahjong.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

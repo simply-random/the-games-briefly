@@ -1,0 +1,9 @@
+.oh-table {
+  position: relative;
+}
+.oh-trump {
+  --cw: 34px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}

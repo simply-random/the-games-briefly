@@ -1,0 +1,10 @@
+.dd-kitty {
+  --cw: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}

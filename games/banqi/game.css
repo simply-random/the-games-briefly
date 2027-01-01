@@ -1,0 +1,89 @@
+.bq-panel {
+  max-width: min(360px, 48vh - 65px);
+}
+.sq {
+  fill: #e7c58d;
+  stroke: #8a5a2b;
+  stroke-width: 0.03;
+}
+.sq.last {
+  fill: #f3e08a;
+}
+.man circle {
+  fill: #fff7e6;
+  stroke: #7c4a1a;
+  stroke-width: 0.03;
+}
+.man .rim {
+  fill: none;
+}
+.man.back circle {
+  fill: #9a6a3a;
+}
+.man.back .rim {
+  stroke: #c99a63;
+}
+.man text {
+  font-size: 0.46px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.man.o1 .rim {
+  stroke: #dc2626;
+}
+.man.o2 .rim {
+  stroke: #1e293b;
+}
+.man.o1 text {
+  fill: #c81e1e;
+}
+.man.o2 text {
+  fill: #0f172a;
+}
+.man.sel circle:first-child {
+  fill: #fde047;
+}
+.dot {
+  fill: #15803d;
+}
+.aim {
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 0.07;
+}
+.k-panel svg [role='button']:focus-visible {
+  stroke: none;
+}
+.k-panel svg [role='button']:focus-visible .sq {
+  stroke: #0284c7;
+  stroke-width: 0.1;
+}
+.bq-lost {
+  display: grid;
+  gap: 4px;
+  min-height: 52px;
+}
+.bq-lost div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 24px;
+}
+.bq-lost span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff7e6;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 800;
+}
+.bq-lost .o1 {
+  color: #c81e1e;
+}
+.bq-lost .o2 {
+  color: #0f172a;
+}
