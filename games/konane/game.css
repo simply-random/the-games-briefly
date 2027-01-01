@@ -1,0 +1,43 @@
+.kn-panel {
+  max-width: 500px;
+}
+.sq {
+  fill: #8a5a35;
+}
+.sq.alt {
+  fill: #7a4d2b;
+}
+.sq.last {
+  fill: #a3782f;
+}
+.sq.sel {
+  fill: #65a30d;
+}
+.man {
+  stroke-width: 0.04;
+}
+.man.m1 {
+  fill: #1e293b;
+  stroke: #020617;
+}
+.man.m2 {
+  fill: #fff;
+  stroke: #475569;
+}
+.dot {
+  fill: #bef264;
+}
+.k-panel svg [role='button']:focus-visible {
+  stroke: none;
+}
+.k-panel svg [role='button']:focus-visible .sq {
+  stroke: #0284c7;
+  stroke-width: 0.1;
+}
+.pit {
+  fill: rgba(0, 0, 0, 0.25);
+}
+.man.free {
+  stroke: #facc15;
+  stroke-width: 0.09;
+}

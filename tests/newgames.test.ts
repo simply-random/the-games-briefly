@@ -5,12 +5,16 @@ import { neighbors4, range, sum } from '../shared/util';
 import * as akari from '../games/akari/engine';
 import * as durak from '../games/durak/engine';
 import * as euchre from '../games/euchre/engine';
+import * as fish from '../games/gofish/engine';
 import * as holdem from '../games/holdem/engine';
+import * as konane from '../games/konane/engine';
 import * as loa from '../games/loa/engine';
 import * as lunar from '../games/lunar/engine';
 import * as masyu from '../games/masyu/engine';
 import * as link from '../games/numberlink/engine';
+import * as shikaku from '../games/shikaku/engine';
 import * as sky from '../games/skyscrapers/engine';
+import * as stack from '../games/stack/engine';
 import * as tents from '../games/tents/engine';
 import * as ur from '../games/ur/engine';
 import * as yukon from '../games/yukon/engine';
@@ -426,6 +430,148 @@ describe('Lunar Lander', () => {
         s = lunar.stepLunar(s, 1 / 60, { left: s.angle > wantAngle + 2, right: s.angle < wantAngle - 2, thrust: s.vy > wantVy }, rng);
       }
       expect(s.level).toBeGreaterThan(3);
+    }
+  });
+});
+
+describe('Shikaku', () => {
+  /** Counts solutions by trying the rectangles of one number after another. */
+  function bruteForce(n: number, clues: number[]): number {
+    const options = clues.flatMap((k, i) => {
+      if (!k) return [];
+      const rects: number[][] = [];
+      for (let a = 0; a < n * n; a++)
+        for (let b = a; b < n * n; b++) {
+          if (b % n < a % n) continue;
+          const cells = shikaku.cellsOf(n, shikaku.spanned(n, a, b));
+          if (cells.length === k && cells.includes(i) && cells.every((c) => c === i || !clues[c])) rects.push(cells);
+        }
+      return [rects];
+    });
+    const walk = (k: number, used: Set<number>): number =>
+      k === options.length
+        ? Number(used.size === n * n)
+        : sum(options[k].filter((cells) => !cells.some((c) => used.has(c))).map((cells) => walk(k + 1, new Set([...used, ...cells]))));
+    return walk(0, new Set());
+  }
+  it('has one solution, also when counted another way', () => {
+    for (const n of [5, 7]) {
+      for (const rng of rngs(`shikaku${n}`, 12)) {
+        const p = shikaku.generateShikaku(n, rng);
+        expect(bruteForce(n, p.clues)).toBe(1);
+        expect(shikaku.shikakuSolved(p, p.solution)).toBe(true);
+        expect(shikaku.shikakuSolved(p, p.solution.slice(1))).toBe(false);
+      }
+    }
+    for (const rng of rngs('shikaku10', 12)) {
+      const p = shikaku.generateShikaku(10, rng);
+      expect(shikaku.solveShikaku(10, p.clues)).toHaveLength(1);
+      expect(shikaku.shikakuSolved(p, p.solution)).toBe(true);
+    }
+  });
+  it('finds both ways of an ambiguous board and replaces overlapped rectangles', () => {
+    expect(shikaku.solveShikaku(2, [2, 0, 0, 2])).toHaveLength(2);
+    expect(shikaku.addRect([[0, 0, 0, 1], [2, 2, 2, 3]], [0, 1, 1, 1])).toEqual([[2, 2, 2, 3], [0, 1, 1, 1]]);
+  });
+});
+
+describe('Go Fish', () => {
+  const play = (levels: number[], rng: () => number) => {
+    let s = fish.newFish(levels.length, rng);
+    for (let step = 0; !s.over; step++) {
+      expect(step).toBeLessThan(5000);
+      const { to, rank } = fish.fishAI(s, levels[s.turn], rng);
+      expect(fish.targets(s)).toContain(to);
+      expect(s.hands[s.turn].some((c) => c % 13 === rank)).toBe(true);
+      s = fish.ask(s, to, rank);
+      const all = [...s.hands.flat(), ...s.stock];
+      expect(new Set(all).size).toBe(all.length);
+      expect(all.length + s.books.flat().length * 4).toBe(52);
+      // What is remembered is always true.
+      s.known.forEach((ranks, p) => ranks.forEach((r) => expect(s.hands[p].some((c) => c % 13 === r)).toBe(true)));
+    }
+    return s;
+  };
+  it('plays to 13 books with 2 to 4 players', () => {
+    for (const players of [2, 3, 4]) {
+      for (const rng of rngs(`fish${players}`, 10)) expect(play(range(players).map(() => 2), rng).books.flat()).toHaveLength(13);
+    }
+  });
+  it('wins more often with a better memory', () => {
+    const winners = rngs('memory', 120).map((rng, k) => fish.fishWinner(play(k % 2 ? [3, 1] : [1, 3], rng)) === (k % 2 ? 0 : 1));
+    expect(winners.filter(Boolean).length).toBeGreaterThan(70);
+  });
+  it('hands over cards, makes books and passes the turn', () => {
+    const [d5, h5, c5, s5, k, q, n9] = cards('5d 5h 5c 5s Kh Qc 9c');
+    const s: fish.FishState = { hands: [[d5, h5, k], [c5, s5, q]], stock: [n9], books: [[], []], known: [[], []], turn: 0, last: null, over: false };
+    const hit = fish.ask(s, 1, 3);
+    expect(hit.books[0]).toEqual([3]);
+    expect(hit.turn).toBe(0);
+    const miss = fish.ask(s, 1, 11);
+    expect(miss.turn).toBe(1);
+    expect(miss.hands[0]).toContain(n9);
+    expect(miss.known[0]).toEqual([11]);
+  });
+});
+
+describe('Konane', () => {
+  it('opens with one stone each and jumps in a straight line', () => {
+    let s = konane.newKonane();
+    expect(konane.konaneMoves(s)).toHaveLength(4);
+    s = konane.moveKonane(s, { from: 27, to: 27 });
+    expect(konane.konaneMoves(s).map((m) => m.from).sort()).toEqual([19, 26, 28, 35]);
+    s = konane.moveKonane(s, { from: 28, to: 28 });
+    expect(s.turn).toBe(1);
+    expect(konane.konaneMoves(s).every((m) => m.to === 28 || m.to === 27)).toBe(true);
+    const cells = range(64).map(() => 0);
+    [cells[0], cells[1], cells[3], cells[11]] = [1, 2, 2, 2];
+    const line: konane.KonaneState = { cells, turn: 1, opened: 2, result: 0, last: null };
+    expect(konane.konaneMoves(line)).toEqual([{ from: 0, to: 2 }, { from: 0, to: 4 }]);
+    const after = konane.moveKonane(line, { from: 0, to: 4 });
+    expect(after.cells.filter((x) => x === 2)).toHaveLength(1);
+    expect(after.result).toBe(1);
+  });
+  it('beats random play and higher levels beat lower ones', () => {
+    const play = (levels: [number, number], rng: () => number) => {
+      let s = konane.newKonane();
+      while (!s.result) {
+        const level = levels[s.turn - 1];
+        const moves = konane.konaneMoves(s);
+        s = konane.moveKonane(s, level ? konane.konaneAI(s, level, rng, 40) : moves[Math.floor(rng() * moves.length)]);
+      }
+      return s.result;
+    };
+    const wins = (strong: number, weak: number) =>
+      rngs(`konane${strong}${weak}`, 10).filter((rng, k) => (k % 2 ? play([strong, weak], rng) === 1 : play([weak, strong], rng) === 2)).length;
+    expect(wins(2, 0)).toBeGreaterThan(8);
+    expect(wins(3, 1)).toBeGreaterThan(7);
+  }, 30000);
+});
+
+describe('Tower Stack', () => {
+  const place = (s: stack.StackState, x: number) => stack.dropStack({ ...s, age: 1, block: { ...s.block, x } }, () => 0);
+  it('cuts overhanging parts, rewards perfect drops and ends on a miss', () => {
+    const start = stack.newStack(() => 0);
+    const { x, w } = start.tower[0];
+    expect(stack.dropStack(start)).toBe(start);
+    const cut = place(start, x + 10);
+    expect(cut.tower[1]).toEqual({ x: x + 10, w: w - 10 });
+    expect(cut.score).toBe(1);
+    expect(cut.chips[0]).toMatchObject({ x: x + w, w: 10 });
+    let s = cut;
+    for (let k = 0; k < 3; k++) s = place(s, s.tower[s.tower.length - 1].x + 1);
+    expect(s.score).toBe(7);
+    expect(s.streak).toBe(3);
+    expect(s.block.w).toBe(w - 10 + 4);
+    expect(place(s, 0).over || place(s, 0).tower.length > s.tower.length).toBe(true);
+    expect(place({ ...cut, tower: [...cut.tower, { x: 80, w: 10 }] }, 0).over).toBe(true);
+  });
+  it('keeps the moving block on the board at any speed', () => {
+    let s: stack.StackState = { ...stack.newStack(() => 0), tower: range(60).map(() => ({ x: 30, w: 20 })), block: { x: 0, w: 20, dir: 1 } };
+    for (let k = 0; k < 2000; k++) {
+      s = stack.stepStack(s, 0.05);
+      expect(s.block.x).toBeGreaterThanOrEqual(0);
+      expect(s.block.x + s.block.w).toBeLessThanOrEqual(stack.W + 1e-9);
     }
   });
 });

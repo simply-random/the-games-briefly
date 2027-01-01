@@ -94,6 +94,10 @@ import iconHoldem from '../games/holdem/public/icon.svg?url';
 import iconUr from '../games/ur/public/icon.svg?url';
 import iconLoa from '../games/loa/public/icon.svg?url';
 import iconLunar from '../games/lunar/public/icon.svg?url';
+import iconShikaku from '../games/shikaku/public/icon.svg?url';
+import iconGoFish from '../games/gofish/public/icon.svg?url';
+import iconKonane from '../games/konane/public/icon.svg?url';
+import iconStack from '../games/stack/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
 export interface GameEntry {
@@ -1218,5 +1222,53 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5286,
     accent: '#64748b',
     highlights: ['New landscape every level', 'Pads worth up to 5× points', 'Touch & keyboard controls'],
+  },
+  {
+    id: 'shikaku',
+    added: '2026-12-31',
+    name: 'Shikaku',
+    tagline: 'Divide the grid into rectangles that match their numbers.',
+    badge: 'Cut into Rectangles',
+    group: 'puzzle',
+    icon: iconShikaku,
+    devPort: 5287,
+    accent: '#7c3aed',
+    highlights: ['5×5, 7×7 & 10×10 grids', 'Live size while you draw', 'One guaranteed solution each'],
+  },
+  {
+    id: 'gofish',
+    added: '2026-12-31',
+    name: 'Go Fish',
+    tagline: 'Ask for cards, remember the answers, and collect sets of four.',
+    badge: 'Collect Sets of Four',
+    group: 'card',
+    icon: iconGoFish,
+    devPort: 5288,
+    accent: '#0369a1',
+    highlights: ['1 to 3 AI opponents', 'Three levels of memory', 'A relaxed family classic'],
+  },
+  {
+    id: 'konane',
+    added: '2026-12-31',
+    name: 'Konane',
+    tagline: 'Jump over stones and leave your opponent without a move.',
+    badge: 'Hawaiian Jumping',
+    group: 'tabletop',
+    icon: iconKonane,
+    devPort: 5289,
+    accent: '#92400e',
+    highlights: ['Play the AI or a friend', 'Three difficulty levels', 'Short, tactical games'],
+  },
+  {
+    id: 'stack',
+    added: '2026-12-31',
+    name: 'Tower Stack',
+    tagline: 'Drop each block at the right moment and build as high as you can.',
+    badge: 'Perfect Timing',
+    group: 'arcade',
+    icon: iconStack,
+    devPort: 5290,
+    accent: '#0284c7',
+    highlights: ['One-tap controls', 'Perfect-drop streaks', 'Gets faster as you climb'],
   },
 ];

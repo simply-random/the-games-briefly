@@ -103,6 +103,10 @@
     "dev:ur": "vite --config vite.ur.config.ts --host",
     "dev:loa": "vite --config vite.loa.config.ts --host",
     "dev:lunar": "vite --config vite.lunar.config.ts --host",
+    "dev:shikaku": "vite --config vite.shikaku.config.ts --host",
+    "dev:gofish": "vite --config vite.gofish.config.ts --host",
+    "dev:konane": "vite --config vite.konane.config.ts --host",
+    "dev:stack": "vite --config vite.stack.config.ts --host",
     "test": "vitest run",
     "build": "tsc --noEmit && node scripts/build_hub_all.mjs",
     "build:hub": "tsc --noEmit && vite build --config vite.hub.config.ts",
@@ -203,6 +207,10 @@
     "build:ur": "tsc --noEmit && vite build --config vite.ur.config.ts",
     "build:loa": "tsc --noEmit && vite build --config vite.loa.config.ts",
     "build:lunar": "tsc --noEmit && vite build --config vite.lunar.config.ts",
+    "build:shikaku": "tsc --noEmit && vite build --config vite.shikaku.config.ts",
+    "build:gofish": "tsc --noEmit && vite build --config vite.gofish.config.ts",
+    "build:konane": "tsc --noEmit && vite build --config vite.konane.config.ts",
+    "build:stack": "tsc --noEmit && vite build --config vite.stack.config.ts",
     "preview:hub": "vite preview --config vite.hub.config.ts --host"
   },
   "dependencies": {

@@ -1,0 +1,14 @@
+.st-board {
+  background: linear-gradient(#0c4a6e, #7dd3fc);
+  cursor: pointer;
+  touch-action: none;
+}
+.st-board text {
+  fill: #fff;
+  font-size: 7px;
+  font-weight: 800;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #0c4a6e;
+  stroke-width: 1.2px;
+}

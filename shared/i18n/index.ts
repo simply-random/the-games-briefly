@@ -258,6 +258,10 @@ const ENGLISH_TITLE_TO_ID: Record<string, GameId> = {
   'Royal Game of Ur': 'ur',
   'Lines of Action': 'loa',
   'Lunar Lander': 'lunar',
+  'Shikaku': 'shikaku',
+  'Go Fish': 'gofish',
+  'Konane': 'konane',
+  'Tower Stack': 'stack',
   "Texas Hold'em": 'holdem',
 };
 

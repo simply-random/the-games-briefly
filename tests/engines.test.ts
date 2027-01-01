@@ -683,9 +683,9 @@ describe('Dice & Tabletop engines', () => {
 });
 
 describe('i18n', () => {
-  it('resolves device locales, switches across all 9 languages, and translates all 96 game instructions', async () => {
+  it('resolves device locales, switches across all 9 languages, and translates all 100 game instructions', async () => {
     expect(LANGUAGES).toHaveLength(9);
-    expect(HUB_GAMES).toHaveLength(96);
+    expect(HUB_GAMES).toHaveLength(100);
     expect(resolveLanguage('auto', ['de-AT', 'en-US'])).toBe('de');
     expect(resolveLanguage('auto', ['zh-CN'])).toBe('zh');
     expect(resolveLanguage('auto', ['sv-SE'])).toBe('en');
