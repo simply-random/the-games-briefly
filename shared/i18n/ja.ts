@@ -5,7 +5,7 @@ export const messages: Messages = {
   'app.title': 'The Games, Briefly',
   'hub.subtitle': 'サクッと一局 · オフライン対応 {count} ゲーム · 成績と設定を共有',
   'hub.statsSummary': ' · {wins}勝 / {played}プレイ',
-  'hub.footer': '© 2026 simply-random. All rights reserved.',
+  'hub.footer': '© 2026 The Games, Briefly. All rights reserved.',
   'hub.group.puzzle': 'パズル — 数字とグリッド',
   'hub.group.card': 'カード＆ソリティア — 定番トランプ',
   'hub.group.arcade': 'アーケード — 反射とリズム',

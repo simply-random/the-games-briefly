@@ -5,7 +5,7 @@ export const messages: Messages = {
   'app.title': 'The Games, Briefly',
   'hub.subtitle': '随时来一局 · {count} 款离线小游戏 · 统计与设置互通',
   'hub.statsSummary': ' · 胜 {wins} / 共 {played} 局',
-  'hub.footer': '© 2026 simply-random. 保留所有权利。',
+  'hub.footer': '© 2026 The Games, Briefly. 保留所有权利。',
   'hub.group.puzzle': '益智解谜 — 数字与网格',
   'hub.group.card': '纸牌与接龙 — 经典牌局',
   'hub.group.arcade': '街机休闲 — 反应与节奏',

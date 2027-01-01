@@ -3,7 +3,7 @@ export const messages = {
   'app.title': 'The Games, Briefly',
   'hub.subtitle': 'Just one quick round · {count} offline-ready games · Shared stats & settings',
   'hub.statsSummary': ' · {wins} wins / {played} played',
-  'hub.footer': '© 2026 simply-random. All rights reserved.',
+  'hub.footer': '© 2026 The Games, Briefly. All rights reserved.',
   'hub.group.puzzle': 'Puzzles — Numbers & Grids',
   'hub.group.card': 'Cards & Solitaire — Classic Decks',
   'hub.group.arcade': 'Arcade — Reflex & Flow',
