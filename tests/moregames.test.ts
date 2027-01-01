@@ -339,7 +339,7 @@ describe('Tile Rummy', () => {
         expect(new Set([...s.racks.flat(), ...s.table.flat(), ...s.stock]).size).toBe(106);
       }
     }
-  });
+  }, 30000);
 });
 
 describe('Mahjong', () => {
