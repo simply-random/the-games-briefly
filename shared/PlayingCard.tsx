@@ -73,12 +73,15 @@ export function TrickTable({
   trick,
   leader,
   turn,
+  by,
   children,
 }: {
   seats: readonly Seat[];
   trick: readonly Card[];
   leader: number;
   turn: number;
+  /** Who played each card, when not every seat takes part. */
+  by?: readonly number[];
   children?: ReactNode;
 }) {
   return (
@@ -91,7 +94,7 @@ export function TrickTable({
       ))}
       <div className="tt-center">
         {trick.map((c, i) => (
-          <CardView key={c} card={c} className={`p${(leader + i) % 4}`} />
+          <CardView key={c} card={c} className={`p${by ? by[i] : (leader + i) % 4}`} />
         ))}
       </div>
       {children}

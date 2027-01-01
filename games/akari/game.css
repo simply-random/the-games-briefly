@@ -1,0 +1,29 @@
+.k-cell.wall {
+  background: light-dark(#1e293b, #020617);
+  color: #fff;
+  cursor: default;
+}
+.k-cell.wall.bad {
+  background: var(--danger);
+  color: light-dark(#fff, #0f172a);
+}
+.k-cell.lit {
+  background: light-dark(#fef08a, #713f12);
+}
+.bulb {
+  width: 76%;
+  fill: #f59e0b;
+  stroke: light-dark(#78350f, #fef3c7);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.k-cell.bad .bulb {
+  fill: var(--danger);
+}
+.cross {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.k-cell.lit .cross {
+  color: light-dark(#854d0e, #fde68a);
+}

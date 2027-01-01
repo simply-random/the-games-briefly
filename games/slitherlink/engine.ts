@@ -44,7 +44,7 @@ export function edgesOf(n: number): Edges {
 }
 
 /** Number of edges in the loop through `start`, or 0 when that path is open. */
-function loopLength(start: number, on: (e: number) => boolean, { ofDot, dots }: Edges): number {
+export function loopLength(start: number, on: (e: number) => boolean, { ofDot, dots }: Edges): number {
   let [first, dot] = dots[start];
   let edge = start;
   let length = 1;
@@ -160,7 +160,7 @@ export function countLoops(n: number, clues: readonly number[], maxNodes = 300):
 }
 
 /** Random blob of cells without holes or corner-only contacts; its outline is a single loop. */
-function makeInside(n: number, rng: Rng): boolean[] {
+export function makeInside(n: number, rng: Rng): boolean[] {
   const w = n + 2;
   const inside = range(w * w).map(() => false);
   const inner = range(w * w).filter((i) => i >= w && i < w * (w - 1) && i % w > 0 && i % w < w - 1);

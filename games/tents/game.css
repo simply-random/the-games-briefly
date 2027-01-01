@@ -1,0 +1,27 @@
+.tent-slot {
+  display: grid;
+}
+.k-cell svg {
+  width: 84%;
+}
+.k-cell.clue {
+  background: var(--surface-2);
+  cursor: default;
+}
+.k-cell.clue.full {
+  color: var(--success);
+}
+.k-cell.clue.bad {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+}
+.k-cell.tree {
+  cursor: default;
+}
+.k-cell.tree,
+.k-cell.m2 {
+  background: light-dark(#bbf7d0, #14532d);
+}
+.k-cell.err {
+  box-shadow: inset 0 0 0 3px var(--danger);
+}

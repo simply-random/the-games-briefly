@@ -1,0 +1,40 @@
+.yk {
+  --cw: clamp(38px, calc((min(100vw, 620px) - 74px) / 7), 76px);
+  max-width: 620px;
+  background: light-dark(linear-gradient(160deg, #15803d, #166534), linear-gradient(160deg, #14532d, #052e16));
+}
+.yk .pc.slot {
+  display: grid;
+  place-items: center;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: calc(var(--cw) * 0.4);
+}
+.yk-home {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.yk-slot {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.yk-cols {
+  display: grid;
+  grid-template-columns: repeat(7, var(--cw));
+  justify-content: space-between;
+  min-height: calc(var(--cw) * 6);
+}
+.yk-col {
+  position: relative;
+}
+.yk-col .pc {
+  position: absolute;
+  left: 0;
+}
+.yk .pc.glow {
+  box-shadow: 0 0 0 3px #fde047;
+}

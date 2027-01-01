@@ -1,0 +1,39 @@
+.nl-board {
+  background: var(--surface);
+  border: 2px solid var(--strong);
+  touch-action: none;
+  cursor: pointer;
+}
+.nl-board:focus {
+  outline: none;
+}
+.nl-board:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.nl-board text {
+  fill: #fff;
+  font-size: 0.42px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.nl-grid {
+  stroke: var(--glass-border);
+  stroke-width: 0.03;
+}
+.nl-line {
+  fill: none;
+  stroke-width: 0.28;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nl-cursor {
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.14 0.08;
+}
+.nl-cursor.held {
+  stroke-dasharray: none;
+  stroke-width: 0.08;
+}

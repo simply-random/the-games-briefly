@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#9f1239"/>
+  <g transform="translate(48 64) rotate(-12)"><rect x="-21" y="-30" width="42" height="60" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><text y="12" font-family="Arial,sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#dc2626">J</text></g><g transform="translate(80 64) rotate(12)"><rect x="-21" y="-30" width="42" height="60" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><text y="12" font-family="Arial,sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#0f172a">J</text></g>
+</svg>

@@ -34,7 +34,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   ...tiers('wins', 'ach.firstWin', [1], wins),
   ...tiers('wins', 'ach.wins', [25, 100, 500], wins),
   ...tiers('played', 'ach.played', [10, 100, 500], (p) => total(p.stats, (s) => s.played)),
-  ...tiers('tried', 'ach.tried', [10, 25, 50, 84], (p) => count(p.stats, (s) => s.played > 0)),
+  ...tiers('tried', 'ach.tried', [10, 25, 50, 84, 96], (p) => count(p.stats, (s) => s.played > 0)),
   ...tiers('won', 'ach.won', [5, 25, 50], (p) => count(p.stats, (s) => s.wins > 0)),
   ...tiers('hard', 'ach.firstHard', [1], hardGames),
   ...tiers('hard', 'ach.hard', [5, 15], hardGames),

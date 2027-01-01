@@ -1,0 +1,41 @@
+.loa-panel {
+  max-width: 500px;
+}
+.sq {
+  fill: #e7c99a;
+}
+.sq.alt {
+  fill: #cfa56b;
+}
+.sq.last {
+  fill: #c5b358;
+}
+.sq.sel {
+  fill: #84cc16;
+}
+.man {
+  stroke-width: 0.04;
+}
+.man.m1 {
+  fill: #1e293b;
+  stroke: #020617;
+}
+.man.m2 {
+  fill: #fff;
+  stroke: #475569;
+}
+.dot {
+  fill: #15803d;
+}
+.take {
+  fill: none;
+  stroke: #dc2626;
+  stroke-width: 0.09;
+}
+.k-panel svg [role='button']:focus-visible {
+  stroke: none;
+}
+.k-panel svg [role='button']:focus-visible .sq {
+  stroke: #0284c7;
+  stroke-width: 0.1;
+}

@@ -82,6 +82,18 @@ import iconLetterGrid from '../games/lettergrid/public/icon.svg?url';
 import iconReaction from '../games/reaction/public/icon.svg?url';
 import iconXiangqi from '../games/xiangqi/public/icon.svg?url';
 import iconYahtzee from '../games/yahtzee/public/icon.svg?url';
+import iconNumberLink from '../games/numberlink/public/icon.svg?url';
+import iconAkari from '../games/akari/public/icon.svg?url';
+import iconSkyscrapers from '../games/skyscrapers/public/icon.svg?url';
+import iconTents from '../games/tents/public/icon.svg?url';
+import iconMasyu from '../games/masyu/public/icon.svg?url';
+import iconYukon from '../games/yukon/public/icon.svg?url';
+import iconEuchre from '../games/euchre/public/icon.svg?url';
+import iconDurak from '../games/durak/public/icon.svg?url';
+import iconHoldem from '../games/holdem/public/icon.svg?url';
+import iconUr from '../games/ur/public/icon.svg?url';
+import iconLoa from '../games/loa/public/icon.svg?url';
+import iconLunar from '../games/lunar/public/icon.svg?url';
 import type { GameId } from '../shared/stats';
 
 export interface GameEntry {
@@ -1062,5 +1074,149 @@ export const HUB_GAMES: readonly GameEntry[] = [
     devPort: 5274,
     accent: '#22c55e',
     highlights: ['Five quick rounds', 'Average in milliseconds', 'Works with touch, mouse & keyboard'],
+  },
+  {
+    id: 'numberlink',
+    added: '2026-12-31',
+    name: 'Number Link',
+    tagline: 'Join matching numbers with lines that fill the whole board.',
+    badge: 'Connect the Pairs',
+    group: 'puzzle',
+    icon: iconNumberLink,
+    devPort: 5275,
+    accent: '#2563eb',
+    highlights: ['5×5 to 8×8 boards', 'Draw with finger, mouse or keyboard', 'One guaranteed solution each'],
+  },
+  {
+    id: 'akari',
+    added: '2026-12-31',
+    name: 'Light Up',
+    tagline: 'Place bulbs to light every square without dazzling another bulb.',
+    badge: 'Place the Bulbs',
+    group: 'puzzle',
+    icon: iconAkari,
+    devPort: 5276,
+    accent: '#eab308',
+    highlights: ['6×6, 8×8 & 10×10 boards', 'Lit squares glow as you play', 'One guaranteed solution each'],
+  },
+  {
+    id: 'skyscrapers',
+    added: '2026-12-31',
+    name: 'Skyscrapers',
+    tagline: 'Place buildings so that the views from the edge are right.',
+    badge: 'City Views',
+    group: 'puzzle',
+    icon: iconSkyscrapers,
+    devPort: 5277,
+    accent: '#0891b2',
+    highlights: ['4×4, 5×5 & 6×6 cities', 'Notes, keyboard & number pad', 'One guaranteed solution each'],
+  },
+  {
+    id: 'tents',
+    added: '2026-12-31',
+    name: 'Tents',
+    tagline: 'Pitch a tent beside every tree without any two touching.',
+    badge: 'Camp by the Trees',
+    group: 'puzzle',
+    icon: iconTents,
+    devPort: 5278,
+    accent: '#16a34a',
+    highlights: ['6×6, 8×8 & 10×10 campsites', 'Live rule checking & hints', 'One guaranteed solution each'],
+  },
+  {
+    id: 'masyu',
+    added: '2026-12-31',
+    name: 'Masyu',
+    tagline: 'Draw a single loop through all the black and white pearls.',
+    badge: 'Loop of Pearls',
+    group: 'puzzle',
+    icon: iconMasyu,
+    devPort: 5279,
+    accent: '#0d9488',
+    highlights: ['6×6, 7×7 & 8×8 boards', 'Draw by dragging or tapping', 'One guaranteed solution each'],
+  },
+  {
+    id: 'yukon',
+    added: '2026-12-31',
+    name: 'Yukon',
+    tagline: 'A solitaire where whole groups of cards move, in order or not.',
+    badge: 'No Stock Pile',
+    group: 'card',
+    icon: iconYukon,
+    devPort: 5280,
+    accent: '#b45309',
+    highlights: ['Move unordered groups of cards', 'Unlimited undo & hints', 'Auto-complete at the end'],
+  },
+  {
+    id: 'euchre',
+    added: '2026-12-31',
+    name: 'Euchre',
+    tagline: 'Name trump with your partner and take three of five tricks.',
+    badge: 'Partners & Bowers',
+    group: 'card',
+    icon: iconEuchre,
+    devPort: 5281,
+    accent: '#be123c',
+    highlights: ['Partnership play with AI', 'Go alone for 4 points', 'Play to 5 or 10 points'],
+  },
+  {
+    id: 'durak',
+    added: '2026-12-31',
+    name: 'Durak',
+    tagline: 'Attack, defend, and don’t be the last one holding cards.',
+    badge: 'Don’t Be the Fool',
+    group: 'card',
+    icon: iconDurak,
+    devPort: 5282,
+    accent: '#4d7c0f',
+    highlights: ['36 cards, 1 to 3 AI opponents', 'Throw in matching ranks', 'Short, tactical rounds'],
+  },
+  {
+    id: 'holdem',
+    added: '2026-12-31',
+    name: 'Texas Hold’em',
+    tagline: 'Outplay the table and win every chip at no-limit poker.',
+    badge: 'No-Limit Poker',
+    group: 'card',
+    icon: iconHoldem,
+    devPort: 5283,
+    accent: '#15803d',
+    highlights: ['1, 3 or 5 AI opponents', 'AI with 3 levels', 'Play chips only, side pots included'],
+  },
+  {
+    id: 'ur',
+    added: '2026-12-31',
+    name: 'Royal Game of Ur',
+    tagline: 'Race seven pieces along the oldest board game still played.',
+    badge: '4,500 Years Old',
+    group: 'tabletop',
+    icon: iconUr,
+    devPort: 5284,
+    accent: '#1d4ed8',
+    highlights: ['Ancient Mesopotamian race', 'Rosettes give extra throws', 'AI (3 levels) & 2P Local'],
+  },
+  {
+    id: 'loa',
+    added: '2026-12-31',
+    name: 'Lines of Action',
+    tagline: 'Bring all your pieces together into one connected group.',
+    badge: 'Gather Your Group',
+    group: 'tabletop',
+    icon: iconLoa,
+    devPort: 5285,
+    accent: '#a16207',
+    highlights: ['Simple rules, deep strategy', 'Play as black or white', 'AI (3 levels) & 2P Local'],
+  },
+  {
+    id: 'lunar',
+    added: '2026-12-31',
+    name: 'Lunar Lander',
+    tagline: 'Balance thrust and gravity and set down softly on the moon.',
+    badge: 'Gentle Touchdown',
+    group: 'arcade',
+    icon: iconLunar,
+    devPort: 5286,
+    accent: '#64748b',
+    highlights: ['New landscape every level', 'Pads worth up to 5× points', 'Touch & keyboard controls'],
   },
 ];

@@ -1,0 +1,57 @@
+.ll-board {
+  background: linear-gradient(#020617, #0f172a);
+}
+.ll-ground {
+  fill: #64748b;
+  stroke: #cbd5e1;
+  stroke-width: 0.3;
+}
+.ll-target {
+  fill: #4ade80;
+}
+.ll-board text {
+  fill: #f8fafc;
+  font-size: 3.2px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.ll-board .ll-read {
+  fill: #4ade80;
+  text-anchor: end;
+}
+.ll-board .ll-read.fast {
+  fill: #f87171;
+}
+.ll-board .ll-note {
+  font-size: 7px;
+}
+.ll-spark {
+  stroke: #fb923c;
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.ll-ring {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 0.25;
+  stroke-dasharray: 1 0.8;
+}
+.ll-ring.fast {
+  stroke: #f87171;
+}
+.ll-pad {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  touch-action: none;
+}
+.ll-pad .touch-dpad-btn {
+  width: 76px;
+  height: 60px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ll-pad .ll-thrust {
+  width: 110px;
+}

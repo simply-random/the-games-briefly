@@ -92,3 +92,82 @@ export function sumCandidates(cells: readonly number[], total: number, v: readon
   for (const m of SUM_MASKS[cells.length][total] ?? []) if ((m & used) === used) allowed |= m;
   return allowed & ~used;
 }
+
+/** Between `lo` and `hi` of these cells are marked. */
+export interface CountRule {
+  cells: readonly number[];
+  lo: number;
+  hi: number;
+}
+
+/** Finds up to `limit` ways to mark cells so that every rule holds; true = marked. */
+export function solveCounts(
+  size: number,
+  rules: readonly CountRule[],
+  { limit = 2, maxNodes = 400, accept }: { limit?: number; maxNodes?: number; accept?: (marked: boolean[]) => boolean } = {},
+): { solutions: boolean[][]; complete: boolean } {
+  const rulesOf: number[][] = range(size).map(() => []);
+  rules.forEach((r, k) => r.cells.forEach((c) => rulesOf[c].push(k)));
+  const solutions: boolean[][] = [];
+  let nodes = 0;
+  let complete = true;
+
+  /** Applies forced cells; false on contradiction. */
+  const propagate = (v: Int8Array, todo: Set<number>): boolean => {
+    for (const k of todo) {
+      todo.delete(k);
+      const { cells, lo, hi } = rules[k];
+      let on = 0;
+      let open = 0;
+      for (const c of cells) {
+        if (v[c] === 1) on++;
+        else if (v[c] < 0) open++;
+      }
+      if (on > hi || on + open < lo) return false;
+      if (!open || (on < hi && on + open > lo)) continue;
+      const value = on === hi ? 0 : 1;
+      for (const c of cells) {
+        if (v[c] >= 0) continue;
+        v[c] = value;
+        for (const other of rulesOf[c]) todo.add(other);
+      }
+    }
+    return true;
+  };
+  const visit = (v: Int8Array, todo: Set<number>): void => {
+    if (++nodes > maxNodes) {
+      complete = false;
+      return;
+    }
+    if (!propagate(v, todo)) return;
+    let best = -1;
+    let bestOpen = Infinity;
+    for (const { cells, lo } of rules) {
+      let on = 0;
+      let open = 0;
+      let first = -1;
+      for (const c of cells) {
+        if (v[c] === 1) on++;
+        else if (v[c] < 0) {
+          open++;
+          first = c;
+        }
+      }
+      if (on < lo && open < bestOpen) [best, bestOpen] = [first, open];
+    }
+    if (best < 0) best = v.indexOf(-1);
+    if (best < 0) {
+      const marked = Array.from(v, (x) => x === 1);
+      if (!accept || accept(marked)) solutions.push(marked);
+      return;
+    }
+    for (const value of [1, 0]) {
+      const next = v.slice();
+      next[best] = value;
+      visit(next, new Set(rulesOf[best]));
+      if (solutions.length >= limit || !complete) return;
+    }
+  };
+  visit(new Int8Array(size).fill(-1), new Set(range(rules.length)));
+  return { solutions, complete };
+}

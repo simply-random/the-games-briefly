@@ -246,6 +246,19 @@ const ENGLISH_TITLE_TO_ID: Record<string, GameId> = {
   'Anagrams': 'anagrams',
   'Letter Grid': 'lettergrid',
   'Reaction Test': 'reaction',
+  'Number Link': 'numberlink',
+  'Light Up': 'akari',
+  'Skyscrapers': 'skyscrapers',
+  'Tents': 'tents',
+  'Masyu': 'masyu',
+  'Yukon': 'yukon',
+  'Euchre': 'euchre',
+  'Durak': 'durak',
+  'Texas Hold’em': 'holdem',
+  'Royal Game of Ur': 'ur',
+  'Lines of Action': 'loa',
+  'Lunar Lander': 'lunar',
+  "Texas Hold'em": 'holdem',
 };
 
 export const titleToId = (title: string): GameId | undefined => ENGLISH_TITLE_TO_ID[title];

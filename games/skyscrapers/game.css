@@ -1,0 +1,10 @@
+.k-cell.clue {
+  background: light-dark(#cffafe, #164e63);
+  color: var(--strong);
+  cursor: default;
+  font-size: calc(min(100vw - 48px, 460px) / var(--n) * 0.42);
+}
+.k-cell.clue.bad {
+  background: var(--danger);
+  color: light-dark(#fff, #0f172a);
+}

@@ -1,0 +1,73 @@
+.ur-panel {
+  max-width: 660px;
+}
+.ur-panel svg {
+  background: light-dark(#e7d3b1, #3b2a1a);
+}
+.ur-square {
+  fill: light-dark(#fff7ed, #78593a);
+  stroke: #78350f;
+  stroke-width: 0.04;
+}
+.ur-star {
+  fill: #1e3a8a;
+  stroke: #78350f;
+  stroke-width: 0.04;
+}
+.ur-petal {
+  fill: #fbbf24;
+}
+.ur-dot {
+  fill: #1e3a8a;
+  opacity: 0.35;
+}
+.ur-piece {
+  transition: transform 0.25s ease;
+}
+.ur-piece circle {
+  stroke: #0f172a;
+  stroke-width: 0.03;
+}
+.ur-piece.p0 {
+  fill: #fff;
+}
+.ur-piece.p1 {
+  fill: #1e293b;
+}
+.ur-piece .eye {
+  fill: #b91c1c;
+  stroke: none;
+}
+.ur-piece.p1 .eye {
+  fill: #fde047;
+}
+.ur-piece.ready circle {
+  stroke: #16a34a;
+  stroke-width: 0.09;
+}
+.ur-piece.ready circle:first-child,
+.ur-piece.ready .eye {
+  stroke: none;
+}
+.ur-throw {
+  margin-top: 10px;
+}
+.ur-throw b {
+  min-width: 24px;
+  font-size: 22px;
+  text-align: center;
+}
+.ur-die {
+  width: 34px;
+  fill: #1e293b;
+  stroke: #94a3b8;
+}
+.ur-die circle {
+  fill: #fff;
+  stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ur-piece {
+    transition: none;
+  }
+}

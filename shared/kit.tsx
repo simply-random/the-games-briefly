@@ -352,3 +352,9 @@ export const svgButton = (label: string, onPress: (() => void) | undefined) =>
         },
       }
     : { 'aria-label': label };
+
+/** Pointer position in the units of a square-pixel SVG that is `width` units wide. */
+export function svgPoint(e: React.PointerEvent<SVGSVGElement>, width: number): [number, number] {
+  const box = e.currentTarget.getBoundingClientRect();
+  return [((e.clientX - box.left) / box.width) * width, ((e.clientY - box.top) / box.width) * width];
+}

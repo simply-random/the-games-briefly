@@ -1,0 +1,102 @@
+.he-panel {
+  max-width: 620px;
+}
+.he-foes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.he-foe {
+  --cw: 32px;
+  flex: 0 1 calc(33.3% - 6px);
+  min-width: 92px;
+  padding: 5px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--tile-bg);
+  text-align: center;
+  font-size: 13px;
+}
+.he-foe span,
+.he-foe small,
+.he-me span,
+.he-me small {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.he-foe span,
+.he-me span {
+  font-weight: 700;
+}
+.he-foe small,
+.he-me small {
+  color: var(--muted);
+}
+.he-foe.on,
+.he-me.on {
+  border-color: var(--game-accent);
+}
+.he-foe.off,
+.he-cards.off {
+  opacity: 0.5;
+}
+.he-cards {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 3px 0;
+  min-height: calc(var(--cw) * 1.4);
+}
+.he-button {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fde047;
+  color: #0f172a;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 17px;
+  text-align: center;
+}
+.he-board {
+  --cw: clamp(44px, 14vw, 64px);
+  margin: 10px 0;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background: radial-gradient(circle, #15803d, #14532d);
+  color: #fff;
+  text-align: center;
+}
+.he-board .pc.slot {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.he-me {
+  --cw: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+}
+.he-me > div:last-child {
+  min-width: 130px;
+}
+.he-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 74px;
+}
+.he-slider {
+  width: min(100%, 360px);
+}
+.he-slider input {
+  width: 100%;
+  accent-color: var(--game-accent);
+}

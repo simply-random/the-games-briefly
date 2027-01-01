@@ -1,0 +1,42 @@
+.ms-board {
+  background: var(--surface);
+  border: 2px solid var(--strong);
+  touch-action: none;
+  cursor: pointer;
+}
+.ms-grid {
+  stroke: var(--glass-border);
+  stroke-width: 0.03;
+}
+.pearl {
+  stroke: light-dark(#0f172a, #e2e8f0);
+  stroke-width: 0.06;
+}
+.pearl.white {
+  fill: #fff;
+}
+.pearl.black {
+  fill: #0f172a;
+}
+.pearl.bad {
+  stroke: var(--danger);
+  stroke-width: 0.1;
+}
+.ms-board line {
+  stroke: light-dark(#0d9488, #2dd4bf);
+  stroke-width: 0.15;
+  stroke-linecap: round;
+}
+.ms-board line.bad {
+  stroke: var(--danger);
+}
+.ms-board .cross {
+  stroke: var(--muted);
+  stroke-width: 0.045;
+}
+.ms-board .hit {
+  fill: transparent;
+}
+.ms-board g:focus-visible .hit {
+  fill: color-mix(in srgb, var(--accent) 50%, transparent);
+}
