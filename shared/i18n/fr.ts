@@ -5,7 +5,7 @@ export const messages: Messages = {
   'app.title': 'The Games, Briefly',
   'hub.subtitle': 'Juste une partie rapide · {count} jeux hors ligne · Stats et réglages partagés',
   'hub.statsSummary': ' · {wins} victoires / {played} jouées',
-  'hub.footer': '© 2026 The Games, Briefly. Tous droits réservés.',
+  'hub.footer': '© 2027 The Games, Briefly. Tous droits réservés.',
   'hub.group.puzzle': 'Casse-têtes — Chiffres & Grilles',
   'hub.group.card': 'Cartes & Solitaire — Jeux classiques',
   'hub.group.arcade': 'Arcade — Réflexes & Rythme',

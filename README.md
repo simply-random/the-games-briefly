@@ -153,4 +153,4 @@ npm run preview:hub         # Preview the unified dist-hub/ bundle locally
 
 ## 4. License
 
-Copyright (c) 2026 simply-random. [All rights reserved](LICENSE): the code is public to read, but may not be reused without written permission.
+Copyright (c) 2027 simply-random. [All rights reserved](LICENSE): the code is public to read, but may not be reused without written permission.

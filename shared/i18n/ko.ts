@@ -5,7 +5,7 @@ export const messages: Messages = {
   'app.title': 'The Games, Briefly',
   'hub.subtitle': '가볍게 한 판 · 오프라인 지원 {count}개 게임 · 전적 및 설정 공유',
   'hub.statsSummary': ' · {wins}승 / {played}판',
-  'hub.footer': '© 2026 The Games, Briefly. All rights reserved.',
+  'hub.footer': '© 2027 The Games, Briefly. All rights reserved.',
   'hub.group.puzzle': '퍼즐 — 숫자와 그리드',
   'hub.group.card': '카드 & 솔리테어 — 클래식 덱',
   'hub.group.arcade': '아케이드 — 반사 신경과 리듬',
